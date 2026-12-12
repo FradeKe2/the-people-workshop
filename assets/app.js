@@ -69,7 +69,7 @@
         <h3>${esc(l.name)}</h3>
         <ul class="specs">
           <li><span>${UI.wheels}</span><b>${esc(l.wheels)}</b></li>
-          <li><span>${UI.railway}</span><b>${esc(l.railway)}</b></li>
+          <li><span>${UI.railway}</span><b>${esc(tr(l.railway))}</b></li>
         </ul>
         <p>${esc(tr(l.desc))}</p>
         <div class="bar">${pill(l)}<span class="more">${UI.viewDetails}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
@@ -89,15 +89,15 @@
     const slides = imgs.length ? imgs.map((src, i) => `<figure class="slide"><img src="${esc(src)}" alt="${esc(l.name)}, ${UI.imageOf(i + 1, imgs.length)}" loading="${i ? 'lazy' : 'eager'}"></figure>`).join('') : `<figure class="slide art-slide">${art}</figure>`;
     const link = safeUrl(l.link);
     const hash = /^[a-f0-9]{64}$/i.test(l.sha256 || '') ? l.sha256.toLowerCase() : '';
-    const rows = [[UI.kuid, l.kuid], [UI.wheels, l.wheels], [UI.railway, l.railway], [UI.version, l.version], [UI.released, l.released && fmtDate(l.released)], [UI.size, l.size]]
+    const rows = [[UI.kuid, l.kuid], [UI.wheels, l.wheels], [UI.railway, tr(l.railway)], [UI.version, l.version], [UI.released, l.released && fmtDate(l.released)], [UI.size, l.size]]
       .filter(r => r[1]).map(r => `<li class="row">${r[0]}<span class="val">${r[0] === UI.released ? r[1] : esc(r[1])}</span></li>`).join('');
-    const deps = (l.deps || []).length ? `<ul class="list">${l.deps.map(d => `<li class="row"><div class="dep"><b>${esc(d.name)}</b><code>${esc(d.kuid)}</code></div>${safeUrl(d.url) ? `<a class="btn plain" href="${esc(safeUrl(d.url))}" rel="noopener noreferrer">↗</a>` : ''}<button class="btn tinted mini" type="button" data-copy="${esc(d.kuid)}">${UI.copy}</button></li>`).join('')}</ul><p class="foot pad-b">${UI.depsHint}</p>` : `<p class="foot pad-b">${UI.depsNone}</p>`;
+    const deps = !Array.isArray(l.deps) ? '' : l.deps.length ? `<ul class="list">${l.deps.map(d => `<li class="row"><div class="dep"><b>${esc(d.name)}</b><code>${esc(d.kuid)}</code></div>${safeUrl(d.url) ? `<a class="btn plain" href="${esc(safeUrl(d.url))}" rel="noopener noreferrer">↗</a>` : ''}<button class="btn tinted mini" type="button" data-copy="${esc(d.kuid)}">${UI.copy}</button></li>`).join('')}</ul><p class="foot pad-b">${UI.depsHint}</p>` : `<p class="foot pad-b">${UI.depsNone}</p>`;
     const log = (l.changelog || []).length ? `<ul class="list">${l.changelog.map(c => `<li class="row"><div><b>${esc(c.version)}</b><span class="sub">${esc(tr(c.notes))}</span></div><span class="val">${fmtDate(c.date)}</span></li>`).join('')}</ul>` : '';
     return `
       <a class="btn plain back" href="#depot">‹ ${UI.back}</a>
       <header class="d-head">
         <h1 class="large-title">${esc(l.name)}</h1>
-        <p class="sub">${esc(l.railway)} · ${esc(l.wheels)}</p>
+        <p class="sub">${esc(tr(l.railway))} · ${esc(l.wheels)}</p>
         <div class="d-pill">${pill(l)}</div>
       </header>
       <div class="d-grid">
@@ -117,8 +117,7 @@
             ${hash ? `<details class="hash"><summary>${UI.verify}</summary><code>${hash}</code></details>` : ''}
           </div>
           <ul class="list">${rows}</ul>
-          <h2 class="hdr">${UI.deps}</h2>
-          ${deps}
+          ${deps ? `<h2 class="hdr">${UI.deps}</h2>${deps}` : ''}
           ${l.credits ? `<h2 class="hdr">${UI.credits}</h2><p class="foot pad-b">${esc(l.credits)}</p>` : ''}
           <p class="foot pad-b">${UI.licence} <a href="#contact" data-to="licence">${UI.readLicence}</a></p>
         </aside>
