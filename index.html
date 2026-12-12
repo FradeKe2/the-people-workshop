@@ -2,95 +2,18 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The People Workshop</title>
 <meta name="description" content="Free, hand-made steam locomotives for the Trainz railway simulator.">
 <meta name="claude:search" content="Website of an independent creator who gives away hand-made steam locomotives for the Trainz railway simulator, styled like an Apple app in dark appearance. Home page with a blurred black-and-white photograph of a steam locomotive behind a rotating gear logo, a depot of downloadable steam locomotives, and a contact and legal page with legal notice, copyright and licence terms, takedown procedure and GDPR privacy policy. Floating tab bar on phones, sidebar on wide screens.">
-<style>
-/* Tokens: dark appearance only (dark-mode.md › Best practices, "immersive media" case).
-   Dark red accent: #9b111e as fill (white text 8.42:1); #d0202c for icons, gear and focus ring (3.92:1 on #000).
-   Text stays white: dark red text on black cannot reach 4.5:1, so red is carried by fills, icons and underlines. */
-:root{color-scheme:dark;--bg:#000;--cell:#1c1c1e;--label:#fff;--label-2:rgba(235,235,245,.6);--label-3:rgba(235,235,245,.3);--sep:rgba(84,84,88,.6);--fill-2:rgba(120,120,128,.24);--accent:#d0202c;--accent-fill:#9b111e;--accent-text:#fff;--green:#30d158;--orange:#ff9f0a;--glass:rgba(28,28,30,.72);--glass-b:rgba(255,255,255,.12);--r-sm:10px;--r-md:14px;--r-lg:22px;--font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--serif:ui-serif,"New York",Georgia,"Times New Roman",serif;--ease:cubic-bezier(.32,.72,0,1)}
-*,*::before,*::after{box-sizing:border-box;min-width:0}
-html{-webkit-text-size-adjust:100%;font-size:100%}
-body{margin:0;background:var(--bg);color:var(--label);font:400 1.0625rem/1.38 var(--font);-webkit-font-smoothing:antialiased;overflow-x:clip}
-h1,h2,h3,p{margin:0}
-a{color:var(--label);text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:3px}
-:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
-.glass{background:var(--glass);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border:.5px solid var(--glass-b);box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:44px;padding:0 20px;border:0;border-radius:var(--r-md);font:600 1.0625rem/1 var(--font);text-decoration:none;cursor:pointer;transition:transform .15s ease-out,opacity .15s ease-out}
-.btn:active{transform:scale(.97);opacity:.85}
-.prominent{background:var(--accent-fill);color:#fff}.tinted{background:var(--fill-2);color:var(--accent-text)}.plain{background:none;color:var(--accent-text);font-weight:400;padding:0 8px}
-.sub{color:var(--label-2)}.foot{font-size:.8125rem;line-height:18px;color:var(--label-2)}
-.hdr{padding:8px 16px;font-size:.8125rem;color:var(--label-2);text-transform:uppercase}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-@media (prefers-reduced-transparency:reduce){.glass{background:var(--cell);-webkit-backdrop-filter:none;backdrop-filter:none}}
-@media (prefers-contrast:more){:root{--label-2:rgba(235,235,245,.8);--label-3:rgba(235,235,245,.7);--sep:rgba(235,235,245,.5)}}
-</style>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
 
-<style>
-/* Motion: short, soft, once. Everything is switched off by prefers-reduced-motion (see head). */
-.btn{transition:transform .2s var(--ease),filter .2s ease,box-shadow .25s ease,background-color .2s ease}
-.side-item,.tab,.legal summary,.list .row{transition:background-color .2s ease,color .2s ease}
-a{transition:text-underline-offset .2s ease,text-decoration-color .2s ease}
-.feature,.card{transition:transform .35s var(--ease),box-shadow .35s ease}
-.feature .ic{transition:transform .35s var(--ease)}
-.card .art svg{transition:transform .6s var(--ease)}
-@media (hover:hover){
-  .btn:hover{filter:brightness(1.12)}
-  .prominent:hover{transform:translateY(-1px);box-shadow:0 8px 22px rgba(155,17,30,.38)}
-  .tinted:hover{background:rgba(120,120,128,.32)}
-  .hero .tinted:hover{background:rgba(255,255,255,.22)}
-  .feature:hover,.card:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(0,0,0,.5)}
-  .feature:hover .ic{transform:scale(1.07) rotate(-4deg)}
-  .card:hover .art svg{transform:translateX(8px)}
-  ol.list .row:hover{background:rgba(120,120,128,.08)}
-  a:hover{text-underline-offset:5px}
-}
-.btn:active,.feature:active,.card:active{transform:scale(.98)}
-@keyframes pageIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@keyframes fadeDown{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
-@keyframes heroIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@keyframes settle{from{transform:scale(1.07);opacity:.4}to{transform:scale(1);opacity:1}}
-@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.06)}100%{transform:scale(1)}}
-.page-in{animation:pageIn .42s var(--ease) both}
-.js .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s var(--ease)}
-.js .reveal.in{opacity:1;transform:none}
-.legal details[open] .body{animation:fadeDown .3s var(--ease)}
-#out:not([hidden]){animation:pageIn .35s var(--ease)}
-.copied{animation:pop .35s var(--ease)}
-.intro .hero-bg{animation:settle 1.6s var(--ease) both}
-.intro .gear-mark,.intro .display,.intro .lead,.intro .actions{animation:heroIn .7s var(--ease) both}
-.intro .gear-mark{animation:heroIn .7s var(--ease) both,spin 24s linear infinite}
-.intro .display{animation-delay:.08s}.intro .lead{animation-delay:.16s}.intro .actions{animation-delay:.24s}
-</style>
 
-<style>
-.split{min-height:100dvh}
-.sidebar{display:none}
-.navbar{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:center;min-height:52px;padding:env(safe-area-inset-top) 16px 0;border-width:0 0 .5px;font:600 1.0625rem/1 var(--font)}
-.tabbar{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 8px);transform:translateX(-50%);z-index:20;display:flex;gap:4px;padding:4px;border-radius:28px;width:min(92vw,360px)}
-.tab{flex:1;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:var(--r-md);color:var(--label-2);font:500 .6875rem/1 var(--font);text-decoration:none}
-.tab svg{width:24px;height:24px;fill:currentColor}
-.tab:hover{color:var(--label)}
-.tab[aria-current]{color:var(--label);background:var(--fill-2)}
-.tab[aria-current] svg{fill:var(--accent)}
-.screen{max-width:760px;margin:0 auto;padding:0 clamp(16px,4vw,20px) calc(env(safe-area-inset-bottom) + 110px)}
-@media (min-width:900px){
-  .split{display:grid;grid-template-columns:260px minmax(0,1fr)}
-  .navbar,.tabbar{display:none}
-  .sidebar{display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100dvh;padding:20px 12px;border-width:0 .5px 0 0;border-radius:0}
-  .brand{display:flex;align-items:center;gap:10px;padding:4px 12px 20px;font:600 1.0625rem/1.2 var(--font)}
-  .side-item{display:flex;align-items:center;gap:12px;min-height:44px;padding:8px 12px;border-radius:var(--r-sm);color:var(--label);text-decoration:none}
-  .side-item svg{width:20px;height:20px;fill:var(--accent)}
-  .side-item:hover{background:rgba(120,120,128,.14)}
-  .side-item[aria-current]{background:var(--fill-2);color:var(--accent-text);font-weight:600}
-  .side-note{margin-top:auto;padding:12px}
-  .screen{max-width:980px;padding:32px 40px 64px}
-}
-</style>
 <div class="split">
   <aside class="sidebar glass" aria-label="Navigation">
     <div class="brand">
@@ -109,19 +32,6 @@ a{transition:text-underline-offset .2s ease,text-decoration-color .2s ease}
 
 <!-- ================= HOME ================= -->
 <section id="p-home" data-page>
-<style>
-.hero{position:relative;isolation:isolate;overflow:hidden;margin-top:16px;border-radius:var(--r-lg);min-height:clamp(460px,70vh,640px);display:grid;place-items:center;text-align:center;padding:56px 20px 64px;background:#0b0b0b}
-.hero-bg{position:absolute;inset:-16px;z-index:-2;background:url(assets/home-bg.jpg) center 38%/cover no-repeat;filter:blur(2.5px) brightness(1.02) contrast(1.08)}
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 56% 48% at 50% 50%,rgba(0,0,0,.6),rgba(0,0,0,.56) 60%,rgba(0,0,0,.18)),linear-gradient(0deg,rgba(155,17,30,.32),transparent 40%)}
-@media (max-width:600px){.hero::before{background:linear-gradient(rgba(0,0,0,.56),rgba(0,0,0,.56)),linear-gradient(0deg,rgba(155,17,30,.32),transparent 40%)}}
-.gear-mark{display:block;width:84px;height:84px;margin:0 auto 20px;animation:spin 24s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.display{font:700 clamp(2.25rem,6vw,3.5rem)/1.05 var(--serif);letter-spacing:-.01em;margin-bottom:14px;text-shadow:0 2px 24px rgba(0,0,0,.6)}
-.hero .lead{max-width:44ch;margin:0 auto;color:#f2f2f7;text-shadow:0 1px 12px rgba(0,0,0,.7);font-size:1.0625rem;line-height:1.45}
-.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:28px}
-.hero .tinted{background:rgba(255,255,255,.14);color:#fff}
-.credit{position:absolute;left:0;right:0;bottom:12px;padding:0 16px;font-size:.6875rem;line-height:13px;color:rgba(235,235,245,.75);text-shadow:0 1px 6px #000}
-</style>
 <div class="hero">
   <div class="hero-bg" role="img" aria-label="Historical photograph of Northern Pacific steam locomotive No. 5130 in a rail yard"></div>
   <div>
@@ -136,32 +46,6 @@ a{transition:text-underline-offset .2s ease,text-decoration-color .2s ease}
   <p class="credit">Background: historical photograph of Northern Pacific No. 5130. Not part of the Workshop's assets.</p>
 </div>
 
-<style>
-.group{margin:56px auto 0}
-.title-2{font:700 1.375rem/28px var(--font);padding:0 4px 8px}
-.center{text-align:center}
-.lede{max-width:46ch;margin:0 auto 20px;text-align:center}
-.list{background:var(--cell);border-radius:var(--r-lg);overflow:hidden;margin:0;padding:0;list-style:none}
-.row{position:relative;display:flex;align-items:center;gap:12px;min-height:44px;padding:11px 16px}
-.row+.row::before{content:"";position:absolute;top:0;left:16px;right:0;height:.5px;background:var(--sep)}
-.row b{display:block;font-weight:600}
-.row span.sub{display:block;font-size:.9375rem;line-height:20px}
-.val{margin-left:auto;color:var(--label-2);text-align:right}
-.status{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:.9375rem;color:var(--label-2);white-space:nowrap}
-.status i{width:8px;height:8px;border-radius:50%;background:var(--label-3)}
-.status.ok i{background:var(--green)}.status.wip i{background:var(--orange)}
-.num{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent-fill);color:#fff;font-weight:600;font-size:.9375rem}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
-.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;max-width:620px;margin:0 auto}
-.feature{background:var(--cell);border-radius:var(--r-lg);padding:24px 20px 22px;text-align:center}
-@media (max-width:600px){.feature{padding:18px 16px}.feature .ic{margin-bottom:10px}}
-.feature .ic{display:grid;place-items:center;width:44px;height:44px;margin:0 auto 14px;border-radius:12px;background:var(--accent-fill)}
-.feature .ic svg{width:24px;height:24px;fill:#fff}
-.feature b{display:block;font-weight:600;margin-bottom:4px}
-.feature p{font-size:.9375rem;line-height:20px;color:var(--label-2)}
-.narrow{max-width:620px}
-.home-foot{margin:56px 0 0;text-align:center}
-</style>
 <div class="group">
   <h2 class="title-2 center">The Workshop</h2>
   <p class="lede sub">Someone who draws their motivation to fight against payware from you</p>
@@ -186,34 +70,6 @@ a{transition:text-underline-offset .2s ease,text-decoration-color .2s ease}
 
 <!-- ================= DEPOT ================= -->
 <section id="p-depot" data-page hidden>
-<style>
-.large-title{font:700 2.125rem/41px var(--font);letter-spacing:-.02em;padding:16px 4px 4px}
-@media (min-width:900px){.large-title{padding-top:0}}
-.page-sub{padding:0 4px 16px;max-width:62ch}
-.depot-head{text-align:center;padding:16px 0 4px}
-@media (min-width:900px){.depot-head{padding-top:8px}}
-.depot-head .large-title{padding:0 0 6px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),340px));justify-content:center;gap:20px;margin-top:20px}
-.card{display:flex;flex-direction:column;background:var(--cell);border-radius:var(--r-lg);overflow:hidden;box-shadow:0 0 0 .5px rgba(255,255,255,.06)}
-.card .art{background:radial-gradient(ellipse at 50% 120%,rgba(155,17,30,.35),transparent 60%),linear-gradient(#1d1411,#121010)}
-.card .art svg{display:block;width:100%;height:auto}
-.card .in{display:flex;flex-direction:column;flex:1;padding:16px 16px 18px}
-.card h3{font:600 1.25rem/25px var(--font);letter-spacing:-.01em}
-.specs{list-style:none;margin:12px 0 0;padding:0 12px;border-radius:12px;background:rgba(120,120,128,.12)}
-.specs li{position:relative;display:flex;justify-content:space-between;gap:12px;min-height:40px;align-items:center;font-size:.9375rem}
-.specs li+li::before{content:"";position:absolute;top:0;left:0;right:0;height:.5px;background:var(--sep)}
-.specs span{color:var(--label-2)}
-.specs b{font-weight:500;text-align:right}
-.card p{font-size:.9375rem;line-height:21px;color:var(--label-2);flex:1;margin-top:12px}
-.card .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:.5px solid var(--sep)}
-.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:var(--fill-2);font-size:.8125rem;font-weight:500;color:var(--label-2)}
-.pill i{width:7px;height:7px;border-radius:50%;background:var(--label-3)}
-.pill.ok i{background:var(--green)}.pill.wip i{background:var(--orange)}
-.get{min-height:36px;padding:0 18px;border-radius:999px;font-size:.9375rem;position:relative}
-.get::before{content:"";position:absolute;inset:-4px 0}
-.notice{max-width:620px;margin:28px auto 0;text-align:center;background:var(--cell);border-radius:var(--r-lg);padding:14px 18px;font-size:.9375rem;line-height:20px;color:var(--label-2)}
-.notice b{color:var(--label);font-weight:600}
-</style>
 <div class="depot-head">
   <h1 class="large-title">Steam Locomotives</h1>
   <p class="foot" id="count"></p>
@@ -224,31 +80,6 @@ a{transition:text-underline-offset .2s ease,text-decoration-color .2s ease}
 
 <!-- ================= CONTACT & LEGAL ================= -->
 <section id="p-contact" data-page hidden>
-<style>
-.form-list .row{display:block;padding:6px 16px}
-.form-list label{display:block;font-size:.8125rem;color:var(--label-2);padding-top:6px}
-.form-list input,.form-list select,.form-list textarea{width:100%;min-height:40px;border:0;background:none;color:var(--label);font:400 1.0625rem/1.3 var(--font);padding:4px 0 8px}
-.form-list textarea{min-height:130px;resize:vertical}
-.form-list input::placeholder,.form-list textarea::placeholder{color:var(--label-2)}
-.form-list :focus{outline:none}
-.form-list .row:focus-within{box-shadow:inset 3px 0 0 var(--accent)}
-.below{padding:12px 4px 0}
-.out{margin-top:16px;background:var(--cell);border-radius:var(--r-lg);padding:16px}
-.out pre{white-space:pre-wrap;font:400 .9375rem/20px var(--font);margin:0 0 14px}
-.out .bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.jump{display:flex;flex-wrap:wrap;gap:8px;padding:0 4px 4px}
-.legal li.row{display:block;padding:0}
-.legal summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:11px 16px;cursor:pointer;list-style:none}
-.legal summary::-webkit-details-marker{display:none}
-.legal summary:hover{background:rgba(120,120,128,.1)}
-.legal summary::after{content:"";flex:none;width:8px;height:8px;border-right:2px solid var(--label-3);border-bottom:2px solid var(--label-3);transform:rotate(-45deg);transition:transform .3s var(--ease)}
-.legal details[open] summary::after{transform:rotate(45deg)}
-.legal .body{padding:0 16px 16px;color:var(--label-2);font-size:.9375rem;line-height:21px}
-.legal .body p+p,.legal .body p+ul,.legal .body ul+p{margin-top:10px}
-.legal .body ul{margin:6px 0 0;padding-left:20px}
-.legal .body li+li{margin-top:4px}
-.legal .body strong{color:var(--label);font-weight:600}
-</style>
 <h1 class="large-title">Contact &amp; Legal</h1>
 <p class="page-sub sub">Questions, bug reports and copyright requests all come to the Workshop. Below: who publishes this site, who owns the assets, what you may do with them, and how your data is handled.</p>
 
@@ -260,12 +91,12 @@ a{transition:text-underline-offset .2s ease,text-decoration-color .2s ease}
         <li class="row"><label for="f-name">Name or username</label><input id="f-name" required autocomplete="nickname" placeholder="Your name"></li>
         <li class="row"><label for="f-mail">Email</label><input id="f-mail" type="email" required autocomplete="email" inputmode="email" placeholder="you@example.com"></li>
         <li class="row"><label for="f-subject">Subject</label>
-          <select id="f-subject"><option>Question about a locomotive</option><option>Bug report</option><option>Copyright or takedown request</option><option>Permission request</option><option>Privacy request</option><option>Other</option></select></li>
+          <select id="f-subject"><option>Question about a locomotive</option><option>Bug report</option><option>Copyright or takedown request</option><option>Permission request</option><option>Privacy request</option><option>Security issue</option><option>Other</option></select></li>
         <li class="row"><label for="f-msg">Message</label><textarea id="f-msg" required placeholder="Trainz version, locomotive name, what happens…"></textarea></li>
       </ul>
       <div class="below">
-        <button class="btn prominent" type="submit" style="width:100%">Prepare Message</button>
-        <p class="foot" style="margin-top:8px">This form only drafts your message in your browser. Nothing is sent or stored by this site; you send the message from your own email app.</p>
+        <button class="btn prominent full" type="submit">Prepare Message</button>
+        <p class="foot mt8">This form only drafts your message in your browser. Nothing is sent or stored by this site; you send the message from your own email app.</p>
       </div>
     </form>
     <div class="out" id="out" hidden><pre id="out-text"></pre><div class="bar" id="out-bar"></div></div>
@@ -277,7 +108,7 @@ a{transition:text-underline-offset .2s ease,text-decoration-color .2s ease}
       <li class="row">Response time<span class="val">Within 7 days</span></li>
       <li class="row">Takedown requests<span class="val">Handled first</span></li>
     </ul>
-    <p class="foot" style="padding:8px 16px 0">For a copyright or takedown request, choose that subject and follow the steps under “Copyright complaints and takedown”.</p>
+    <p class="foot pad-b">For a copyright or takedown request, choose that subject and follow the steps under “Copyright complaints and takedown”.</p>
   </div>
 </div>
 
@@ -288,7 +119,7 @@ a{transition:text-underline-offset .2s ease,text-decoration-color .2s ease}
       <p><strong>Publisher:</strong> The People Workshop, a free, non-commercial personal website published by a private individual under the name <strong>FradeKe2</strong>. As French law allows for non-professional publishers, the publisher's identity has been provided to the host and is not displayed publicly.</p>
       <p><strong>Publication director:</strong> FradeKe2.</p>
       <p><strong>Contact:</strong> see “Reach the Workshop” above.</p>
-      <p><strong>Host:</strong> GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States, <a href="https://github.com">github.com</a>.</p>
+      <p><strong>Host:</strong> GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States, <a href="https://github.com" rel="noopener noreferrer">github.com</a>.</p>
     </div></details></li>
   </ul>
 </div>
@@ -352,7 +183,7 @@ a{transition:text-underline-offset .2s ease,text-decoration-color .2s ease}
       <p>The controller of the personal data described here is the publisher, FradeKe2, reachable at the Workshop's email address. This policy follows the EU General Data Protection Regulation (GDPR) and the French Data Protection Act.</p>
     </div></details></li>
     <li class="row"><details><summary>Hosting and downloads</summary><div class="body">
-      <p>This site and its download files are hosted by GitHub, Inc. When you visit the site or download a file, GitHub may record technical information such as your IP address, to keep its service secure. GitHub processes this information under its own <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">privacy statement</a>. GitHub is based in the United States, so this information may be processed outside the European Union.</p>
+      <p>This site and its download files are hosted by GitHub, Inc. When you visit the site or download a file, GitHub may record technical information such as your IP address, to keep its service secure. GitHub processes this information under its own <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener noreferrer">privacy statement</a>. GitHub is based in the United States, so this information may be processed outside the European Union.</p>
     </div></details></li>
     <li class="row"><details><summary>When you email the Workshop</summary><div class="body">
       <p><strong>Data:</strong> your email address, your name or username, and the content of your message and any attachments.</p>
@@ -363,7 +194,7 @@ a{transition:text-underline-offset .2s ease,text-decoration-color .2s ease}
     </div></details></li>
     <li class="row"><details><summary>Your rights</summary><div class="body">
       <p>You have the right to access, correct and erase your data, to restrict or object to its use, and to receive it in a portable format. You may also give instructions about what happens to your data after your death. To exercise these rights, email the Workshop with the subject “Privacy request”.</p>
-      <p>If you are not satisfied with the answer, you can lodge a complaint with the French data protection authority, the CNIL (<a href="https://www.cnil.fr">cnil.fr</a>), or with the authority of your country.</p>
+      <p>If you are not satisfied with the answer, you can lodge a complaint with the French data protection authority, the CNIL (<a href="https://www.cnil.fr" rel="noopener noreferrer">cnil.fr</a>), or with the authority of your country.</p>
     </div></details></li>
   </ul>
 </div>
@@ -371,13 +202,18 @@ a{transition:text-underline-offset .2s ease,text-decoration-color .2s ease}
 <div class="group legal">
   <h2 class="title-2">General</h2>
   <ul class="list">
+    <li class="row" id="security"><details><summary>Security</summary><div class="body">
+      <p>This site has no accounts, no cookies, no server code and no database, so there is no password or session to steal. A strict security policy stops the browser from loading anything that does not come from this site.</p>
+      <p>Only download locomotives from this site's own Download buttons. When a card shows a SHA-256 checksum, you can compare it with your file to make sure it has not been altered.</p>
+      <p>To report a security issue, email the Workshop with the subject “Security issue”.</p>
+    </div></details></li>
     <li class="row"><details><summary>Applicable law and changes</summary><div class="body">
       <p>These terms are governed by French law. If you are a consumer, you keep the protection of the mandatory rules of the country where you live.</p>
       <p>These terms may be updated when the site changes. The version published here applies from its date.</p>
       <p><strong>Last updated:</strong> 12 December 2026.</p>
     </div></details></li>
   </ul>
-  <p class="foot" style="padding:16px 4px 0">© <span class="yr">2026</span> FradeKe2 · The People Workshop. All Assets are original works, all rights reserved. Not affiliated with N3V Games.</p>
+  <p class="foot pad-a">© <span class="yr">2026</span> FradeKe2 · The People Workshop. All Assets are original works, all rights reserved. Not affiliated with N3V Games.</p>
 </div>
 </section>
 
@@ -391,127 +227,6 @@ a{transition:text-underline-offset .2s ease,text-decoration-color .2s ease}
   <a class="tab" href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v.4l-10 6.2L2 6.4V6a1 1 0 0 1 1-1zm-1 3.7 10 6.2 10-6.2V18a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/></svg>Contact</a>
 </nav>
 
-<script>
-{
-  document.documentElement.classList.add('js');
-  /* ---------- Settings ---------- */
-  const CONTACT_EMAIL = 'fradekeii@gmail.com';
-
-  /* ---------- Steam locomotives in the Depot ----------
-     name   : locomotive name
-     wheels : wheel arrangement, e.g. 4-6-2
-     railway: railway company
-     desc   : short description
-     status : available | preparing
-     link   : URL of the .cdp file (leave empty until it is online)
-     credits: optional, name any other author whose work is included
-     template: true only for the placeholder card; delete that line once a real locomotive is added */
-  const LOCOS = [
-    {name:'Locomotive Name', wheels:'4-6-2', railway:'Railway Company', desc:"A short description of the locomotive: its era, its features and what is animated.", status:'available', link:'', credits:'', template:true}
-  ];
-
-  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const wheels = xs => xs.map(x => `<circle cx="${x}" cy="88" r="10" fill="#161312" stroke="#6a615b" stroke-width="3"/>`).join('');
-  const art = `<svg viewBox="0 0 240 110" aria-hidden="true"><rect y="98" width="240" height="4" fill="#5a534f"/><g fill="#342e2b"><rect x="40" y="46" width="124" height="34" rx="4"/><rect x="52" y="26" width="12" height="22"/><rect x="48" y="22" width="20" height="6"/><path d="M98 46q0-14 14-14t14 14z"/><rect x="160" y="26" width="44" height="54" rx="3"/><rect x="170" y="36" width="18" height="16" fill="#c1121f"/><path d="M18 96l24-16v16z"/>${wheels([46,82,110,138,166,196])}</g></svg>`;
-
-  const card = l => `
-    <article class="card">
-      <div class="art">${art}</div>
-      <div class="in">
-        <h3>${esc(l.name)}</h3>
-        <ul class="specs">
-          <li><span>Wheel arrangement</span><b>${esc(l.wheels)}</b></li>
-          <li><span>Railway</span><b>${esc(l.railway)}</b></li>
-        </ul>
-        <p>${esc(l.desc)}</p>
-        ${l.credits ? `<div class="foot" style="margin-top:8px">Credits: ${esc(l.credits)}</div>` : ''}
-        <div class="bar">
-          ${l.template ? '<span class="pill"><i></i>Template</span>' : l.status === 'preparing' ? '<span class="pill wip"><i></i>In Preparation</span>' : '<span class="pill ok"><i></i>Available</span>'}
-          ${l.link ? `<a class="btn tinted get" href="${esc(l.link)}" aria-label="Download ${esc(l.name)}">Download</a>` : `<span class="foot">${l.status === 'preparing' ? 'Coming soon' : 'Link to be added'}</span>`}
-        </div>
-      </div>
-    </article>`;
-  document.getElementById('cards').innerHTML = LOCOS.map(card).join('');
-  const published = LOCOS.filter(l => !l.template).length;
-  document.getElementById('count').textContent = published ? published + (published > 1 ? ' locomotives' : ' locomotive') : 'No locomotives published yet. The card below is a template.';
-
-  /* ---------- Navigation ---------- */
-  const PAGES = ['home','depot','contact'];
-  function route(){
-    let h = location.hash.slice(1);
-    if (!PAGES.includes(h)) h = 'home';
-    PAGES.forEach(p => { document.getElementById('p-'+p).hidden = p !== h; });
-    document.querySelectorAll('.tab, .side-item').forEach(a => {
-      if (a.getAttribute('href') === '#'+h) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
-    });
-    window.scrollTo(0,0);
-    const sec = document.getElementById('p-'+h);
-    sec.classList.remove('page-in'); void sec.offsetWidth; sec.classList.add('page-in');
-  }
-  window.addEventListener('hashchange', route);
-
-  /* Hero intro plays once per visit */
-  const hero = document.querySelector('.hero');
-  if (hero) { hero.classList.add('intro'); setTimeout(() => hero.classList.remove('intro'), 1800); }
-
-  /* Sections fade in once, the first time they come into view */
-  const targets = document.querySelectorAll('#p-home .group, #p-depot .cards, #p-depot .notice, .legal');
-  targets.forEach(el => el.classList.add('reveal'));
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(entries => {
-      entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
-    }, {rootMargin:'0px 0px -8% 0px'});
-    targets.forEach(el => io.observe(el));
-  } else targets.forEach(el => el.classList.add('in'));
-
-  route();
-
-  /* Links that open a legal section */
-  document.addEventListener('click', e => {
-    const a = e.target.closest('[data-to]'); if (!a) return;
-    const target = document.getElementById(a.dataset.to); if (!target) return;
-    setTimeout(() => {
-      const d = target.querySelector('details'); if (d) d.open = true;
-      target.scrollIntoView({block:'start'});
-    }, 120);
-  });
-
-  /* ---------- Contact ---------- */
-  if (CONTACT_EMAIL) document.getElementById('mail-text').textContent = CONTACT_EMAIL;
-  document.getElementById('form').addEventListener('submit', e => {
-    e.preventDefault();
-    const v = id => document.getElementById(id).value.trim();
-    const subject = '[The People Workshop] ' + v('f-subject');
-    const body = `${v('f-msg')}\n\n— ${v('f-name')} (${v('f-mail')})`;
-    const text = `Subject: ${subject}\n\n${body}`;
-    document.getElementById('out-text').textContent = text;
-    const bar = document.getElementById('out-bar');
-    bar.innerHTML = '';
-    const copy = document.createElement('button');
-    copy.className = 'btn tinted'; copy.type = 'button'; copy.textContent = 'Copy Message';
-    copy.addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(text); copy.textContent = 'Message Copied'; copy.classList.remove('copied'); void copy.offsetWidth; copy.classList.add('copied'); }
-      catch { copy.textContent = 'Select the text to copy it'; }
-    });
-    bar.append(copy);
-    const info = document.createElement('span');
-    info.className = 'foot';
-    if (CONTACT_EMAIL) {
-      const a = document.createElement('a');
-      a.className = 'btn plain';
-      a.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      a.textContent = 'Open Email App';
-      bar.append(a);
-      info.textContent = 'To: ' + CONTACT_EMAIL;
-    } else {
-      info.textContent = "The Workshop's email address has not been added yet.";
-    }
-    bar.append(info);
-    document.getElementById('out').hidden = false;
-  });
-
-  document.querySelectorAll('.yr').forEach(n => { n.textContent = new Date().getFullYear(); });
-}
-</script>
+<script src="assets/app.js"></script>
 </body>
 </html>
