@@ -1,14 +1,15 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The People Workshop</title>
-<meta name="claude:search" content="Site d'un créateur de locomotives gratuites pour le simulateur ferroviaire Trainz, dans le style des applications Apple en apparence sombre. Accueil illustré d'une locomotive à vapeur la nuit, dépôt de téléchargement avec recherche et contrôle segmenté, formulaire de contact et politique de confidentialité en sections dépliables. Barre d'onglets flottante sur mobile, barre latérale sur grand écran.">
+<meta name="description" content="Free, hand-made steam locomotives for the Trainz railway simulator.">
+<meta name="claude:search" content="Website of an independent creator who gives away hand-made steam locomotives for the Trainz railway simulator, styled like an Apple app in dark appearance. Home page with a night illustration of a steam locomotive, a depot of downloadable steam locomotives, and a contact and legal page with legal notice, copyright and licence terms, takedown procedure and GDPR privacy policy. Floating tab bar on phones, sidebar on wide screens.">
 <style>
-/* Tokens : apparence sombre uniquement (dark-mode.md › Best practices, cas « immersive media »).
-   Accent foyer : #c4400f en fond de bouton (blanc 5,14:1), #ff9466 en texte (9,68:1 sur #000, 7,84:1 sur #1c1c1e). */
-:root{color-scheme:dark;--bg:#000;--cell:#1c1c1e;--cell-2:#2c2c2e;--label:#fff;--label-2:rgba(235,235,245,.6);--label-3:rgba(235,235,245,.3);--sep:rgba(84,84,88,.6);--fill-2:rgba(120,120,128,.24);--track:rgba(118,118,128,.24);--seg:#636366;--accent:#ff7a45;--accent-fill:#c4400f;--accent-text:#ff9466;--green:#30d158;--orange:#ff9f0a;--glass:rgba(28,28,30,.72);--glass-b:rgba(255,255,255,.12);--r-sm:10px;--r-md:14px;--r-lg:22px;--font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--serif:ui-serif,"New York",Georgia,"Times New Roman",serif;--ease:cubic-bezier(.32,.72,0,1)}
+/* Tokens: dark appearance only (dark-mode.md › Best practices, "immersive media" case).
+   Furnace accent: #c4400f as button fill (white text 5.14:1), #ff9466 as text (9.68:1 on #000, 7.84:1 on #1c1c1e). */
+:root{color-scheme:dark;--bg:#000;--cell:#1c1c1e;--label:#fff;--label-2:rgba(235,235,245,.6);--label-3:rgba(235,235,245,.3);--sep:rgba(84,84,88,.6);--fill-2:rgba(120,120,128,.24);--accent:#ff7a45;--accent-fill:#c4400f;--accent-text:#ff9466;--green:#30d158;--orange:#ff9f0a;--glass:rgba(28,28,30,.72);--glass-b:rgba(255,255,255,.12);--r-sm:10px;--r-md:14px;--r-lg:22px;--font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--serif:ui-serif,"New York",Georgia,"Times New Roman",serif;--ease:cubic-bezier(.32,.72,0,1)}
 *,*::before,*::after{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;font-size:100%}
 body{margin:0;background:var(--bg);color:var(--label);font:400 1.0625rem/1.38 var(--font);-webkit-font-smoothing:antialiased;overflow-x:clip}
@@ -55,18 +56,18 @@ a{color:var(--accent-text)}
       <svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="14" fill="none" stroke="#ff7a45" stroke-width="6" stroke-dasharray="5.5 5.5"/><circle cx="20" cy="20" r="5" fill="#fff"/></svg>
       The People Workshop
     </div>
-    <a class="side-item" href="#accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.5 11.2l1.3 1.5L5 11.7V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1v-8.3l1.2 1 1.3-1.5z"/></svg>Accueil</a>
-    <a class="side-item" href="#depot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a1 1 0 0 1 1 1v3H3V5a1 1 0 0 1 1-1zm-1 6h18v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zm6 2v2h6v-2z"/></svg>Dépôt</a>
-    <a class="side-item" href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v.4l-10 6.2L2 6.4V6a1 1 0 0 1 1-1zm-1 3.7 10 6.2 10-6.2V18a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/></svg>Contact</a>
-    <p class="foot side-note">Contenu gratuit pour Trainz. Site non affilié à N3V Games.</p>
+    <a class="side-item" href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.5 11.2l1.3 1.5L5 11.7V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1v-8.3l1.2 1 1.3-1.5z"/></svg>Home</a>
+    <a class="side-item" href="#depot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a1 1 0 0 1 1 1v3H3V5a1 1 0 0 1 1-1zm-1 6h18v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zm6 2v2h6v-2z"/></svg>Depot</a>
+    <a class="side-item" href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v.4l-10 6.2L2 6.4V6a1 1 0 0 1 1-1zm-1 3.7 10 6.2 10-6.2V18a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/></svg>Contact &amp; Legal</a>
+    <p class="foot side-note">© <span class="yr">2026</span> FradeKe2. All assets are original works, all rights reserved. Not affiliated with N3V Games.</p>
   </aside>
 
   <div>
     <header class="navbar glass">The People Workshop</header>
     <main class="screen">
 
-<!-- ================= ACCUEIL ================= -->
-<section id="p-accueil" data-page>
+<!-- ================= HOME ================= -->
+<section id="p-home" data-page>
 <style>
 .scene-card{margin:16px 0 0;border-radius:var(--r-lg);overflow:hidden;background:linear-gradient(#0c0a09,#22110c 72%,#0f0c0b)}
 .scene{display:block;width:100%;height:auto}
@@ -81,7 +82,7 @@ a{color:var(--accent-text)}
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
 </style>
 <div class="scene-card">
-  <svg class="scene" viewBox="0 0 1200 500" role="img" aria-label="Une locomotive à vapeur 4-12-2 devant une usine fumante, phare allumé, la nuit">
+  <svg class="scene" viewBox="0 0 1200 500" role="img" aria-label="A 4-12-2 steam locomotive in front of a smoking factory at night, headlight on">
     <defs>
       <radialGradient id="glow" cx="22%" cy="88%" r="55%"><stop offset="0" stop-color="#e2482c" stop-opacity=".45"/><stop offset="1" stop-color="#e2482c" stop-opacity="0"/></radialGradient>
       <linearGradient id="beam" x1="1" x2="0"><stop offset="0" stop-color="#ffd9b8" stop-opacity=".55"/><stop offset="1" stop-color="#ffd9b8" stop-opacity="0"/></linearGradient>
@@ -130,10 +131,10 @@ a{color:var(--accent-text)}
 </div>
 <div class="intro">
   <h1 class="display">The People Workshop</h1>
-  <p class="sub">Un atelier de locomotives et de matériel roulant pour Trainz, modélisés à la main et offerts à tous. Pas de compte, pas de paiement : on télécharge et on fait rouler.</p>
+  <p class="sub">Steam locomotives for Trainz, modelled by hand and given away. No account, no payment: download them and put them on your rails.</p>
   <div class="actions">
-    <a class="btn prominent" href="#depot">Ouvrir le dépôt</a>
-    <a class="btn tinted" href="#contact">Écrire à l'atelier</a>
+    <a class="btn prominent" href="#depot">Open the Depot</a>
+    <a class="btn tinted" href="#contact">Contact the Workshop</a>
   </div>
 </div>
 
@@ -156,65 +157,55 @@ a{color:var(--accent-text)}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
 </style>
 <div class="group">
-  <h2 class="title-2">L'atelier</h2>
+  <h2 class="title-2">The Workshop</h2>
   <ul class="list">
-    <li class="row has-ic"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.2 14.2-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4z"/></svg></span><div><b>Libre d'accès</b><span class="sub">Aucun compte, aucun paiement, aucune publicité.</span></div></li>
-    <li class="row has-ic"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zm8.6 5.1 1.9 1.5-2 3.4-2.3-.9a7.9 7.9 0 0 1-1.8 1l-.3 2.4h-4l-.3-2.4a7.9 7.9 0 0 1-1.8-1l-2.3.9-2-3.4 1.9-1.5a7.6 7.6 0 0 1 0-2.1L1.5 10l2-3.4 2.3.9a7.9 7.9 0 0 1 1.8-1L7.9 4h4l.3 2.4a7.9 7.9 0 0 1 1.8 1l2.3-.9 2 3.4-1.9 1.5a7.6 7.6 0 0 1 0 2.1z" transform="translate(1 -.5)"/></svg></span><div><b>Modélisé dans Blender</b><span class="sub">Châssis, embiellage, cloches et pantographes faits à la main.</span></div></li>
-    <li class="row has-ic"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v11a3 3 0 0 1-3 3l2 3h-2.2l-2-3h-3.6l-2 3H6l2-3a3 3 0 0 1-3-3zm2 2v4h10V6zm1.5 7a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm7 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/></svg></span><div><b>Pensé pour Trainz</b><span class="sub">Des paquets .cdp à importer dans le Content Manager.</span></div></li>
+    <li class="row has-ic"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.2 14.2-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4z"/></svg></span><div><b>Free to download</b><span class="sub">No account, no payment, no advertising.</span></div></li>
+    <li class="row has-ic"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zm8.6 5.1 1.9 1.5-2 3.4-2.3-.9a7.9 7.9 0 0 1-1.8 1l-.3 2.4h-4l-.3-2.4a7.9 7.9 0 0 1-1.8-1l-2.3.9-2-3.4 1.9-1.5a7.6 7.6 0 0 1 0-2.1L1.5 10l2-3.4 2.3.9a7.9 7.9 0 0 1 1.8-1L7.9 4h4l.3 2.4a7.9 7.9 0 0 1 1.8 1l2.3-.9 2 3.4-1.9 1.5a7.6 7.6 0 0 1 0 2.1z" transform="translate(1 -.5)"/></svg></span><div><b>Made in Blender</b><span class="sub">Frames, valve gear, bells and animations built by hand.</span></div></li>
+    <li class="row has-ic"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v11a3 3 0 0 1-3 3l2 3h-2.2l-2-3h-3.6l-2 3H6l2-3a3 3 0 0 1-3-3zm2 2v4h10V6zm1.5 7a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm7 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/></svg></span><div><b>Built for Trainz</b><span class="sub">Delivered as .cdp packages for the Content Manager.</span></div></li>
   </ul>
 </div>
 
 <div class="group two">
   <div>
-    <h2 class="title-2">Sur l'établi</h2>
+    <h2 class="title-2">On the Workbench</h2>
     <ul class="list" aria-label="Union Pacific 9000">
-      <li class="row"><b>Union Pacific 9000</b><span class="val">Vapeur</span></li>
-      <li class="row">Disposition d'essieux<span class="val">4-12-2</span></li>
-      <li class="row">Roues motrices<span class="val">12</span></li>
-      <li class="row">Cylindres<span class="val">3</span></li>
+      <li class="row"><b>Union Pacific 9000</b><span class="val">Steam</span></li>
+      <li class="row">Wheel arrangement<span class="val">4-12-2</span></li>
+      <li class="row">Driving wheels<span class="val">12</span></li>
+      <li class="row">Cylinders<span class="val">3</span></li>
     </ul>
   </div>
   <div>
-    <h2 class="title-2">Avancement</h2>
+    <h2 class="title-2">Progress</h2>
     <ul class="list">
-      <li class="row">Caisse et châssis<span class="status ok"><i></i>Fait</span></li>
-      <li class="row">Embiellage et roues<span class="status ok"><i></i>Fait</span></li>
-      <li class="row">Cloche animée<span class="status wip"><i></i>En cours</span></li>
-      <li class="row">Allègement du maillage<span class="status wip"><i></i>En cours</span></li>
-      <li class="row">Test dans Trainz<span class="status"><i></i>À venir</span></li>
+      <li class="row">Body and frame<span class="status ok"><i></i>Done</span></li>
+      <li class="row">Valve gear and wheels<span class="status ok"><i></i>Done</span></li>
+      <li class="row">Animated bell<span class="status wip"><i></i>In progress</span></li>
+      <li class="row">Mesh optimisation<span class="status wip"><i></i>In progress</span></li>
+      <li class="row">Testing in Trainz<span class="status"><i></i>Up next</span></li>
     </ul>
   </div>
 </div>
 
 <div class="group">
-  <h2 class="title-2">Installer une machine</h2>
+  <h2 class="title-2">Installing a Locomotive</h2>
   <ol class="list">
-    <li class="row"><span class="num">1</span><div><b>Télécharger le paquet .cdp</b><span class="sub">Depuis la fiche de la machine, dans le dépôt.</span></div></li>
-    <li class="row"><span class="num">2</span><div><b>Ouvrir le Content Manager</b><span class="sub">Depuis le lanceur de Trainz.</span></div></li>
-    <li class="row"><span class="num">3</span><div><b>Importer le fichier</b><span class="sub">Avec la fonction d'import de contenu.</span></div></li>
-    <li class="row"><span class="num">4</span><div><b>Vérifier les dépendances</b><span class="sub">Téléchargez celles qui manquent depuis le Download Station.</span></div></li>
+    <li class="row"><span class="num">1</span><div><b>Download the .cdp package</b><span class="sub">From the locomotive's card in the Depot.</span></div></li>
+    <li class="row"><span class="num">2</span><div><b>Open Content Manager</b><span class="sub">From the Trainz launcher.</span></div></li>
+    <li class="row"><span class="num">3</span><div><b>Import the file</b><span class="sub">Using the import content function.</span></div></li>
+    <li class="row"><span class="num">4</span><div><b>Check dependencies</b><span class="sub">Download anything missing from the Download Station.</span></div></li>
   </ol>
+  <p class="foot" style="padding:8px 16px 0">Back up your Trainz installation before installing third-party content.</p>
 </div>
 </section>
 
-<!-- ================= DÉPÔT ================= -->
+<!-- ================= DEPOT ================= -->
 <section id="p-depot" data-page hidden>
 <style>
 .large-title{font:700 2.125rem/41px var(--font);letter-spacing:-.02em;padding:16px 4px 4px}
 @media (min-width:900px){.large-title{padding-top:0}}
-.page-sub{padding:0 4px 16px;max-width:60ch}
-.search{position:relative;margin-bottom:12px}
-.search svg{position:absolute;left:12px;top:50%;width:18px;height:18px;transform:translateY(-50%);fill:var(--label-2)}
-.field{width:100%;min-height:44px;padding:0 16px;border:0;border-radius:var(--r-md);background:var(--fill-2);color:var(--label);font:400 1.0625rem/1.2 var(--font)}
-.field::placeholder{color:var(--label-2)}
-.field:focus{outline:2px solid var(--accent);outline-offset:0}
-.search .field{padding-left:40px}
-.seg-wrap{overflow-x:auto;padding:8px 0;margin:0 -4px}
-.seg{display:inline-flex;gap:2px;padding:2px;border-radius:9px;background:var(--track);margin:0 4px}
-.seg button{position:relative;min-height:32px;min-width:44px;padding:0 14px;border:0;border-radius:7px;background:none;color:var(--label);font:500 .9375rem/1 var(--font);cursor:pointer;white-space:nowrap}
-.seg button::before{content:"";position:absolute;inset:-7px -2px}
-.seg button[aria-pressed=true]{background:var(--seg);box-shadow:0 1px 2px rgba(0,0,0,.3)}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px;margin-top:12px}
+.page-sub{padding:0 4px 16px;max-width:62ch}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px;margin-top:4px}
 .card{display:flex;flex-direction:column;background:var(--cell);border-radius:var(--r-lg);overflow:hidden}
 .card svg{display:block;width:100%;height:auto;background:linear-gradient(#1b1210,#121010)}
 .card .in{display:flex;flex-direction:column;gap:4px;flex:1;padding:14px 16px 16px}
@@ -222,21 +213,17 @@ a{color:var(--accent-text)}
 .card .meta{font-size:.9375rem;color:var(--label-2)}
 .card p{font-size:.9375rem;line-height:20px;color:var(--label-2);flex:1;margin-top:4px}
 .card .bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:12px}
-.empty{grid-column:1/-1;text-align:center;padding:40px 16px;background:var(--cell);border-radius:var(--r-lg)}
+.notice{margin-top:20px;background:var(--cell);border-radius:var(--r-lg);padding:14px 16px;font-size:.9375rem;line-height:20px;color:var(--label-2)}
+.notice b{color:var(--label);font-weight:600}
 </style>
-<h1 class="large-title">Dépôt</h1>
-<p class="page-sub sub">Toutes les machines de l'atelier, gratuites. Usage personnel libre ; merci de ne pas les revendre ni les republier ailleurs sans accord.</p>
-<div class="search">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3a7 7 0 0 1 5.6 11.2l5 5-1.4 1.4-5-5A7 7 0 1 1 10 3zm0 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/></svg>
-  <input class="field" id="q" type="search" placeholder="Rechercher une machine" aria-label="Rechercher une machine" autocomplete="off">
-</div>
-<div class="seg-wrap"><div class="seg" id="seg" role="group" aria-label="Catégorie"></div></div>
-<p class="foot" id="count" aria-live="polite" style="padding:4px 4px 0"></p>
+<h1 class="large-title">Steam Locomotives</h1>
+<p class="page-sub sub">Every steam locomotive from the Workshop, free to download for personal use in Trainz.</p>
+<p class="foot" id="count" style="padding:0 4px 8px"></p>
 <div class="cards" id="cards"></div>
-<p class="foot" style="padding:16px 4px 0">Les fiches marquées « Exemple » sont des emplacements de démonstration, à remplacer par vos propres créations.</p>
+<div class="notice"><b>Original work, all rights reserved.</b> These assets are created by FradeKe2 and protected by copyright. Free to download and use, but not to re-upload, sell or claim as your own. Read the <a href="#contact" data-to="licence">licence</a> before downloading.</div>
 </section>
 
-<!-- ================= CONTACT & CONFIDENTIALITÉ ================= -->
+<!-- ================= CONTACT & LEGAL ================= -->
 <section id="p-contact" data-page hidden>
 <style>
 .form-list .row{display:block;padding:6px 16px}
@@ -250,56 +237,146 @@ a{color:var(--accent-text)}
 .out{margin-top:16px;background:var(--cell);border-radius:var(--r-lg);padding:16px}
 .out pre{white-space:pre-wrap;font:400 .9375rem/20px var(--font);margin:0 0 14px}
 .out .bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.pol details summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:11px 16px;cursor:pointer;list-style:none;font-weight:400}
-.pol details summary::-webkit-details-marker{display:none}
-.pol details summary::after{content:"";flex:none;width:8px;height:8px;border-right:2px solid var(--label-3);border-bottom:2px solid var(--label-3);transform:rotate(-45deg);transition:transform .3s var(--ease)}
-.pol details[open] summary::after{transform:rotate(45deg)}
-.pol details p{padding:0 16px 14px;color:var(--label-2);font-size:.9375rem;line-height:21px}
-.pol details p strong{color:var(--label);font-weight:600}
+.jump{display:flex;flex-wrap:wrap;gap:8px;padding:0 4px 4px}
+.legal li.row{display:block;padding:0}
+.legal summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:11px 16px;cursor:pointer;list-style:none}
+.legal summary::-webkit-details-marker{display:none}
+.legal summary::after{content:"";flex:none;width:8px;height:8px;border-right:2px solid var(--label-3);border-bottom:2px solid var(--label-3);transform:rotate(-45deg);transition:transform .3s var(--ease)}
+.legal details[open] summary::after{transform:rotate(45deg)}
+.legal .body{padding:0 16px 16px;color:var(--label-2);font-size:.9375rem;line-height:21px}
+.legal .body p+p,.legal .body p+ul,.legal .body ul+p{margin-top:10px}
+.legal .body ul{margin:6px 0 0;padding-left:20px}
+.legal .body li+li{margin-top:4px}
+.legal .body strong{color:var(--label);font-weight:600}
 </style>
-<h1 class="large-title">Contact et confidentialité</h1>
-<p class="page-sub sub">Une question, un bug sur une machine, une idée à construire ? Écrivez à l'atelier. Plus bas, ce que le site fait de vos données.</p>
+<h1 class="large-title">Contact &amp; Legal</h1>
+<p class="page-sub sub">Questions, bug reports and copyright requests all come to the Workshop. Below: who publishes this site, who owns the assets, what you may do with them, and how your data is handled.</p>
 
 <div class="two">
   <div>
-    <h2 class="hdr">Votre message</h2>
+    <h2 class="hdr">Your Message</h2>
     <form id="form">
       <ul class="list form-list">
-        <li class="row"><label for="f-nom">Nom ou pseudo</label><input id="f-nom" required autocomplete="nickname" placeholder="Votre nom"></li>
-        <li class="row"><label for="f-mail">E-mail</label><input id="f-mail" type="email" required autocomplete="email" inputmode="email" placeholder="vous@exemple.fr"></li>
-        <li class="row"><label for="f-sujet">Sujet</label>
-          <select id="f-sujet"><option>Question sur une machine</option><option>Signaler un bug</option><option>Suggestion de machine</option><option>Autre</option></select></li>
-        <li class="row"><label for="f-msg">Message</label><textarea id="f-msg" required placeholder="Version de Trainz, nom de la machine, ce qui se passe…"></textarea></li>
+        <li class="row"><label for="f-name">Name or username</label><input id="f-name" required autocomplete="nickname" placeholder="Your name"></li>
+        <li class="row"><label for="f-mail">Email</label><input id="f-mail" type="email" required autocomplete="email" inputmode="email" placeholder="you@example.com"></li>
+        <li class="row"><label for="f-subject">Subject</label>
+          <select id="f-subject"><option>Question about a locomotive</option><option>Bug report</option><option>Copyright or takedown request</option><option>Permission request</option><option>Privacy request</option><option>Other</option></select></li>
+        <li class="row"><label for="f-msg">Message</label><textarea id="f-msg" required placeholder="Trainz version, locomotive name, what happens…"></textarea></li>
       </ul>
       <div class="below">
-        <button class="btn prominent" type="submit" style="width:100%">Préparer le message</button>
-        <p class="foot" style="margin-top:8px">Ce formulaire rédige votre message sans l'envoyer. Vous l'envoyez ensuite depuis votre messagerie.</p>
+        <button class="btn prominent" type="submit" style="width:100%">Prepare Message</button>
+        <p class="foot" style="margin-top:8px">This form only drafts your message in your browser. Nothing is sent or stored by this site; you send the message from your own email app.</p>
       </div>
     </form>
     <div class="out" id="out" hidden><pre id="out-text"></pre><div class="bar" id="out-bar"></div></div>
   </div>
   <div>
-    <h2 class="hdr">Joindre l'atelier</h2>
+    <h2 class="hdr">Reach the Workshop</h2>
     <ul class="list">
-      <li class="row">E-mail<span class="val" id="mail-text">À renseigner</span></li>
-      <li class="row">Délai de réponse<span class="val">Quelques jours</span></li>
-      <li class="row">Tenu par<span class="val">Un créateur indépendant</span></li>
+      <li class="row">Email<span class="val" id="mail-text">To be added</span></li>
+      <li class="row">Response time<span class="val">Within 7 days</span></li>
+      <li class="row">Takedown requests<span class="val">Handled first</span></li>
     </ul>
-    <p class="foot" style="padding:8px 16px 0">Pour un bug, indiquez votre version de Trainz et le nom de la machine. Une capture aide beaucoup.</p>
+    <p class="foot" style="padding:8px 16px 0">For a copyright or takedown request, choose that subject and follow the steps under “Copyright complaints and takedown”.</p>
   </div>
 </div>
 
-<div class="group">
-  <h2 class="title-2">Politique de confidentialité</h2>
-  <ul class="list pol">
-    <li class="row" style="display:block;padding:0"><details open><summary>Ce que le site collecte</summary><p>Rien. Le site ne demande aucun compte, ne dépose aucun cookie, n'utilise aucun outil de mesure d'audience et n'affiche aucune publicité. Il ne charge aucune police, image ou script depuis un autre site.</p></details></li>
-    <li class="row" style="display:block;padding:0"><details><summary>Qui gère le site</summary><p>Un site personnel et non commercial. <strong>Responsable :</strong> à renseigner. <strong>Hébergeur :</strong> à renseigner.</p></details></li>
-    <li class="row" style="display:block;padding:0"><details><summary>Téléchargements</summary><p>Les fichiers .cdp peuvent être hébergés sur une plateforme extérieure, qui applique sa propre politique de confidentialité au moment du téléchargement.</p></details></li>
-    <li class="row" style="display:block;padding:0"><details><summary>Quand vous écrivez à l'atelier</summary><p>L'atelier reçoit votre adresse, votre nom ou pseudo et votre message. Ils servent uniquement à vous répondre, ne sont ni vendus ni partagés, et sont supprimés une fois l'échange terminé.</p></details></li>
-    <li class="row" style="display:block;padding:0"><details><summary>Vos droits</summary><p>Conformément au RGPD, vous pouvez demander à consulter, corriger ou effacer vos données, ou vous opposer à leur usage, en écrivant à l'atelier. En cas de désaccord, vous pouvez saisir la CNIL (cnil.fr).</p></details></li>
-    <li class="row" style="display:block;padding:0"><details><summary>Mises à jour</summary><p>Cette politique peut évoluer si le site change. Dernière mise à jour : décembre 2026.</p></details></li>
+<div class="group legal">
+  <h2 class="title-2">Legal Notice</h2>
+  <ul class="list">
+    <li class="row" id="notice"><details open><summary>Publisher and host</summary><div class="body">
+      <p><strong>Publisher:</strong> The People Workshop, a free, non-commercial personal website published by a private individual under the name <strong>FradeKe2</strong>. As French law allows for non-professional publishers, the publisher's identity has been provided to the host and is not displayed publicly.</p>
+      <p><strong>Publication director:</strong> FradeKe2.</p>
+      <p><strong>Contact:</strong> see “Reach the Workshop” above.</p>
+      <p><strong>Host:</strong> GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States, <a href="https://github.com">github.com</a>.</p>
+    </div></details></li>
   </ul>
-  <p class="foot" style="padding:16px 4px 0">© <span id="yr">2026</span> The People Workshop. Contenu gratuit, site non affilié à N3V Games ni à l'éditeur de Trainz.</p>
+</div>
+
+<div class="group legal">
+  <h2 class="title-2">Copyright and Licence</h2>
+  <ul class="list">
+    <li class="row" id="ownership"><details open><summary>Ownership of the assets</summary><div class="body">
+      <p>All 3D models, textures, animations, scripts, configuration files, images, illustrations and text published on this site (the “Assets”) are original works created by <strong>FradeKe2</strong>, unless a locomotive's card credits another author. They are protected by copyright under the French Intellectual Property Code and international copyright treaties.</p>
+      <p>Free does not mean public domain. FradeKe2 keeps all rights in the Assets, except the limited rights granted in the licence below. Any use not expressly allowed requires prior written permission.</p>
+    </div></details></li>
+    <li class="row" id="licence"><details><summary>Licence: what you may do</summary><div class="body">
+      <p>By downloading an Asset, you receive a free, personal, non-exclusive and non-transferable licence to:</p>
+      <ul>
+        <li>install and use it in Trainz for your own non-commercial use;</li>
+        <li>modify it for your own private use;</li>
+        <li>show it in screenshots, videos and streams, including monetised ones, with credit to “The People Workshop by FradeKe2”.</li>
+      </ul>
+      <p><strong>You may not</strong>, without prior written permission:</p>
+      <ul>
+        <li>re-upload, mirror, share or redistribute an Asset or a modified version of it, on any website, the Download Station, Discord or any other service: link to this site instead;</li>
+        <li>sell an Asset, include it in a paid pack, or place it behind a paywall, subscription or donation reward;</li>
+        <li>remove credits or present an Asset, in whole or in part, as your own work;</li>
+        <li>extract parts of an Asset for use in other content, other simulators or games;</li>
+        <li>use an Asset to train or build an artificial-intelligence model or dataset.</li>
+      </ul>
+      <p>Requests for permission go to the Workshop's email address. The licence ends automatically if its terms are not respected.</p>
+    </div></details></li>
+    <li class="row" id="trademarks"><details><summary>Trademarks and affiliation</summary><div class="body">
+      <p>Trainz is a trademark of N3V Games Pty Ltd. This site is independent and is not affiliated with, endorsed by or sponsored by N3V Games.</p>
+      <p>Railway company names, logos and liveries, such as Union Pacific, belong to their respective owners. They are used only to identify the historical locomotive that an Asset depicts, and imply no affiliation or endorsement.</p>
+    </div></details></li>
+    <li class="row" id="takedown"><details><summary>Copyright complaints and takedown</summary><div class="body">
+      <p>If you believe that something on this site infringes your copyright, trademark or any other right, please contact the Workshop directly by email, with the subject “Copyright or takedown request”. This is the fastest way to have content removed.</p>
+      <p>Please include:</p>
+      <ul>
+        <li>your name and contact details, and the organisation you represent, if any;</li>
+        <li>the Asset concerned: its name and its link on this site;</li>
+        <li>the work or right you believe is infringed, with a description or proof of your rights;</li>
+        <li>why you believe the content infringes it;</li>
+        <li>a statement that the information in your request is accurate and made in good faith.</li>
+      </ul>
+      <p>Once a complete request is received, the Asset concerned is taken offline promptly, and in any case within 7 days, while the request is reviewed. You will receive a reply by email. This does not limit your right to contact the host or the competent authorities.</p>
+    </div></details></li>
+    <li class="row" id="disclaimer"><details><summary>Disclaimer and liability</summary><div class="body">
+      <p>The Assets are provided free of charge, “as is”, without any warranty of any kind, including fitness for a particular purpose or compatibility with your version of Trainz. Back up your installation before installing any content.</p>
+      <p>To the extent permitted by applicable law, FradeKe2 is not liable for any damage, loss of data or malfunction resulting from downloading or using the Assets or this site. Nothing in these terms limits any liability that cannot be limited under applicable law.</p>
+      <p>Links to other websites are provided for convenience; the Workshop is not responsible for their content.</p>
+    </div></details></li>
+  </ul>
+</div>
+
+<div class="group legal">
+  <h2 class="title-2">Privacy Policy</h2>
+  <ul class="list">
+    <li class="row" id="privacy"><details open><summary>What this site collects</summary><div class="body">
+      <p><strong>Nothing.</strong> This site has no accounts, no cookies, no analytics, no advertising and no tracking. It loads no fonts, images or scripts from any other website. The contact form runs entirely in your browser and sends nothing.</p>
+    </div></details></li>
+    <li class="row"><details><summary>Data controller</summary><div class="body">
+      <p>The controller of the personal data described here is the publisher, FradeKe2, reachable at the Workshop's email address. This policy follows the EU General Data Protection Regulation (GDPR) and the French Data Protection Act.</p>
+    </div></details></li>
+    <li class="row"><details><summary>Hosting and downloads</summary><div class="body">
+      <p>This site and its download files are hosted by GitHub, Inc. When you visit the site or download a file, GitHub may record technical information such as your IP address, to keep its service secure. GitHub processes this information under its own <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">privacy statement</a>. GitHub is based in the United States, so this information may be processed outside the European Union.</p>
+    </div></details></li>
+    <li class="row"><details><summary>When you email the Workshop</summary><div class="body">
+      <p><strong>Data:</strong> your email address, your name or username, and the content of your message and any attachments.</p>
+      <p><strong>Purpose:</strong> to answer you, and to handle permission, privacy and takedown requests.</p>
+      <p><strong>Legal basis:</strong> the publisher's legitimate interest in answering the messages it receives (Article 6(1)(f) GDPR).</p>
+      <p><strong>Recipients:</strong> no one. Your data is never sold, shared or used to send you anything else. The publisher's email provider stores messages as a technical service.</p>
+      <p><strong>Retention:</strong> as long as needed to handle your request, then deleted no later than 12 months after the last exchange. Takedown requests may be kept longer if needed to establish or defend legal claims.</p>
+    </div></details></li>
+    <li class="row"><details><summary>Your rights</summary><div class="body">
+      <p>You have the right to access, correct and erase your data, to restrict or object to its use, and to receive it in a portable format. You may also give instructions about what happens to your data after your death. To exercise these rights, email the Workshop with the subject “Privacy request”.</p>
+      <p>If you are not satisfied with the answer, you can lodge a complaint with the French data protection authority, the CNIL (<a href="https://www.cnil.fr">cnil.fr</a>), or with the authority of your country.</p>
+    </div></details></li>
+  </ul>
+</div>
+
+<div class="group legal">
+  <h2 class="title-2">General</h2>
+  <ul class="list">
+    <li class="row"><details><summary>Applicable law and changes</summary><div class="body">
+      <p>These terms are governed by French law. If you are a consumer, you keep the protection of the mandatory rules of the country where you live.</p>
+      <p>These terms may be updated when the site changes. The version published here applies from its date.</p>
+      <p><strong>Last updated:</strong> 12 December 2026.</p>
+    </div></details></li>
+  </ul>
+  <p class="foot" style="padding:16px 4px 0">© <span class="yr">2026</span> FradeKe2 · The People Workshop. All Assets are original works, all rights reserved. Not affiliated with N3V Games.</p>
 </div>
 </section>
 
@@ -308,88 +385,49 @@ a{color:var(--accent-text)}
 </div>
 
 <nav class="tabbar glass" aria-label="Navigation">
-  <a class="tab" href="#accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.5 11.2l1.3 1.5L5 11.7V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1v-8.3l1.2 1 1.3-1.5z"/></svg>Accueil</a>
-  <a class="tab" href="#depot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a1 1 0 0 1 1 1v3H3V5a1 1 0 0 1 1-1zm-1 6h18v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zm6 2v2h6v-2z"/></svg>Dépôt</a>
+  <a class="tab" href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.5 11.2l1.3 1.5L5 11.7V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1v-8.3l1.2 1 1.3-1.5z"/></svg>Home</a>
+  <a class="tab" href="#depot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a1 1 0 0 1 1 1v3H3V5a1 1 0 0 1 1-1zm-1 6h18v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zm6 2v2h6v-2z"/></svg>Depot</a>
   <a class="tab" href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v.4l-10 6.2L2 6.4V6a1 1 0 0 1 1-1zm-1 3.7 10 6.2 10-6.2V18a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/></svg>Contact</a>
 </nav>
 
 <script>
 {
-  /* ---------- Réglages à compléter ---------- */
-  const CONTACT_EMAIL = ''; // ex. 'atelier@exemple.fr'
+  /* ---------- Settings ---------- */
+  const CONTACT_EMAIL = ''; // e.g. 'workshop@example.com'
 
-  /* ---------- Machines du dépôt ----------
-     type : vapeur | diesel | electrique | materiel
-     etat : dispo | prep
-     lien : adresse du fichier .cdp (vide tant qu'il n'est pas en ligne)
-     ex   : true pour une fiche d'exemple à remplacer */
-  const MACHINES = [
-    {nom:'Union Pacific 9000', type:'vapeur', meta:'4-12-2 · Union Pacific', desc:"Trois cylindres et douze roues motrices sur un seul châssis. Cloche animée et allègement du maillage en cours.", etat:'prep', lien:''},
-    {nom:'Locotender 030', type:'vapeur', meta:'Manœuvre', desc:"Petite machine de dépôt pour les gares de triage et les embranchements industriels.", etat:'dispo', lien:'', ex:true},
-    {nom:'Diesel de manœuvre', type:'diesel', meta:'Triage', desc:"Locomotive à capot pour les manœuvres de wagons et les trains de service.", etat:'dispo', lien:'', ex:true},
-    {nom:'Électrique BB', type:'electrique', meta:'Ligne', desc:"Machine électrique à deux bogies avec pantographes animés.", etat:'dispo', lien:'', ex:true},
-    {nom:'Fourgon à bagages', type:'materiel', meta:'Voiture bois', desc:"Fourgon à caisse en bois pour accompagner les trains de voyageurs à vapeur.", etat:'dispo', lien:'', ex:true}
+  /* ---------- Steam locomotives in the Depot ----------
+     status : available | preparing
+     link   : URL of the .cdp file (leave empty until it is online)
+     credits: optional, name any other author whose work is included */
+  const LOCOS = [
+    {name:'Union Pacific 9000', meta:'4-12-2 · Union Pacific', desc:"Three cylinders and twelve driving wheels on a single rigid frame. Animated bell and mesh optimisation in progress.", status:'preparing', link:'', credits:''}
   ];
 
-  const TYPES = {tout:'Toutes', vapeur:'Vapeur', diesel:'Diesel', electrique:'Électrique', materiel:'Matériel'};
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const wheels = xs => xs.map(x => `<circle cx="${x}" cy="88" r="10" fill="#161312" stroke="#6a615b" stroke-width="3"/>`).join('');
-  const SIL = {
-    vapeur: `<rect x="40" y="46" width="124" height="34" rx="4"/><rect x="52" y="26" width="12" height="22"/><rect x="48" y="22" width="20" height="6"/><path d="M98 46q0-14 14-14t14 14z"/><rect x="160" y="26" width="44" height="54" rx="3"/><rect x="170" y="36" width="18" height="16" fill="#e2482c"/><path d="M18 96l24-16v16z"/>${wheels([46,82,110,138,166,196])}`,
-    diesel: `<rect x="36" y="46" width="120" height="34" rx="3"/><rect x="150" y="26" width="50" height="54" rx="3"/><rect x="162" y="36" width="26" height="14" fill="#8b98a1"/><rect x="56" y="40" width="10" height="8"/>${wheels([56,84,160,188])}`,
-    electrique: `<rect x="26" y="36" width="188" height="44" rx="8"/><g fill="#8b98a1"><rect x="40" y="46" width="18" height="12"/><rect x="182" y="46" width="18" height="12"/></g><path d="M92 36l18-18 18 18M98 18h24M128 36l18-18 18 18" fill="none" stroke="#6a615b" stroke-width="3"/>${wheels([48,74,166,192])}`,
-    materiel: `<rect x="28" y="32" width="184" height="48" rx="3"/><g stroke="#3b3532" stroke-width="2"><path d="M28 44H212M28 56H212M28 68H212"/></g><rect x="104" y="38" width="32" height="40" fill="#1a1615"/>${wheels([50,76,164,190])}`
-  };
-  const art = t => `<svg viewBox="0 0 240 110" aria-hidden="true"><rect y="98" width="240" height="4" fill="#5a534f"/><g fill="#2c2725">${SIL[t]}</g></svg>`;
+  const art = `<svg viewBox="0 0 240 110" aria-hidden="true"><rect y="98" width="240" height="4" fill="#5a534f"/><g fill="#2c2725"><rect x="40" y="46" width="124" height="34" rx="4"/><rect x="52" y="26" width="12" height="22"/><rect x="48" y="22" width="20" height="6"/><path d="M98 46q0-14 14-14t14 14z"/><rect x="160" y="26" width="44" height="54" rx="3"/><rect x="170" y="36" width="18" height="16" fill="#e2482c"/><path d="M18 96l24-16v16z"/>${wheels([46,82,110,138,166,196])}</g></svg>`;
 
-  let filtre = 'tout', q = '';
-  const seg = document.getElementById('seg');
-  const qIn = document.getElementById('q');
-  seg.innerHTML = Object.entries(TYPES).map(([k,v]) => `<button type="button" data-f="${k}" aria-pressed="${k==='tout'}">${v}</button>`).join('');
-  seg.addEventListener('click', e => {
-    const b = e.target.closest('[data-f]'); if (!b) return;
-    filtre = b.dataset.f;
-    seg.querySelectorAll('[data-f]').forEach(x => x.setAttribute('aria-pressed', x === b));
-    render();
-  });
-  qIn.addEventListener('input', () => { q = qIn.value.trim().toLowerCase(); render(); });
-
-  function statut(m){
-    if (m.ex) return `<span class="status"><i></i>Exemple</span>`;
-    if (m.etat === 'prep') return `<span class="status wip"><i></i>En préparation</span>`;
-    return `<span class="status ok"><i></i>Disponible</span>`;
-  }
-  function action(m){
-    if (m.lien) return `<a class="btn tinted" href="${esc(m.lien)}">Télécharger</a>`;
-    return `<span class="foot">${m.etat === 'prep' ? 'Bientôt disponible' : 'Lien à ajouter'}</span>`;
-  }
-  function render(){
-    const list = MACHINES.filter(m => (filtre==='tout' || m.type===filtre) && (!q || (m.nom+' '+m.meta+' '+m.desc).toLowerCase().includes(q)));
-    document.getElementById('count').textContent = list.length + (list.length > 1 ? ' machines' : ' machine');
-    document.getElementById('cards').innerHTML = list.length ? list.map(m => `
-      <article class="card">${art(m.type)}
-        <div class="in">
-          <h3>${esc(m.nom)}</h3>
-          <div class="meta">${esc(TYPES[m.type])} · ${esc(m.meta)}</div>
-          <p>${esc(m.desc)}</p>
-          <div class="bar">${statut(m)}${action(m)}</div>
+  const card = l => `
+    <article class="card">${art}
+      <div class="in">
+        <h3>${esc(l.name)}</h3>
+        <div class="meta">${esc(l.meta)}</div>
+        <p>${esc(l.desc)}</p>
+        ${l.credits ? `<div class="foot">Credits: ${esc(l.credits)}</div>` : ''}
+        <div class="bar">
+          ${l.status === 'preparing' ? '<span class="status wip"><i></i>In preparation</span>' : '<span class="status ok"><i></i>Available</span>'}
+          ${l.link ? `<a class="btn tinted" href="${esc(l.link)}">Download</a>` : `<span class="foot">${l.status === 'preparing' ? 'Coming soon' : 'Link to be added'}</span>`}
         </div>
-      </article>`).join('')
-      : `<div class="empty"><p style="font-weight:600">Aucune machine trouvée</p><p class="sub" style="margin:4px 0 12px">Essayez un autre mot ou une autre catégorie.</p><button class="btn plain" type="button" id="reset">Tout afficher</button></div>`;
-  }
-  document.getElementById('cards').addEventListener('click', e => {
-    if (e.target.id !== 'reset') return;
-    q = ''; qIn.value = ''; filtre = 'tout';
-    seg.querySelectorAll('[data-f]').forEach(x => x.setAttribute('aria-pressed', x.dataset.f === 'tout'));
-    render();
-  });
-  render();
+      </div>
+    </article>`;
+  document.getElementById('cards').innerHTML = LOCOS.map(card).join('');
+  document.getElementById('count').textContent = LOCOS.length + (LOCOS.length > 1 ? ' locomotives' : ' locomotive');
 
   /* ---------- Navigation ---------- */
-  const PAGES = ['accueil','depot','contact'];
+  const PAGES = ['home','depot','contact'];
   function route(){
     let h = location.hash.slice(1);
-    if (!PAGES.includes(h)) h = 'accueil';
+    if (!PAGES.includes(h)) h = 'home';
     PAGES.forEach(p => { document.getElementById('p-'+p).hidden = p !== h; });
     document.querySelectorAll('.tab, .side-item').forEach(a => {
       if (a.getAttribute('href') === '#'+h) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
@@ -399,22 +437,32 @@ a{color:var(--accent-text)}
   window.addEventListener('hashchange', route);
   route();
 
+  /* Links that open a legal section */
+  document.addEventListener('click', e => {
+    const a = e.target.closest('[data-to]'); if (!a) return;
+    const target = document.getElementById(a.dataset.to); if (!target) return;
+    setTimeout(() => {
+      const d = target.querySelector('details'); if (d) d.open = true;
+      target.scrollIntoView({block:'start'});
+    }, 120);
+  });
+
   /* ---------- Contact ---------- */
   if (CONTACT_EMAIL) document.getElementById('mail-text').textContent = CONTACT_EMAIL;
   document.getElementById('form').addEventListener('submit', e => {
     e.preventDefault();
     const v = id => document.getElementById(id).value.trim();
-    const sujet = '[The People Workshop] ' + v('f-sujet');
-    const corps = `${v('f-msg')}\n\n— ${v('f-nom')} (${v('f-mail')})`;
-    const texte = `Objet : ${sujet}\n\n${corps}`;
-    document.getElementById('out-text').textContent = texte;
+    const subject = '[The People Workshop] ' + v('f-subject');
+    const body = `${v('f-msg')}\n\n— ${v('f-name')} (${v('f-mail')})`;
+    const text = `Subject: ${subject}\n\n${body}`;
+    document.getElementById('out-text').textContent = text;
     const bar = document.getElementById('out-bar');
     bar.innerHTML = '';
     const copy = document.createElement('button');
-    copy.className = 'btn tinted'; copy.type = 'button'; copy.textContent = 'Copier le message';
+    copy.className = 'btn tinted'; copy.type = 'button'; copy.textContent = 'Copy Message';
     copy.addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(texte); copy.textContent = 'Message copié'; }
-      catch { copy.textContent = 'Sélectionnez le texte pour le copier'; }
+      try { await navigator.clipboard.writeText(text); copy.textContent = 'Message Copied'; }
+      catch { copy.textContent = 'Select the text to copy it'; }
     });
     bar.append(copy);
     const info = document.createElement('span');
@@ -422,18 +470,18 @@ a{color:var(--accent-text)}
     if (CONTACT_EMAIL) {
       const a = document.createElement('a');
       a.className = 'btn plain';
-      a.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(sujet)}&body=${encodeURIComponent(corps)}`;
-      a.textContent = 'Ouvrir ma messagerie';
+      a.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      a.textContent = 'Open Email App';
       bar.append(a);
-      info.textContent = 'Destinataire : ' + CONTACT_EMAIL;
+      info.textContent = 'To: ' + CONTACT_EMAIL;
     } else {
-      info.textContent = "L'adresse de l'atelier n'est pas encore renseignée.";
+      info.textContent = "The Workshop's email address has not been added yet.";
     }
     bar.append(info);
     document.getElementById('out').hidden = false;
   });
 
-  document.getElementById('yr').textContent = new Date().getFullYear();
+  document.querySelectorAll('.yr').forEach(n => { n.textContent = new Date().getFullYear(); });
 }
 </script>
 </body>

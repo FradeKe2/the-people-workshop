@@ -1,21 +1,25 @@
 # The People Workshop
 
-Locomotives et matériel roulant gratuits pour le simulateur ferroviaire Trainz.
+Free, hand-made steam locomotives for the Trainz railway simulator.
 
-Le site tient dans un seul fichier, `index.html`, publié avec GitHub Pages.
+The whole site is one file, `index.html`, published with GitHub Pages.
 
-## Ajouter une machine
+## Adding a locomotive
 
-Dans `index.html`, cherchez le tableau `MACHINES` et ajoutez une ligne :
+In `index.html`, find the `LOCOS` array and add a line:
 
 ```js
-{nom:'Nom de la machine', type:'vapeur', meta:'Détail', desc:"Description courte.", etat:'dispo', lien:'https://…/fichier.cdp'},
+{name:'Locomotive name', meta:'Wheel arrangement · Railway', desc:"Short description.", status:'available', link:'https://…/file.cdp', credits:''},
 ```
 
-- `type` : `vapeur`, `diesel`, `electrique` ou `materiel`
-- `etat` : `dispo` ou `prep`
-- `lien` : l'adresse du fichier .cdp, par exemple un fichier joint à une Release de ce dépôt
+- `status`: `available` or `preparing`
+- `link`: URL of the .cdp file, for example a file attached to a Release of this repository
+- `credits`: name any other author whose work is included, or leave empty
 
-## Adresse de contact
+## Contact address
 
-Renseignez `CONTACT_EMAIL` en haut du script, dans `index.html`.
+Set `CONTACT_EMAIL` at the top of the script in `index.html`.
+
+## Copyright
+
+© FradeKe2. All 3D models, textures, animations, scripts, images and text are original works, all rights reserved. See the licence on the site's Contact & Legal page. The code of this page is not licensed for reuse either.
