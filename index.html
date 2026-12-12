@@ -31,6 +31,43 @@ a{color:var(--label);text-decoration-color:var(--accent);text-decoration-thickne
 <body>
 
 <style>
+/* Motion: short, soft, once. Everything is switched off by prefers-reduced-motion (see head). */
+.btn{transition:transform .2s var(--ease),filter .2s ease,box-shadow .25s ease,background-color .2s ease}
+.side-item,.tab,.legal summary,.list .row{transition:background-color .2s ease,color .2s ease}
+a{transition:text-underline-offset .2s ease,text-decoration-color .2s ease}
+.feature,.card{transition:transform .35s var(--ease),box-shadow .35s ease}
+.feature .ic{transition:transform .35s var(--ease)}
+.card .art svg{transition:transform .6s var(--ease)}
+@media (hover:hover){
+  .btn:hover{filter:brightness(1.12)}
+  .prominent:hover{transform:translateY(-1px);box-shadow:0 8px 22px rgba(155,17,30,.38)}
+  .tinted:hover{background:rgba(120,120,128,.32)}
+  .hero .tinted:hover{background:rgba(255,255,255,.22)}
+  .feature:hover,.card:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(0,0,0,.5)}
+  .feature:hover .ic{transform:scale(1.07) rotate(-4deg)}
+  .card:hover .art svg{transform:translateX(8px)}
+  ol.list .row:hover{background:rgba(120,120,128,.08)}
+  a:hover{text-underline-offset:5px}
+}
+.btn:active,.feature:active,.card:active{transform:scale(.98)}
+@keyframes pageIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@keyframes heroIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes settle{from{transform:scale(1.07);opacity:.4}to{transform:scale(1);opacity:1}}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.06)}100%{transform:scale(1)}}
+.page-in{animation:pageIn .42s var(--ease) both}
+.js .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s var(--ease)}
+.js .reveal.in{opacity:1;transform:none}
+.legal details[open] .body{animation:fadeDown .3s var(--ease)}
+#out:not([hidden]){animation:pageIn .35s var(--ease)}
+.copied{animation:pop .35s var(--ease)}
+.intro .hero-bg{animation:settle 1.6s var(--ease) both}
+.intro .gear-mark,.intro .display,.intro .lead,.intro .actions{animation:heroIn .7s var(--ease) both}
+.intro .gear-mark{animation:heroIn .7s var(--ease) both,spin 24s linear infinite}
+.intro .display{animation-delay:.08s}.intro .lead{animation-delay:.16s}.intro .actions{animation-delay:.24s}
+</style>
+
+<style>
 .split{min-height:100dvh}
 .sidebar{display:none}
 .navbar{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:center;min-height:52px;padding:env(safe-area-inset-top) 16px 0;border-width:0 0 .5px;font:600 1.0625rem/1 var(--font)}
@@ -260,7 +297,8 @@ a{color:var(--label);text-decoration-color:var(--accent);text-decoration-thickne
   <h2 class="title-2">Copyright and Licence</h2>
   <ul class="list">
     <li class="row" id="ownership"><details open><summary>Ownership of the assets</summary><div class="body">
-      <p>All 3D models, textures, animations, scripts, configuration files, images, illustrations and text published on this site (the “Assets”) are original works created by <strong>FradeKe2</strong>, unless a locomotive's card credits another author. The historical photograph used as the home page background is not one of the Assets: it belongs to its rights holder and is not covered by the licence below. They are protected by copyright under the French Intellectual Property Code and international copyright treaties.</p>
+      <p>All 3D models, textures, animations, scripts, configuration files, images, illustrations and text published on this site (the “Assets”) are original works created by <strong>FradeKe2</strong>, unless a locomotive's card credits another author. They are protected by copyright under the French Intellectual Property Code and international copyright treaties.</p>
+      <p>The historical photograph used as the home page background is not one of the Assets: it belongs to its rights holder and is not covered by the licence below.</p>
       <p>Free does not mean public domain. FradeKe2 keeps all rights in the Assets, except the limited rights granted in the licence below. Any use not expressly allowed requires prior written permission.</p>
     </div></details></li>
     <li class="row" id="licence"><details><summary>Licence: what you may do</summary><div class="body">
@@ -355,6 +393,7 @@ a{color:var(--label);text-decoration-color:var(--accent);text-decoration-thickne
 
 <script>
 {
+  document.documentElement.classList.add('js');
   /* ---------- Settings ---------- */
   const CONTACT_EMAIL = 'fradekeii@gmail.com';
 
@@ -406,8 +445,25 @@ a{color:var(--label);text-decoration-color:var(--accent);text-decoration-thickne
       if (a.getAttribute('href') === '#'+h) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
     });
     window.scrollTo(0,0);
+    const sec = document.getElementById('p-'+h);
+    sec.classList.remove('page-in'); void sec.offsetWidth; sec.classList.add('page-in');
   }
   window.addEventListener('hashchange', route);
+
+  /* Hero intro plays once per visit */
+  const hero = document.querySelector('.hero');
+  if (hero) { hero.classList.add('intro'); setTimeout(() => hero.classList.remove('intro'), 1800); }
+
+  /* Sections fade in once, the first time they come into view */
+  const targets = document.querySelectorAll('#p-home .group, #p-depot .cards, #p-depot .notice, .legal');
+  targets.forEach(el => el.classList.add('reveal'));
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, {rootMargin:'0px 0px -8% 0px'});
+    targets.forEach(el => io.observe(el));
+  } else targets.forEach(el => el.classList.add('in'));
+
   route();
 
   /* Links that open a legal section */
@@ -434,7 +490,7 @@ a{color:var(--label);text-decoration-color:var(--accent);text-decoration-thickne
     const copy = document.createElement('button');
     copy.className = 'btn tinted'; copy.type = 'button'; copy.textContent = 'Copy Message';
     copy.addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(text); copy.textContent = 'Message Copied'; }
+      try { await navigator.clipboard.writeText(text); copy.textContent = 'Message Copied'; copy.classList.remove('copied'); void copy.offsetWidth; copy.classList.add('copied'); }
       catch { copy.textContent = 'Select the text to copy it'; }
     });
     bar.append(copy);
