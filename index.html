@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The People Workshop</title>
 <meta name="description" content="Free, hand-made steam locomotives for the Trainz railway simulator.">
-<meta name="claude:search" content="Website of an independent creator who gives away hand-made steam locomotives for the Trainz railway simulator, styled like an Apple app in dark appearance. Home page with a night illustration of a steam locomotive, a depot of downloadable steam locomotives, and a contact and legal page with legal notice, copyright and licence terms, takedown procedure and GDPR privacy policy. Floating tab bar on phones, sidebar on wide screens.">
+<meta name="claude:search" content="Website of an independent creator who gives away hand-made steam locomotives for the Trainz railway simulator, styled like an Apple app in dark appearance. Home page with a blurred black-and-white photograph of a steam locomotive behind a rotating gear logo, a depot of downloadable steam locomotives, and a contact and legal page with legal notice, copyright and licence terms, takedown procedure and GDPR privacy policy. Floating tab bar on phones, sidebar on wide screens.">
 <style>
 /* Tokens: dark appearance only (dark-mode.md › Best practices, "immersive media" case).
    Furnace accent: #c4400f as button fill (white text 5.14:1), #ff9466 as text (9.68:1 on #000, 7.84:1 on #1c1c1e). */
@@ -36,6 +36,7 @@ a{color:var(--accent-text)}
 .tabbar{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 8px);transform:translateX(-50%);z-index:20;display:flex;gap:4px;padding:4px;border-radius:28px;width:min(92vw,360px)}
 .tab{flex:1;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:var(--r-md);color:var(--label-2);font:500 .6875rem/1 var(--font);text-decoration:none}
 .tab svg{width:24px;height:24px;fill:currentColor}
+.tab:hover{color:var(--label)}
 .tab[aria-current]{color:var(--accent-text);background:var(--fill-2)}
 .screen{max-width:760px;margin:0 auto;padding:0 clamp(16px,4vw,20px) calc(env(safe-area-inset-bottom) + 110px)}
 @media (min-width:900px){
@@ -45,6 +46,7 @@ a{color:var(--accent-text)}
   .brand{display:flex;align-items:center;gap:10px;padding:4px 12px 20px;font:600 1.0625rem/1.2 var(--font)}
   .side-item{display:flex;align-items:center;gap:12px;min-height:44px;padding:8px 12px;border-radius:var(--r-sm);color:var(--label);text-decoration:none}
   .side-item svg{width:20px;height:20px;fill:var(--accent-text)}
+  .side-item:hover{background:rgba(120,120,128,.14)}
   .side-item[aria-current]{background:var(--fill-2);color:var(--accent-text);font-weight:600}
   .side-note{margin-top:auto;padding:12px}
   .screen{max-width:980px;padding:32px 40px 64px}
@@ -69,84 +71,40 @@ a{color:var(--accent-text)}
 <!-- ================= HOME ================= -->
 <section id="p-home" data-page>
 <style>
-.scene-card{margin:16px 0 0;border-radius:var(--r-lg);overflow:hidden;background:linear-gradient(#0c0a09,#22110c 72%,#0f0c0b)}
-.scene{display:block;width:100%;height:auto}
-.puff{animation:drift 7s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
-.puff:nth-child(2n){animation-duration:9s}.puff:nth-child(3n){animation-delay:-3s}
-@keyframes drift{from{transform:translate(0,0) scale(1);opacity:.55}to{transform:translate(-18px,-12px) scale(1.12);opacity:.85}}
-.flick{animation:flick 2.4s ease-in-out infinite alternate}@keyframes flick{from{opacity:.65}to{opacity:1}}
-.gear{animation:spin 40s linear infinite;transform-box:fill-box;transform-origin:center}@keyframes spin{to{transform:rotate(360deg)}}
-.intro{padding:24px 4px 8px}
-.display{font:700 clamp(2.125rem,5.4vw,3.25rem)/1.08 var(--serif);letter-spacing:-.01em;margin-bottom:10px}
-.intro p{max-width:58ch}
-.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.hero{position:relative;isolation:isolate;overflow:hidden;margin-top:16px;border-radius:var(--r-lg);min-height:clamp(460px,70vh,640px);display:grid;place-items:center;text-align:center;padding:56px 20px 64px;background:#0b0b0b}
+.hero-bg{position:absolute;inset:-16px;z-index:-2;background:url(assets/home-bg.jpg) center 38%/cover no-repeat;filter:blur(2.5px) brightness(1.02) contrast(1.08)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 56% 48% at 50% 50%,rgba(0,0,0,.6),rgba(0,0,0,.56) 60%,rgba(0,0,0,.18)),linear-gradient(0deg,rgba(196,64,15,.32),transparent 40%)}
+@media (max-width:600px){.hero::before{background:linear-gradient(rgba(0,0,0,.56),rgba(0,0,0,.56)),linear-gradient(0deg,rgba(196,64,15,.32),transparent 40%)}}
+.gear-mark{display:block;width:84px;height:84px;margin:0 auto 20px;animation:spin 24s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.display{font:700 clamp(2.25rem,6vw,3.5rem)/1.05 var(--serif);letter-spacing:-.01em;margin-bottom:14px;text-shadow:0 2px 24px rgba(0,0,0,.6)}
+.hero .lead{max-width:44ch;margin:0 auto;color:#f2f2f7;text-shadow:0 1px 12px rgba(0,0,0,.7);font-size:1.0625rem;line-height:1.45}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:28px}
+.hero .tinted{background:rgba(255,255,255,.14);color:#fff}
+.credit{position:absolute;left:0;right:0;bottom:12px;padding:0 16px;font-size:.6875rem;line-height:13px;color:rgba(235,235,245,.75);text-shadow:0 1px 6px #000}
 </style>
-<div class="scene-card">
-  <svg class="scene" viewBox="0 0 1200 500" role="img" aria-label="A steam locomotive in front of a smoking factory at night, headlight on">
-    <defs>
-      <radialGradient id="glow" cx="22%" cy="88%" r="55%"><stop offset="0" stop-color="#e2482c" stop-opacity=".45"/><stop offset="1" stop-color="#e2482c" stop-opacity="0"/></radialGradient>
-      <linearGradient id="beam" x1="1" x2="0"><stop offset="0" stop-color="#ffd9b8" stop-opacity=".55"/><stop offset="1" stop-color="#ffd9b8" stop-opacity="0"/></linearGradient>
-      <radialGradient id="fire"><stop offset="0" stop-color="#ffb26b"/><stop offset=".6" stop-color="#e2482c"/><stop offset="1" stop-color="#6b1a0c"/></radialGradient>
-      <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
-      <filter id="soft"><feGaussianBlur stdDeviation="3"/></filter>
-      <g id="w"><circle r="30" fill="#161312" stroke="#6a615b" stroke-width="4"/><path d="M-24 8a25 25 0 0 0 48 0z" fill="#2f2a27"/><g stroke="#5a524d" stroke-width="3"><path d="M-26 0H26M0-26V26M-18-18L18 18M-18 18L18-18"/></g><circle r="6" fill="#8a817a"/></g>
-      <g id="sw"><circle r="18" fill="#161312" stroke="#6a615b" stroke-width="3"/><g stroke="#5a524d" stroke-width="2"><path d="M-15 0H15M0-15V15"/></g><circle r="4" fill="#8a817a"/></g>
-    </defs>
-    <rect width="1200" height="500" fill="url(#glow)"/>
-    <circle class="gear" cx="1010" cy="130" r="92" fill="none" stroke="#231e1c" stroke-width="28" stroke-dasharray="20 16"/>
-    <circle cx="1010" cy="130" r="62" fill="none" stroke="#231e1c" stroke-width="12"/>
-    <g fill="#1b1716"><rect x="60" y="140" width="38" height="310"/><rect x="128" y="200" width="28" height="250"/><rect x="1130" y="190" width="34" height="260"/><path d="M0 450V330l50-34v34l50-34v34l50-34v34l50-34v34l50-34v154z"/></g>
-    <g fill="#e2482c" class="flick"><rect x="22" y="360" width="16" height="22"/><rect x="72" y="360" width="16" height="22"/><rect x="122" y="360" width="16" height="22"/><rect x="172" y="360" width="16" height="22" opacity=".5"/><rect x="222" y="360" width="16" height="22"/></g>
-    <g fill="#5d5652" filter="url(#blur)"><circle class="puff" cx="80" cy="110" r="34"/><circle class="puff" cx="62" cy="70" r="44"/><circle class="puff" cx="142" cy="170" r="26"/><circle class="puff" cx="1146" cy="150" r="32"/></g>
-    <rect y="446" width="1200" height="54" fill="#0a0908"/><path d="M0 458H1200" stroke="#2a2522" stroke-width="10" stroke-dasharray="14 22"/><rect y="444" width="1200" height="5" fill="#5a534f"/>
-    <path d="M338 238L0 170V330z" fill="url(#beam)"/>
-    <g fill="#6f6863" filter="url(#blur)"><circle class="puff" cx="374" cy="170" r="24"/><circle class="puff" cx="352" cy="132" r="32"/><circle class="puff" cx="316" cy="92" r="42"/><circle class="puff" cx="262" cy="58" r="54"/><circle class="puff" cx="196" cy="34" r="64"/><circle class="puff" cx="120" cy="22" r="72"/></g>
-    <g>
-      <rect x="902" y="262" width="236" height="112" rx="6" fill="#211d1b"/><path d="M910 262l14-18h176l30 18z" fill="#0d0b0a"/><rect x="902" y="372" width="236" height="12" fill="#3a3431"/>
-      <text x="1020" y="326" text-anchor="middle" font-family="ui-serif,Georgia,serif" font-weight="700" font-size="17" fill="#8a817a" letter-spacing="1">THE PEOPLE WORKSHOP</text>
-      <use href="#sw" x="938" y="426"/><use href="#sw" x="980" y="426"/><use href="#sw" x="1060" y="426"/><use href="#sw" x="1102" y="426"/>
-    </g>
-    <rect x="884" y="380" width="22" height="6" fill="#3a3431"/>
-    <g>
-      <path d="M300 444l46-50v50z" fill="#2b2624"/>
-      <rect x="344" y="254" width="72" height="122" rx="6" fill="#1d1a19"/>
-      <rect x="366" y="206" width="26" height="50" fill="#1d1a19"/><rect x="360" y="196" width="38" height="12" rx="3" fill="#2b2624"/>
-      <rect x="330" y="226" width="24" height="24" rx="3" fill="#2b2624"/>
-      <circle cx="334" cy="238" r="9" fill="#ffe2c4"/><circle cx="334" cy="238" r="16" fill="#ffd0a6" opacity=".5" filter="url(#soft)"/>
-      <rect x="410" y="262" width="352" height="104" rx="8" fill="#2a2523"/>
-      <g fill="#3b3532"><rect x="476" y="262" width="6" height="104"/><rect x="566" y="262" width="6" height="104"/><rect x="656" y="262" width="6" height="104"/></g>
-      <path d="M512 263q0-36 38-36t38 36z" fill="#2a2523"/><path d="M628 263q0-24 26-24t26 24z" fill="#2a2523"/>
-      <rect x="706" y="238" width="8" height="26" fill="#6a615b"/>
-      <rect x="758" y="206" width="132" height="170" fill="#221e1c"/><rect x="748" y="196" width="152" height="14" rx="4" fill="#2f2a27"/>
-      <rect x="786" y="232" width="52" height="46" rx="3" fill="url(#fire)" class="flick"/>
-      <rect x="344" y="366" width="550" height="10" fill="#3b3532"/><rect x="352" y="378" width="86" height="40" rx="6" fill="#2a2523"/>
-      <use href="#sw" x="372" y="426"/><use href="#sw" x="414" y="426"/>
-      <use href="#w" x="470" y="414"/><use href="#w" x="534" y="414"/><use href="#w" x="598" y="414"/><use href="#w" x="662" y="414"/><use href="#w" x="726" y="414"/><use href="#w" x="790" y="414"/>
-      <use href="#sw" x="852" y="426"/>
-      <rect x="466" y="420" width="330" height="7" rx="3" fill="#9a9089"/>
-      <path d="M436 398L600 422" stroke="#b3a9a1" stroke-width="7" stroke-linecap="round"/>
-      <g fill="#cfc8c0" filter="url(#blur)" opacity=".5"><circle class="puff" cx="346" cy="414" r="18"/><circle class="puff" cx="318" cy="430" r="22"/></g>
-    </g>
-  </svg>
-</div>
-<div class="intro">
-  <h1 class="display">The People Workshop</h1>
-  <p class="sub">Steam locomotives for Trainz, modelled by hand and given away. No account, no payment: download them and put them on your rails.</p>
-  <div class="actions">
-    <a class="btn prominent" href="#depot">Open the Depot</a>
-    <a class="btn tinted" href="#contact">Contact the Workshop</a>
+<div class="hero">
+  <div class="hero-bg" role="img" aria-label="Historical photograph of Northern Pacific steam locomotive No. 5130 in a rail yard"></div>
+  <div>
+    <svg class="gear-mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="14" fill="none" stroke="#ff7a45" stroke-width="6" stroke-dasharray="5.5 5.5"/><circle cx="20" cy="20" r="8.5" fill="none" stroke="#ff7a45" stroke-width="1.5" opacity=".7"/><circle cx="20" cy="20" r="4" fill="#fff"/></svg>
+    <h1 class="display">The People Workshop</h1>
+    <p class="lead">Steam locomotives for Trainz, modelled by hand and given away. No account, no payment: download them and put them on your rails.</p>
+    <div class="actions">
+      <a class="btn prominent" href="#depot">Open the Depot</a>
+      <a class="btn tinted" href="#contact">Contact the Workshop</a>
+    </div>
   </div>
+  <p class="credit">Background: historical photograph of Northern Pacific No. 5130. Not part of the Workshop's assets.</p>
 </div>
 
 <style>
-.group{margin:32px 0 0}
+.group{margin:56px auto 0}
 .title-2{font:700 1.375rem/28px var(--font);padding:0 4px 8px}
+.center{text-align:center}
+.lede{max-width:46ch;margin:0 auto 20px;text-align:center}
 .list{background:var(--cell);border-radius:var(--r-lg);overflow:hidden;margin:0;padding:0;list-style:none}
 .row{position:relative;display:flex;align-items:center;gap:12px;min-height:44px;padding:11px 16px}
 .row+.row::before{content:"";position:absolute;top:0;left:16px;right:0;height:.5px;background:var(--sep)}
-.row.has-ic+.row.has-ic::before{left:60px}
-.ic{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--accent-fill)}
-.ic svg{width:18px;height:18px;fill:#fff}
 .row b{display:block;font-weight:600}
 .row span.sub{display:block;font-size:.9375rem;line-height:20px}
 .val{margin-left:auto;color:var(--label-2);text-align:right}
@@ -155,26 +113,38 @@ a{color:var(--accent-text)}
 .status.ok i{background:var(--green)}.status.wip i{background:var(--orange)}
 .num{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--fill-2);color:var(--accent-text);font-weight:600;font-size:.9375rem}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px;max-width:860px;margin:0 auto}
+.feature{background:var(--cell);border-radius:var(--r-lg);padding:24px 20px 22px;text-align:center}
+@media (max-width:600px){.feature{padding:18px 16px}.feature .ic{margin-bottom:10px}}
+.feature .ic{display:grid;place-items:center;width:44px;height:44px;margin:0 auto 14px;border-radius:12px;background:var(--accent-fill)}
+.feature .ic svg{width:24px;height:24px;fill:#fff}
+.feature b{display:block;font-weight:600;margin-bottom:4px}
+.feature p{font-size:.9375rem;line-height:20px;color:var(--label-2)}
+.narrow{max-width:620px}
+.home-foot{margin:56px 0 0;text-align:center}
 </style>
 <div class="group">
-  <h2 class="title-2">The Workshop</h2>
-  <ul class="list">
-    <li class="row has-ic"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.2 14.2-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4z"/></svg></span><div><b>Free to download</b><span class="sub">No account, no payment, no advertising.</span></div></li>
-    <li class="row has-ic"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zm8.6 5.1 1.9 1.5-2 3.4-2.3-.9a7.9 7.9 0 0 1-1.8 1l-.3 2.4h-4l-.3-2.4a7.9 7.9 0 0 1-1.8-1l-2.3.9-2-3.4 1.9-1.5a7.6 7.6 0 0 1 0-2.1L1.5 10l2-3.4 2.3.9a7.9 7.9 0 0 1 1.8-1L7.9 4h4l.3 2.4a7.9 7.9 0 0 1 1.8 1l2.3-.9 2 3.4-1.9 1.5a7.6 7.6 0 0 1 0 2.1z" transform="translate(1 -.5)"/></svg></span><div><b>Made in Blender</b><span class="sub">Frames, valve gear, bells and animations built by hand.</span></div></li>
-    <li class="row has-ic"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v11a3 3 0 0 1-3 3l2 3h-2.2l-2-3h-3.6l-2 3H6l2-3a3 3 0 0 1-3-3zm2 2v4h10V6zm1.5 7a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm7 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/></svg></span><div><b>Built for Trainz</b><span class="sub">Delivered as .cdp packages for the Content Manager.</span></div></li>
-  </ul>
+  <h2 class="title-2 center">The Workshop</h2>
+  <p class="lede sub">One person, one Blender file at a time, and everything given away for free.</p>
+  <div class="features">
+    <div class="feature"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.2 14.2-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4z"/></svg></span><b>Free to Download</b><p>No account, no payment, no advertising.</p></div>
+    <div class="feature"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zm8.6 5.1 1.9 1.5-2 3.4-2.3-.9a7.9 7.9 0 0 1-1.8 1l-.3 2.4h-4l-.3-2.4a7.9 7.9 0 0 1-1.8-1l-2.3.9-2-3.4 1.9-1.5a7.6 7.6 0 0 1 0-2.1L1.5 10l2-3.4 2.3.9a7.9 7.9 0 0 1 1.8-1L7.9 4h4l.3 2.4a7.9 7.9 0 0 1 1.8 1l2.3-.9 2 3.4-1.9 1.5a7.6 7.6 0 0 1 0 2.1z" transform="translate(1 -.5)"/></svg></span><b>Made in Blender</b><p>Frames, valve gear, bells and animations built by hand.</p></div>
+    <div class="feature"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v11a3 3 0 0 1-3 3l2 3h-2.2l-2-3h-3.6l-2 3H6l2-3a3 3 0 0 1-3-3zm2 2v4h10V6zm1.5 7a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm7 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/></svg></span><b>Built for Trainz</b><p>Delivered as .cdp packages for the Content Manager.</p></div>
+  </div>
 </div>
 
-<div class="group">
-  <h2 class="title-2">Installing a Locomotive</h2>
+<div class="group narrow">
+  <h2 class="title-2 center">Installing a Locomotive</h2>
   <ol class="list">
     <li class="row"><span class="num">1</span><div><b>Download the .cdp package</b><span class="sub">From the locomotive's card in the Depot.</span></div></li>
     <li class="row"><span class="num">2</span><div><b>Open Content Manager</b><span class="sub">From the Trainz launcher.</span></div></li>
     <li class="row"><span class="num">3</span><div><b>Import the file</b><span class="sub">Using the import content function.</span></div></li>
     <li class="row"><span class="num">4</span><div><b>Check dependencies</b><span class="sub">Download anything missing from the Download Station.</span></div></li>
   </ol>
-  <p class="foot" style="padding:8px 16px 0">Back up your Trainz installation before installing third-party content.</p>
+  <p class="foot center" style="padding:10px 16px 0">Back up your Trainz installation before installing third-party content.</p>
 </div>
+
+<p class="foot home-foot">© <span class="yr">2026</span> FradeKe2 · The People Workshop · <a href="#contact" data-to="ownership">Copyright and licence</a></p>
 </section>
 
 <!-- ================= DEPOT ================= -->
@@ -218,6 +188,7 @@ a{color:var(--accent-text)}
 .legal li.row{display:block;padding:0}
 .legal summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:11px 16px;cursor:pointer;list-style:none}
 .legal summary::-webkit-details-marker{display:none}
+.legal summary:hover{background:rgba(120,120,128,.1)}
 .legal summary::after{content:"";flex:none;width:8px;height:8px;border-right:2px solid var(--label-3);border-bottom:2px solid var(--label-3);transform:rotate(-45deg);transition:transform .3s var(--ease)}
 .legal details[open] summary::after{transform:rotate(45deg)}
 .legal .body{padding:0 16px 16px;color:var(--label-2);font-size:.9375rem;line-height:21px}
@@ -274,7 +245,7 @@ a{color:var(--accent-text)}
   <h2 class="title-2">Copyright and Licence</h2>
   <ul class="list">
     <li class="row" id="ownership"><details open><summary>Ownership of the assets</summary><div class="body">
-      <p>All 3D models, textures, animations, scripts, configuration files, images, illustrations and text published on this site (the “Assets”) are original works created by <strong>FradeKe2</strong>, unless a locomotive's card credits another author. They are protected by copyright under the French Intellectual Property Code and international copyright treaties.</p>
+      <p>All 3D models, textures, animations, scripts, configuration files, images, illustrations and text published on this site (the “Assets”) are original works created by <strong>FradeKe2</strong>, unless a locomotive's card credits another author. The historical photograph used as the home page background is not one of the Assets: it belongs to its rights holder and is not covered by the licence below. They are protected by copyright under the French Intellectual Property Code and international copyright treaties.</p>
       <p>Free does not mean public domain. FradeKe2 keeps all rights in the Assets, except the limited rights granted in the licence below. Any use not expressly allowed requires prior written permission.</p>
     </div></details></li>
     <li class="row" id="licence"><details><summary>Licence: what you may do</summary><div class="body">
