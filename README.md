@@ -9,7 +9,7 @@ The whole site is one file, `index.html`, published with GitHub Pages.
 In `index.html`, find the `LOCOS` array and add a line:
 
 ```js
-{name:'Locomotive name', meta:'Wheel arrangement · Railway', desc:"Short description.", status:'available', link:'https://…/file.cdp', credits:''},
+{name:'Locomotive Name', wheels:'4-6-2', railway:'Railway Company', desc:"Short description.", status:'available', link:'https://…/file.cdp', credits:''},
 ```
 
 - `status`: `available` or `preparing`
