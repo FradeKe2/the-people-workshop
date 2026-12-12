@@ -1,22 +1,76 @@
 # The People Workshop
 
 Free, hand-made steam locomotives for the Trainz railway simulator.
+Live site: https://fradeke2.github.io/the-people-workshop/ (French: `/fr/`)
 
-The site is `index.html`, with its styles in `assets/styles.css` and its script in `assets/app.js`, published with GitHub Pages. Keep CSS and JavaScript in those files: the page's security policy blocks inline styles and scripts.
+## Files
+
+| File | What it is |
+| --- | --- |
+| `index.html` | English page (home, depot, locomotive pages, contact and legal) |
+| `fr/index.html` | French page, **generated** from `index.html` by `tools/make_fr.py` |
+| `assets/data.js` | All content: locomotives, news, workbench, community links |
+| `assets/app.js` | Page logic (rendering, navigation, contact form) |
+| `assets/styles.css` | All styles |
+| `feed.xml`, `sitemap.xml` | **Generated** by `tools/build.py` |
+| `404.html` | “Wrong Track” page shown for unknown addresses |
+
+Keep CSS and JavaScript in their files: the security policy of the pages blocks inline styles and scripts.
 
 ## Adding a locomotive
 
-In `assets/app.js`, find the `LOCOS` array and add a line:
+1. **Publish the file as a GitHub Release.** In this repository: *Releases* → *Draft a new release* → tag like `up-4-6-2-v1.0`, title with the locomotive name, drag the `.cdp` file into the assets box, *Publish release*. Right-click the `.cdp` file in the release → copy the link. GitHub shows the download count of each file on the release.
+2. **Compute the checksum** of the `.cdp` file:
+   Windows `certutil -hashfile file.cdp SHA256` · macOS/Linux `shasum -a 256 file.cdp`
+3. **Add screenshots** to `assets/locos/` (JPEG, PNG or WebP, ideally 1600×900).
+4. **Add an entry** to `locos` in `assets/data.js` (JSON: double quotes, no trailing commas):
 
-```js
-{name:'Locomotive Name', wheels:'4-6-2', railway:'Railway Company', desc:"Short description.", status:'available', link:'https://…/file.cdp', credits:'', sha256:''},
+```json
+{
+  "id": "my-locomotive",
+  "name": "Locomotive Name",
+  "wheels": "4-6-2",
+  "railway": "Railway Company",
+  "desc": {"en": "English description.", "fr": "Description en français."},
+  "status": "available",
+  "images": ["assets/locos/my-locomotive-1.jpg", "assets/locos/my-locomotive-2.jpg"],
+  "kuid": "<kuid:123456:1001>",
+  "trainz": ["TRS22", "Trainz Plus"],
+  "version": "1.0",
+  "size": "48 MB",
+  "released": "2027-01-15",
+  "link": "https://github.com/FradeKe2/the-people-workshop/releases/download/…/file.cdp",
+  "sha256": "64 hexadecimal characters",
+  "credits": "",
+  "deps": [{"name": "Dependency name", "kuid": "<kuid:000000:00000>", "url": ""}],
+  "changelog": [{"version": "1.0", "date": "2027-01-15", "notes": {"en": "First release.", "fr": "Première version."}}]
+}
 ```
 
-- `status`: `available` or `preparing`
-- `link`: URL of the .cdp file, for example a file attached to a Release of this repository
-- `credits`: name any other author whose work is included, or leave empty
-- `sha256`: checksum of the .cdp file (Windows: `certutil -hashfile file.cdp SHA256`, macOS/Linux: `shasum -a 256 file.cdp`)
-- Delete the template line (`template:true`) once a real locomotive is added
+- `id`: lowercase letters, digits and hyphens; the page address becomes `#loco-my-locomotive`.
+- `status`: `available` or `preparing`.
+- `images`: only files under `assets/`; other addresses are ignored for security.
+- `link` and dependency `url`: only `https://` links are shown.
+- Delete the entry that has `"template": true` once a real locomotive is added.
+
+5. **Add a news item** to `news` (`date`, `title`, `text`, each text with `en` and `fr`).
+6. Run `python3 tools/build.py` to refresh `feed.xml` and `sitemap.xml`, then commit and push.
+
+## Workbench and community
+
+- `workbench`: title, text and an optional `image` under `assets/`. Remove `"template": true`, or set `"workbench": null` to hide the section.
+- `community`: a list of `{"name": {"en": "…", "fr": "…"}, "text": {"en": "…", "fr": "…"}, "url": "https://…"}`. The section stays hidden while the list is empty.
+
+## Changing page text
+
+Edit `index.html`, then run `python3 tools/make_fr.py`. If an English sentence you changed has no French version yet, the script names it: add the pair to `tools/make_fr.py`.
+
+## Custom domain (optional)
+
+1. Buy a domain (for example from a French registrar such as OVHcloud or Gandi).
+2. In the repository: *Settings* → *Pages* → *Custom domain*, enter it, save, then tick *Enforce HTTPS* once available.
+3. At the registrar, add the DNS records GitHub lists for an apex domain, or a `CNAME` record pointing `www` to `fradeke2.github.io`.
+4. Replace `https://fradeke2.github.io/the-people-workshop/` in `index.html`, `tools/build.py` and `tools/make_fr.py`, and `/the-people-workshop/` in `404.html`, then run both tools.
 
 ## Contact address
 
@@ -24,4 +78,4 @@ Set `CONTACT_EMAIL` at the top of `assets/app.js`.
 
 ## Copyright
 
-© FradeKe2. All 3D models, textures, animations, scripts, images and text are original works, all rights reserved. See the licence on the site's Contact & Legal page. The code of this page is not licensed for reuse either.
+© FradeKe2. All 3D models, textures, animations, scripts, images and text are original works, all rights reserved. See the licence on the site's Contact & Legal page. The code of this site is not licensed for reuse either. The home page background photograph belongs to its rights holder.
