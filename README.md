@@ -15,6 +15,7 @@ In `index.html`, find the `LOCOS` array and add a line:
 - `status`: `available` or `preparing`
 - `link`: URL of the .cdp file, for example a file attached to a Release of this repository
 - `credits`: name any other author whose work is included, or leave empty
+- Delete the template line (`template:true`) once a real locomotive is added
 
 ## Contact address
 

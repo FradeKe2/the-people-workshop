@@ -82,7 +82,7 @@ a{color:var(--accent-text)}
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
 </style>
 <div class="scene-card">
-  <svg class="scene" viewBox="0 0 1200 500" role="img" aria-label="A 4-12-2 steam locomotive in front of a smoking factory at night, headlight on">
+  <svg class="scene" viewBox="0 0 1200 500" role="img" aria-label="A steam locomotive in front of a smoking factory at night, headlight on">
     <defs>
       <radialGradient id="glow" cx="22%" cy="88%" r="55%"><stop offset="0" stop-color="#e2482c" stop-opacity=".45"/><stop offset="1" stop-color="#e2482c" stop-opacity="0"/></radialGradient>
       <linearGradient id="beam" x1="1" x2="0"><stop offset="0" stop-color="#ffd9b8" stop-opacity=".55"/><stop offset="1" stop-color="#ffd9b8" stop-opacity="0"/></linearGradient>
@@ -165,28 +165,6 @@ a{color:var(--accent-text)}
   </ul>
 </div>
 
-<div class="group two">
-  <div>
-    <h2 class="title-2">On the Workbench</h2>
-    <ul class="list" aria-label="Union Pacific 9000">
-      <li class="row"><b>Union Pacific 9000</b><span class="val">Steam</span></li>
-      <li class="row">Wheel arrangement<span class="val">4-12-2</span></li>
-      <li class="row">Driving wheels<span class="val">12</span></li>
-      <li class="row">Cylinders<span class="val">3</span></li>
-    </ul>
-  </div>
-  <div>
-    <h2 class="title-2">Progress</h2>
-    <ul class="list">
-      <li class="row">Body and frame<span class="status ok"><i></i>Done</span></li>
-      <li class="row">Valve gear and wheels<span class="status ok"><i></i>Done</span></li>
-      <li class="row">Animated bell<span class="status wip"><i></i>In progress</span></li>
-      <li class="row">Mesh optimisation<span class="status wip"><i></i>In progress</span></li>
-      <li class="row">Testing in Trainz<span class="status"><i></i>Up next</span></li>
-    </ul>
-  </div>
-</div>
-
 <div class="group">
   <h2 class="title-2">Installing a Locomotive</h2>
   <ol class="list">
@@ -217,8 +195,7 @@ a{color:var(--accent-text)}
 .notice b{color:var(--label);font-weight:600}
 </style>
 <h1 class="large-title">Steam Locomotives</h1>
-<p class="page-sub sub">Every steam locomotive from the Workshop, free to download for personal use in Trainz.</p>
-<p class="foot" id="count" style="padding:0 4px 8px"></p>
+<p class="foot" id="count" style="padding:4px 4px 8px"></p>
 <div class="cards" id="cards"></div>
 <div class="notice"><b>Original work, all rights reserved.</b> These assets are created by FradeKe2 and protected by copyright. Free to download and use, but not to re-upload, sell or claim as your own. Read the <a href="#contact" data-to="licence">licence</a> before downloading.</div>
 </section>
@@ -273,7 +250,7 @@ a{color:var(--accent-text)}
   <div>
     <h2 class="hdr">Reach the Workshop</h2>
     <ul class="list">
-      <li class="row">Email<span class="val" id="mail-text">To be added</span></li>
+      <li class="row">Email<span class="val" id="mail-text"><a href="mailto:fradekeii@gmail.com">fradekeii@gmail.com</a></span></li>
       <li class="row">Response time<span class="val">Within 7 days</span></li>
       <li class="row">Takedown requests<span class="val">Handled first</span></li>
     </ul>
@@ -319,7 +296,7 @@ a{color:var(--accent-text)}
     </div></details></li>
     <li class="row" id="trademarks"><details><summary>Trademarks and affiliation</summary><div class="body">
       <p>Trainz is a trademark of N3V Games Pty Ltd. This site is independent and is not affiliated with, endorsed by or sponsored by N3V Games.</p>
-      <p>Railway company names, logos and liveries, such as Union Pacific, belong to their respective owners. They are used only to identify the historical locomotive that an Asset depicts, and imply no affiliation or endorsement.</p>
+      <p>Railway company names, logos and liveries belong to their respective owners. They are used only to identify the historical locomotive that an Asset depicts, and imply no affiliation or endorsement.</p>
     </div></details></li>
     <li class="row" id="takedown"><details><summary>Copyright complaints and takedown</summary><div class="body">
       <p>If you believe that something on this site infringes your copyright, trademark or any other right, please contact the Workshop directly by email, with the subject “Copyright or takedown request”. This is the fastest way to have content removed.</p>
@@ -393,14 +370,15 @@ a{color:var(--accent-text)}
 <script>
 {
   /* ---------- Settings ---------- */
-  const CONTACT_EMAIL = ''; // e.g. 'workshop@example.com'
+  const CONTACT_EMAIL = 'fradekeii@gmail.com';
 
   /* ---------- Steam locomotives in the Depot ----------
      status : available | preparing
      link   : URL of the .cdp file (leave empty until it is online)
-     credits: optional, name any other author whose work is included */
+     credits: optional, name any other author whose work is included
+     template: true only for the placeholder card; delete that line once a real locomotive is added */
   const LOCOS = [
-    {name:'Union Pacific 9000', meta:'4-12-2 · Union Pacific', desc:"Three cylinders and twelve driving wheels on a single rigid frame. Animated bell and mesh optimisation in progress.", status:'preparing', link:'', credits:''}
+    {name:'Locomotive name', meta:'Wheel arrangement · Railway', desc:"Short description of the locomotive: era, features, what is animated.", status:'available', link:'', credits:'', template:true}
   ];
 
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -415,13 +393,14 @@ a{color:var(--accent-text)}
         <p>${esc(l.desc)}</p>
         ${l.credits ? `<div class="foot">Credits: ${esc(l.credits)}</div>` : ''}
         <div class="bar">
-          ${l.status === 'preparing' ? '<span class="status wip"><i></i>In preparation</span>' : '<span class="status ok"><i></i>Available</span>'}
+          ${l.template ? '<span class="status"><i></i>Template</span>' : l.status === 'preparing' ? '<span class="status wip"><i></i>In preparation</span>' : '<span class="status ok"><i></i>Available</span>'}
           ${l.link ? `<a class="btn tinted" href="${esc(l.link)}">Download</a>` : `<span class="foot">${l.status === 'preparing' ? 'Coming soon' : 'Link to be added'}</span>`}
         </div>
       </div>
     </article>`;
   document.getElementById('cards').innerHTML = LOCOS.map(card).join('');
-  document.getElementById('count').textContent = LOCOS.length + (LOCOS.length > 1 ? ' locomotives' : ' locomotive');
+  const published = LOCOS.filter(l => !l.template).length;
+  document.getElementById('count').textContent = published ? published + (published > 1 ? ' locomotives' : ' locomotive') : 'No locomotives published yet. The card below is a template.';
 
   /* ---------- Navigation ---------- */
   const PAGES = ['home','depot','contact'];
