@@ -60,7 +60,9 @@ window.WORKSHOP_DATA = {
         "fr": "Une duplex expérimentale unique, la n° 6130, construite à Altoona en 1942. Son groupe moteur arrière est inversé, avec les cylindres à côté du foyer. Elle a ouvert la voie à la Q2."
       },
       "status": "preparing",
-      "images": [],
+      "images": [
+        "assets/locos/prr-q1-1.jpg"
+      ],
       "link": "",
       "sha256": "",
       "credits": ""
