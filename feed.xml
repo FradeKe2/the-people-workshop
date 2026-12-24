@@ -5,13 +5,48 @@
     <link>https://fradeke2.github.io/the-people-workshop/</link>
     <description>High-quality steam locomotives for Trainz, free of charge whenever possible.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 12 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Four locomotives leave the Workshop</title>
+      <link>https://fradeke2.github.io/the-people-workshop/</link>
+      <guid isPermaLink="false">2026-12-24-Four locomotives leave the Workshop</guid>
+      <pubDate>Thu, 24 Dec 2026 12:00:00 +0000</pubDate>
+      <description>P38-0001, Northern Pacific Z-6 and Z-8, and the PRR Q1 Duplex are now free to download in the Depot.</description>
+    </item>
     <item>
       <title>The Workshop opens</title>
       <link>https://fradeke2.github.io/the-people-workshop/</link>
       <guid isPermaLink="false">2026-12-12-The Workshop opens</guid>
       <pubDate>Sat, 12 Dec 2026 12:00:00 +0000</pubDate>
       <description>The People Workshop is online. The first locomotives will arrive in the Depot soon.</description>
+    </item>
+    <item>
+      <title>New locomotive: P38-0001</title>
+      <link>https://fradeke2.github.io/the-people-workshop/#loco-p38-0001</link>
+      <guid isPermaLink="false">loco-p38-0001-1.0</guid>
+      <pubDate>Thu, 24 Dec 2026 12:00:00 +0000</pubDate>
+      <description>The first of the Soviet П38 class: an articulated 2-8-8-4 freight locomotive built at Kolomna in 1954 (works number 10202) and first sent to the Krasnoyarsk Railway.</description>
+    </item>
+    <item>
+      <title>New locomotive: Northern Pacific Z-6</title>
+      <link>https://fradeke2.github.io/the-people-workshop/#loco-np-z-6</link>
+      <guid isPermaLink="false">loco-np-z-6-1.0</guid>
+      <pubDate>Thu, 24 Dec 2026 12:00:00 +0000</pubDate>
+      <description>One of the very first Challenger classes: 21 articulated 4-6-6-4s built by ALCO in 1936 and 1937, numbered 5100 to 5120.</description>
+    </item>
+    <item>
+      <title>New locomotive: Northern Pacific Z-8</title>
+      <link>https://fradeke2.github.io/the-people-workshop/#loco-np-z-8</link>
+      <guid isPermaLink="false">loco-np-z-8-1.0</guid>
+      <pubDate>Thu, 24 Dec 2026 12:00:00 +0000</pubDate>
+      <description>The last steam locomotives bought by the Northern Pacific: 20 Challengers built by ALCO in 1943 and 1944, numbered 5130 to 5149, and the most powerful 4-6-6-4s ever built.</description>
+    </item>
+    <item>
+      <title>New locomotive: PRR Q1 Duplex</title>
+      <link>https://fradeke2.github.io/the-people-workshop/#loco-prr-q1</link>
+      <guid isPermaLink="false">loco-prr-q1-1.0</guid>
+      <pubDate>Thu, 24 Dec 2026 12:00:00 +0000</pubDate>
+      <description>A one-off experimental duplex, No. 6130, built at Altoona in 1942. Its rear driving set faces backwards, with the cylinders beside the firebox. It paved the way for the Q2.</description>
     </item>
   </channel>
 </rss>

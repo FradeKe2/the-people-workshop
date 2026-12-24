@@ -12,11 +12,11 @@ window.WORKSHOP_DATA = {
         "en": "The first of the Soviet П38 class: an articulated 2-8-8-4 freight locomotive built at Kolomna in 1954 (works number 10202) and first sent to the Krasnoyarsk Railway.",
         "fr": "La première de la série soviétique П38 : une locomotive de fret articulée 2-8-8-4, construite à Kolomna en 1954 (numéro d'usine 10202) et affectée d'abord au chemin de fer de Krasnoïarsk."
       },
-      "status": "preparing",
+      "status": "available",
       "images": [
         "assets/locos/p38-0001-1.jpg"
       ],
-      "link": "",
+      "link": "https://github.com/FradeKe2/the-people-workshop/releases/download/p38-0001-v1.0/SZD_P38_0001.cdp",
       "sha256": "d1690d623354e88e41e33387a5f21edf152692d6a6d260c1ea3426f7ca8c4a68",
       "credits": "",
       "kuid": "<kuid:1033401:100210>",
@@ -39,7 +39,8 @@ window.WORKSHOP_DATA = {
             "fr": "Première version."
           }
         }
-      ]
+      ],
+      "released": "2026-12-24"
     },
     {
       "id": "np-z-6",
@@ -50,11 +51,11 @@ window.WORKSHOP_DATA = {
         "en": "One of the very first Challenger classes: 21 articulated 4-6-6-4s built by ALCO in 1936 and 1937, numbered 5100 to 5120.",
         "fr": "L'une des toutes premières séries Challenger : 21 locomotives articulées 4-6-6-4 construites par ALCO en 1936 et 1937, numérotées 5100 à 5120."
       },
-      "status": "preparing",
+      "status": "available",
       "images": [
         "assets/locos/np-z-6-1.jpg"
       ],
-      "link": "",
+      "link": "https://github.com/FradeKe2/the-people-workshop/releases/download/np-z6-5120-v1.0/NP_Z6_5120.cdp",
       "sha256": "61e91091a12a917c2a784be96f7c1817bf9ab6ba4e2a933dd23eccd252ef6df8",
       "credits": "",
       "kuid": "<kuid:1033401:100200>",
@@ -77,7 +78,8 @@ window.WORKSHOP_DATA = {
             "fr": "Première version."
           }
         }
-      ]
+      ],
+      "released": "2026-12-24"
     },
     {
       "id": "np-z-8",
@@ -88,11 +90,11 @@ window.WORKSHOP_DATA = {
         "en": "The last steam locomotives bought by the Northern Pacific: 20 Challengers built by ALCO in 1943 and 1944, numbered 5130 to 5149, and the most powerful 4-6-6-4s ever built.",
         "fr": "Les dernières locomotives à vapeur achetées par le Northern Pacific : 20 Challenger construites par ALCO en 1943 et 1944, numérotées 5130 à 5149, et les 4-6-6-4 les plus puissantes jamais construites."
       },
-      "status": "preparing",
+      "status": "available",
       "images": [
         "assets/locos/np-z-8-1.jpg"
       ],
-      "link": "",
+      "link": "https://github.com/FradeKe2/the-people-workshop/releases/download/np-z8-5130-v1.0/NP_Z8_5130.cdp",
       "sha256": "8c5b9d16fcb23ddfe3801a8a7370631ef7d1811790a56d690a6377ac6b6b118a",
       "credits": "",
       "kuid": "<kuid2:1033401:513001:1>",
@@ -115,7 +117,8 @@ window.WORKSHOP_DATA = {
             "fr": "Première version."
           }
         }
-      ]
+      ],
+      "released": "2026-12-24"
     },
     {
       "id": "prr-q1",
@@ -126,16 +129,49 @@ window.WORKSHOP_DATA = {
         "en": "A one-off experimental duplex, No. 6130, built at Altoona in 1942. Its rear driving set faces backwards, with the cylinders beside the firebox. It paved the way for the Q2.",
         "fr": "Une duplex expérimentale unique, la n° 6130, construite à Altoona en 1942. Son groupe moteur arrière est inversé, avec les cylindres à côté du foyer. Elle a ouvert la voie à la Q2."
       },
-      "status": "preparing",
+      "status": "available",
       "images": [
         "assets/locos/prr-q1-1.jpg"
       ],
-      "link": "",
-      "sha256": "",
-      "credits": ""
+      "link": "https://github.com/FradeKe2/the-people-workshop/releases/download/prr-q1-6130-v1.0/PRR_Q1_6130.cdp",
+      "sha256": "691bb89cec94e3fb027aad93a4a37082f92e9a09b48e0acb4db123321fea6eb4",
+      "credits": "",
+      "kuid": "<kuid2:1033401:613001:1>",
+      "size": "489 MB",
+      "trainz": [
+        "Build 4.6+"
+      ],
+      "version": "1.0",
+      "deps": [],
+      "changelog": [
+        {
+          "version": "1.0",
+          "date": "2026-12-24",
+          "notes": {
+            "en": "First release.",
+            "fr": "Première version."
+          }
+        }
+      ],
+      "features": {
+        "en": "Built 1:1 from diagram MP-229. In the package: two sets of rods and valve gear, steam effects on both stacks, safety valves, whistle and bell, the eight cylinder cocks, and the 180F75 tender, to couple behind the engine.",
+        "fr": "Construite à l'échelle 1:1 d'après le plan MP-229. Dans le paquet : deux ensembles de bielles et de distribution, les effets de vapeur sur les deux cheminées, les soupapes, le sifflet et la cloche, les huit purgeurs de cylindres, et le tender 180F75, à atteler derrière la locomotive."
+      },
+      "released": "2026-12-24"
     }
   ],
   "news": [
+    {
+      "date": "2026-12-24",
+      "title": {
+        "en": "Four locomotives leave the Workshop",
+        "fr": "Quatre locomotives quittent l'atelier"
+      },
+      "text": {
+        "en": "P38-0001, Northern Pacific Z-6 and Z-8, and the PRR Q1 Duplex are now free to download in the Depot.",
+        "fr": "La P38-0001, les Northern Pacific Z-6 et Z-8 et la PRR Q1 Duplex sont à télécharger gratuitement au dépôt."
+      }
+    },
     {
       "date": "2026-12-12",
       "title": {
