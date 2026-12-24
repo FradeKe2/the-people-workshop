@@ -2,8 +2,9 @@
 // The People Workshop — anonymous reviews server (Cloudflare Worker + D1)
 //
 // What it keeps for each review: locomotive, optional name, rating, text, date,
-// number of reports. Nothing else: no IP address, no cookie, no account,
-// no browser details. Admin page: /admin (needs the ADMIN_TOKEN secret).
+// number of reports. For visits: one counter per page and per day.
+// Nothing else: no IP address, no cookie, no account, no browser details.
+// Admin page: /admin (needs the ADMIN_TOKEN secret).
 //
 // Settings (Worker → Settings → Variables and Secrets):
 //   ADMIN_TOKEN      secret, required for /admin (at least 24 characters)
@@ -32,6 +33,7 @@ const SCHEMA = [
   `CREATE INDEX IF NOT EXISTS reviews_loco ON reviews (loco, status, id)`,
   `CREATE INDEX IF NOT EXISTS reviews_created ON reviews (created)`,
   `CREATE TABLE IF NOT EXISTS words (word TEXT PRIMARY KEY, kind TEXT NOT NULL CHECK (kind IN ('block','allow')))`,
+  `CREATE TABLE IF NOT EXISTS views (page TEXT NOT NULL, day TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (page, day))`,
 ];
 let schemaReady = false;
 async function ensureSchema(db) {
@@ -144,6 +146,22 @@ async function reportReview(request, env, id) {
   return json({ ok: true });
 }
 
+/* ───────── Visit counter ─────────
+   One number per page and per day. Nothing about the visitor is read or kept. */
+
+const PAGES = ['home', 'depot', 'contact'];
+async function countView(request, env) {
+  if (!corsHeaders(request, env)['Access-Control-Allow-Origin']) return json({ error: 'origin' }, 403);
+  if (await limited(env.VIEW_LIMIT, request, 'view')) return json({ ok: true });
+  const b = await readJson(request);
+  const page = String((b && b.page) || '');
+  const ok = PAGES.includes(page) || (page.startsWith('loco-') && locoList(env).includes(page.slice(5)));
+  if (!ok) return json({ error: 'page' }, 404);
+  await env.DB.prepare(`INSERT INTO views (page, day, n) VALUES (?, ?, 1) ON CONFLICT (page, day) DO UPDATE SET n = n + 1`).bind(page, day(Date.now())).run();
+  const row = await env.DB.prepare('SELECT SUM(n) AS total FROM views WHERE page = ?').bind(page).first();
+  return json({ ok: true, views: row.total || 0 });
+}
+
 /* ───────── Admin ───────── */
 
 async function sameSecret(a, b) {
@@ -180,6 +198,14 @@ async function admin(request, env, url) {
     if (m[2] === 'keep') await db.prepare(`UPDATE reviews SET status = 'visible', reports = 0, kept = 1 WHERE id = ?`).bind(id).run();
     if (m[2] === 'hide') await db.prepare(`UPDATE reviews SET status = 'hidden' WHERE id = ?`).bind(id).run();
     return json({ ok: true });
+  }
+  if (request.method === 'GET' && path === '/views') {
+    const today = day(Date.now()), week = day(Date.now() - 6 * 86_400_000), month = day(Date.now() - 29 * 86_400_000);
+    const { results: pages } = await db.prepare(
+      `SELECT page, SUM(n) AS total, SUM(CASE WHEN day >= ? THEN n ELSE 0 END) AS week, SUM(CASE WHEN day = ? THEN n ELSE 0 END) AS today
+       FROM views GROUP BY page ORDER BY total DESC`).bind(week, today).all();
+    const { results: days } = await db.prepare(`SELECT day, SUM(n) AS n FROM views WHERE day >= ? GROUP BY day ORDER BY day DESC`).bind(month).all();
+    return json({ pages, days });
   }
   if (request.method === 'GET' && path === '/words') {
     const { results } = await db.prepare('SELECT word, kind FROM words ORDER BY kind, word').all();
@@ -222,6 +248,7 @@ export default {
       else {
         const m = url.pathname.match(/^\/api\/reviews\/(\d+)\/report$/);
         if (request.method === 'POST' && m) res = await reportReview(request, env, Number(m[1]));
+        else if (request.method === 'POST' && url.pathname === '/api/views') res = await countView(request, env);
         else if (url.pathname === '/') res = json({ service: 'The People Workshop reviews', ok: true });
         else res = json({ error: 'not-found' }, 404);
       }

@@ -33,6 +33,7 @@
     document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b));
     $('v-reviews').hidden = !(view === 'flagged' || view === 'all');
     $('v-words').hidden = view !== 'words';
+    $('v-visits').hidden = view !== 'visits';
     $('v-test').hidden = view !== 'test';
     $('hint-flagged').hidden = view !== 'flagged';
     load().catch(showError);
@@ -43,6 +44,7 @@
 
   async function load() {
     if (view === 'words') return loadWords();
+    if (view === 'visits') return loadVisits();
     if (view === 'test') return;
     const data = await api('/reviews?view=' + view);
     $('n-flagged').textContent = data.counts.reported || data.counts.hidden ? `(${Math.max(data.counts.reported || 0, data.counts.hidden || 0)})` : '';
@@ -71,6 +73,16 @@
       el('p', { className: 'body', textContent: r.body }), actions);
   }
   async function act(id, what) { try { await api(`/reviews/${id}/${what}`, {}); await load(); } catch (e) { showError(e); } }
+
+  const NAMES = { home: 'Home', depot: 'Depot', contact: 'Contact & Legal' };
+  async function loadVisits() {
+    const { pages, days } = await api('/views');
+    const row = (...cells) => el('tr', {}, ...cells.map((c, i) => el(i ? 'td' : 'th', { textContent: String(c), scope: i ? undefined : 'row' })));
+    const sum = k => pages.reduce((a, p) => a + (p[k] || 0), 0);
+    $('visit-pages').replaceChildren(...pages.map(p => row(NAMES[p.page] || p.page.replace(/^loco-/, 'Locomotive: '), p.today, p.week, p.total)),
+      row('All pages', sum('today'), sum('week'), sum('total')));
+    $('visit-days').replaceChildren(...(days.length ? days.map(d => row(d.day, d.n)) : [row('No visits yet', '')]));
+  }
 
   async function loadWords() {
     const { words } = await api('/words');

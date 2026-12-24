@@ -63,6 +63,17 @@ r = await get('/admin'); const html = await r.text();
 assert.match(r.headers.get('content-security-policy'), /script-src 'self'/); assert.match(html, /Reviews admin/);
 r = await get('/admin.js'); assert.equal(r.status, 200);
 
+// Visits
+r = await post('/api/views', { page: 'home' }); j = await r.json(); assert.equal(j.views, 1);
+r = await post('/api/views', { page: 'home' }); j = await r.json(); assert.equal(j.views, 2);
+r = await post('/api/views', { page: 'loco-np-z-8' }); j = await r.json(); assert.equal(j.views, 1);
+r = await post('/api/views', { page: 'loco-up-9000' }); assert.equal(r.status, 404);
+r = await post('/api/views', { page: '<script>' }); assert.equal(r.status, 404);
+r = await post('/api/views', { page: 'home' }, { Origin: 'https://evil.example' }); assert.equal(r.status, 403);
+r = await get('/api/admin/views', A); j = await r.json();
+assert.equal(j.pages.find(p => p.page === 'home').total, 2); assert.equal(j.days[0].n, 3);
+r = await get('/api/admin/views', {}); assert.equal(r.status, 401);
+
 // Busy limit: 30 reviews per 10 minutes on the whole site
 let last;
 for (let i = 0; i < 31; i++) last = await post('/api/reviews', review({ loco: ['p38-0001', 'np-z-6', 'prr-q1'][i % 3], text: `Load test review number ${i} for the site` }));

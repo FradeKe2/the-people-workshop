@@ -14,7 +14,7 @@
       count: n => n + (n > 1 ? ' locomotives' : ' locomotive'),
       none: 'No locomotives published yet. The card below is a template.',
       wheels: 'Wheel arrangement', railway: 'Railway', kuid: 'KUID', trainz: 'Compatibility',
-      version: 'Version', released: 'Released', size: 'File size', download: 'Download', downloads: 'Downloads',
+      version: 'Version', released: 'Released', size: 'File size', download: 'Download', downloads: 'Downloads', views: 'Views',
       verify: 'Verify your download (SHA-256)', deps: 'Dependencies', depsNone: 'No dependencies.',
       depsHint: 'Search these KUIDs in Content Manager or on the Download Station.',
       changelog: 'Version History', credits: 'Credits', back: 'Depot', copy: 'Copy', copied: 'Copied',
@@ -127,6 +127,24 @@
       .catch(() => {});
   })();
 
+  /* ---------- Visit counter: the Workshop's own server adds 1 to a page's daily total. Nothing about the visitor is sent. ---------- */
+  const COUNTER = (() => { try { const u = new URL(DATA.reviewsApi || ''); return u.protocol === 'https:' ? u.origin : ''; } catch { return ''; } })();
+  const counted = new Set(), VIEWS = {};
+  function fillViews(root){
+    root.querySelectorAll('[data-views]').forEach(b => {
+      const n = VIEWS[b.dataset.views]; if (typeof n !== 'number') return;
+      b.textContent = n.toLocaleString('en-GB'); const row = b.closest('[data-views-row]'); if (row) row.hidden = false;
+    });
+  }
+  function countView(key){
+    if (!COUNTER || !window.fetch || counted.has(key)) { fillViews(document); return; }
+    counted.add(key);
+    fetch(COUNTER + '/api/views', {method: 'POST', mode: 'cors', credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({page: key})})
+      .then(r => r.ok ? r.json() : {})
+      .then(d => { if (key.startsWith('loco-') && Number.isInteger(d.views)) { VIEWS[key.slice(5)] = d.views; fillViews(document); } })
+      .catch(() => {});
+  }
+
   /* ---------- Locomotive page ---------- */
   function detail(l){
     if (!l) return `<a class="btn plain back" href="#depot">‹ ${UI.back}</a><p class="empty-note">${UI.notFound}</p>`;
@@ -136,7 +154,8 @@
     const hash = /^[a-f0-9]{64}$/i.test(l.sha256 || '') ? l.sha256.toLowerCase() : '';
     const rows = [[UI.kuid, l.kuid], [UI.wheels, l.wheels], [UI.railway, tr(l.railway)], [UI.version, l.version], [UI.released, l.released && fmtDate(l.released)], [UI.size, l.size]]
       .filter(r => r[1]).map(r => `<li class="row">${r[0]}<span class="val">${r[0] === UI.released ? r[1] : esc(r[1])}</span></li>`).join('')
-      + (link ? `<li class="row" data-dl-row hidden>${UI.downloads}<span class="val" data-dl="${esc(l.id)}"></span></li>` : '');
+      + (link ? `<li class="row" data-dl-row hidden>${UI.downloads}<span class="val" data-dl="${esc(l.id)}"></span></li>` : '')
+      + `<li class="row" data-views-row hidden>${UI.views}<span class="val" data-views="${esc(l.id)}"></span></li>`;
     const deps = !Array.isArray(l.deps) ? '' : l.deps.length ? `<ul class="list">${l.deps.map(d => `<li class="row"><div class="dep"><b>${esc(d.name)}</b><code>${esc(d.kuid)}</code></div>${safeUrl(d.url) ? `<a class="btn plain" href="${esc(safeUrl(d.url))}" rel="noopener noreferrer">↗</a>` : ''}<button class="btn tinted mini" type="button" data-copy="${esc(d.kuid)}">${UI.copy}</button></li>`).join('')}</ul><p class="foot pad-b">${UI.depsHint}</p>` : `<p class="foot pad-b">${UI.depsNone}</p>`;
     const log = (l.changelog || []).length ? `<ul class="list">${l.changelog.map(c => `<li class="row"><div><b>${esc(c.version)}</b><span class="sub">${esc(tr(c.notes))}</span></div><span class="val">${fmtDate(c.date)}</span></li>`).join('')}</ul>` : '';
     return `
@@ -252,6 +271,8 @@
       else { h = page = 'home'; }
     }
     [...PAGES, 'loco'].forEach(p => { const el = document.getElementById('p-' + p); if (el) el.hidden = p !== page; });
+    const lcOk = page === 'loco' && LOCOS.some(l => l.id === h.slice(5));
+    if (page !== 'loco' || lcOk) countView(page === 'loco' ? h : page);
     const nav = page === 'loco' ? 'depot' : page;
     document.querySelectorAll('.tab, .side-item').forEach(a => {
       if (a.getAttribute('href') === '#' + nav) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');

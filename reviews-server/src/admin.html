@@ -22,6 +22,7 @@
     <nav class="tabs" aria-label="Views">
       <button type="button" data-view="flagged" class="on">To check <span id="n-flagged"></span></button>
       <button type="button" data-view="all">All reviews <span id="n-all"></span></button>
+      <button type="button" data-view="visits">Visits</button>
       <button type="button" data-view="words">Word lists</button>
       <button type="button" data-view="test">Test the filter</button>
     </nav>
@@ -30,6 +31,13 @@
       <p class="note" id="hint-flagged">Reported reviews. A review is hidden from the site after 3 reports. <b>Keep</b> puts it back and ignores future reports, <b>Delete</b> removes it for good.</p>
       <ul id="list" class="list"></ul>
       <p class="note" id="empty" hidden>Nothing here.</p>
+    </div>
+
+    <div id="v-visits" hidden>
+      <p class="note">Page views, counted once per page each time someone opens the site. Reloading the page counts again. No visitor is identified.</p>
+      <table class="tbl"><thead><tr><th>Page</th><th>Today</th><th>7 days</th><th>Total</th></tr></thead><tbody id="visit-pages"></tbody></table>
+      <h2 class="h2">Last 30 days</h2>
+      <table class="tbl"><thead><tr><th>Day</th><th>Views</th></tr></thead><tbody id="visit-days"></tbody></table>
     </div>
 
     <div id="v-words" hidden>
