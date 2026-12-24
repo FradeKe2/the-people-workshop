@@ -29,7 +29,12 @@ window.WORKSHOP_DATA = {
         "fr": "Dans le paquet : quatre cylindres simples, son propre enginespec, un sifflet à cinq tons, le son moteur et les effets de vapeur, et le tender type 38 à 8 essieux, à atteler derrière la locomotive."
       },
       "version": "1.0",
-      "deps": [],
+      "deps": [
+        {
+          "name": "Bigsteam_Interior_mechanism by Auran",
+          "kuid": "<kuid:523:55901>"
+        }
+      ],
       "changelog": [
         {
           "version": "1.0",
@@ -68,7 +73,12 @@ window.WORKSHOP_DATA = {
         "fr": "Dans le paquet : son propre enginespec, un sifflet Hancock trois tons, le son moteur et les effets de vapeur, une cloche animée, et le tender de 83 m³, à atteler derrière la locomotive."
       },
       "version": "1.0",
-      "deps": [],
+      "deps": [
+        {
+          "name": "Bigsteam_Interior_mechanism by Auran",
+          "kuid": "<kuid:523:55901>"
+        }
+      ],
       "changelog": [
         {
           "version": "1.0",
@@ -107,7 +117,12 @@ window.WORKSHOP_DATA = {
         "fr": "Dans le paquet : son propre enginespec, un sifflet Hancock trois tons, le son moteur et les effets de vapeur, une cloche animée, et le tender Centipede à 14 roues, à atteler derrière la locomotive."
       },
       "version": "1.0",
-      "deps": [],
+      "deps": [
+        {
+          "name": "Bigsteam_Interior_mechanism by Auran",
+          "kuid": "<kuid:523:55901>"
+        }
+      ],
       "changelog": [
         {
           "version": "1.0",
@@ -142,7 +157,12 @@ window.WORKSHOP_DATA = {
         "Build 4.6+"
       ],
       "version": "1.0",
-      "deps": [],
+      "deps": [
+        {
+          "name": "Bigsteam_Interior_mechanism by Auran",
+          "kuid": "<kuid:523:55901>"
+        }
+      ],
       "changelog": [
         {
           "version": "1.0",
