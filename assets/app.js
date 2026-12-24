@@ -52,6 +52,8 @@
   const safeUrl = u => { try { const x = new URL(u, location.href); return x.protocol === 'https:' ? x.href : ''; } catch { return ''; } };
   /* Images must be the site's own files under assets/ */
   const safeImg = p => typeof p === 'string' && /^assets\/[\w\-/]+\.(jpe?g|png|webp)$/i.test(p) && !p.includes('..') ? ROOT + p : '';
+  /* Keep tokens such as Z-6 or P38-0001 on one line */
+  const nobreak = s => String(s ?? '').split(' ').map(w => w.includes('-') ? `<span class="nw">${esc(w)}</span>` : esc(w)).join(' ');
   const okId = id => typeof id === 'string' && /^[a-z0-9-]+$/.test(id);
   const tr = v => v && typeof v === 'object' ? (v[LANG] || v.en || '') : (v || '');
   const fmtDate = d => {
@@ -71,6 +73,7 @@
     const left = Math.max(10, 120 - span / 2 - 8), right = Math.min(230, 120 + span / 2 + 6), len = right - left;
     return `<svg viewBox="0 0 240 110" aria-hidden="true"><rect y="98" width="240" height="4" fill="#5a534f"/><g fill="#342e2b"><rect x="${left + 10}" y="46" width="${len * 0.66}" height="30" rx="4"/><rect x="${left + 18}" y="28" width="10" height="20"/><rect x="${left + 15}" y="24" width="16" height="5"/><path d="M${left + len * 0.36} 46q0-12 12-12t12 12z"/><rect x="${left + 10 + len * 0.62}" y="26" width="${len * 0.2}" height="52" rx="3"/><rect x="${left + 14 + len * 0.62}" y="34" width="${len * 0.09}" height="14" fill="#c1121f"/><rect x="${left + 4}" y="74" width="${len - 4}" height="6" fill="#2a2523"/>${wheels}</g></svg>`;
   };
+  const pillIfNotAvailable = l => (l.template || l.status === 'preparing') ? pill(l) : '';
   const pill = l => l.template ? `<span class="pill"><i></i>${UI.template}</span>` : l.status === 'preparing' ? `<span class="pill wip"><i></i>${UI.preparing}</span>` : `<span class="pill ok"><i></i>${UI.available}</span>`;
   const badges = l => (l.trainz || []).length ? `<span class="badges">${l.trainz.map(t => `<span class="badge">${esc(t)}</span>`).join('')}</span>` : '';
   const cover = l => { const src = safeImg((l.images || [])[0]); return src ? `<img src="${esc(src)}" alt="" loading="lazy">` : art(l); };
@@ -80,14 +83,14 @@
     <a class="card" href="#loco-${l.id}">
       <div class="art">${cover(l)}</div>
       <div class="in">
-        <h3 class="serial">${esc(l.name)}</h3>
+        <div class="title-row"><h3 class="serial">${nobreak(l.name)}</h3><span class="more" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
         ${badges(l)}
         <ul class="specs">
           <li><span>${UI.wheels}</span><b>${esc(l.wheels)}</b></li>
           <li><span>${UI.railway}</span><b>${esc(tr(l.railway))}</b></li>
         </ul>
         <p>${esc(tr(l.desc))}</p>
-        <div class="bar">${pill(l)}<span class="more">${UI.viewDetails}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+        ${pillIfNotAvailable(l) ? `<div class="bar">${pillIfNotAvailable(l)}</div>` : ''}
       </div>
     </a>`;
   const cardsEl = document.getElementById('cards');
@@ -113,7 +116,7 @@
       <header class="d-head">
         <h1 class="large-title">${esc(l.name)}</h1>
         <p class="sub">${esc(tr(l.railway))} · ${esc(l.wheels)}</p>
-        <div class="d-pill">${pill(l)}</div>
+        ${pillIfNotAvailable(l) ? `<div class="d-pill">${pillIfNotAvailable(l)}</div>` : ''}
       </header>
       <div class="d-grid">
         <div class="d-main">
@@ -135,7 +138,7 @@
           <ul class="list">${rows}</ul>
           ${deps ? `<h2 class="hdr">${UI.deps}</h2>${deps}` : ''}
           ${l.credits ? `<h2 class="hdr">${UI.credits}</h2><p class="foot pad-b">${esc(l.credits)}</p>` : ''}
-          <p class="foot pad-b">${UI.licence} <a href="#contact" data-to="licence">${UI.readLicence}</a></p>
+          <p class="foot pad-b">${UI.licence} <a href="#licence">${UI.readLicence}</a></p>
         </aside>
       </div>`;
   }
@@ -164,7 +167,7 @@
   const heroEl = document.getElementById('hero-feature');
   if (heroEl && featured) {
     heroEl.href = '#loco-' + featured.id;
-    heroEl.innerHTML = `<span class="frame"><img src="${esc(safeImg(featured.images[0]))}" alt="${esc(featured.name)}" width="1280" height="720"></span><span class="caption"><span class="plate">${esc(featured.name)}</span><span class="cap-sub">${esc(featured.wheels)} · ${esc(tr(featured.railway))}</span>${pill(featured)}</span>`;
+    heroEl.innerHTML = `<span class="frame"><img src="${esc(safeImg(featured.images[0]))}" alt="${esc(featured.name)}" width="1280" height="720"></span><span class="caption"><span class="plate">${esc(featured.name)}</span><span class="cap-sub">${esc(featured.wheels)} · ${esc(tr(featured.railway))}</span>${pillIfNotAvailable(featured)}</span>`;
   } else if (heroEl) heroEl.hidden = true;
 
   /* Latest creations, besides the featured one */
@@ -179,7 +182,7 @@
   if (wbEl) {
     const projects = ((DATA.workbench || {}).projects || []).filter(p => (p.stages || []).length);
     if (!projects.length) wbEl.hidden = true;
-    else document.getElementById('wb-projects').innerHTML = projects.map(p => {
+    else wbEl.hidden = false, document.getElementById('wb-projects').innerHTML = projects.map(p => {
       const st = p.stages.filter(x => ['done', 'wip', 'todo'].includes(x.status));
       const done = st.filter(x => x.status === 'done').length;
       const loco = okId(p.loco) && LOCOS.find(l => l.id === p.loco);
@@ -198,19 +201,24 @@
   if (comEl) {
     const links = (DATA.community || []).filter(c => safeUrl(c.url));
     if (!links.length) comEl.hidden = true;
-    else comEl.querySelector('ul').innerHTML = links.map(c => `<li class="row"><a class="row-link" href="${esc(safeUrl(c.url))}" rel="noopener noreferrer"><b>${esc(tr(c.name))}</b><span class="sub">${esc(tr(c.text))}</span></a></li>`).join('');
+    else comEl.hidden = false, comEl.querySelector('ul').innerHTML = links.map(c => `<li class="row"><a class="row-link" href="${esc(safeUrl(c.url))}" rel="noopener noreferrer"><b>${esc(tr(c.name))}</b><span class="sub">${esc(tr(c.text))}</span></a></li>`).join('');
   }
 
   /* ---------- Navigation ---------- */
   const PAGES = ['home', 'depot', 'contact'];
   const locoEl = document.getElementById('p-loco');
   function route(){
-    let h = location.hash.slice(1), page = h;
+    let h = location.hash.slice(1), page = h, deep = null;
     if (h.startsWith('loco-') && locoEl) {
       page = 'loco';
       locoEl.innerHTML = detail(LOCOS.find(l => l.id === h.slice(5)));
       wireGallery(locoEl);
-    } else if (!PAGES.includes(h)) { h = page = 'home'; }
+    } else if (!PAGES.includes(h)) {
+      const target = h && /^[a-z0-9-]+$/.test(h) && document.getElementById(h);
+      const sec = target && target.closest('[data-page]');
+      if (sec && sec.id.startsWith('p-') && PAGES.includes(sec.id.slice(2))) { page = sec.id.slice(2); deep = target; }
+      else { h = page = 'home'; }
+    }
     [...PAGES, 'loco'].forEach(p => { const el = document.getElementById('p-' + p); if (el) el.hidden = p !== page; });
     const nav = page === 'loco' ? 'depot' : page;
     document.querySelectorAll('.tab, .side-item').forEach(a => {
@@ -220,6 +228,12 @@
     const navT = document.getElementById('nav-title');
     if (navT) { const lc = page === 'loco' && LOCOS.find(l => l.id === h.slice(5)); navT.textContent = lc ? lc.name : (UI.nav[page] || UI.nav.home); }
     window.scrollTo(0, 0);
+    if (deep) setTimeout(() => {
+      const d = deep.querySelector('details'); if (d) d.open = true;
+      const r = deep.closest('.reveal'); if (r) { r.style.transition = 'none'; r.classList.add('in'); }
+      const bar = document.querySelector('.navbar'), off = (bar && bar.offsetHeight) || 0;
+      window.scrollTo(0, deep.getBoundingClientRect().top + window.scrollY - off - 56);
+    }, 60);
     const sec = document.getElementById('p-' + page);
     sec.classList.remove('page-in'); void sec.offsetWidth; sec.classList.add('page-in');
   }
@@ -250,12 +264,6 @@
       catch { c.textContent = c.dataset.copy; }
       return;
     }
-    const a = e.target.closest('[data-to]'); if (!a) return;
-    const target = document.getElementById(a.dataset.to); if (!target) return;
-    setTimeout(() => {
-      const d = target.querySelector('details'); if (d) d.open = true;
-      target.scrollIntoView({block: 'start'});
-    }, 120);
   });
 
   /* ---------- Contact ---------- */

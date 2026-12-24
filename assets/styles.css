@@ -305,3 +305,12 @@ a.card{color:inherit;text-decoration:none}
   .wb-sum{margin-left:0;width:100%}
 }
 #latest-cards{grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));justify-content:stretch}
+
+/* Footer signature */
+.site-foot .motto{margin:0 auto 6px;font-size:.9375rem;max-width:none}
+.site-foot p{margin:0}
+/* Card arrow only */
+a.card .more svg{width:20px;height:20px}
+.title-row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.title-row .more svg{width:22px;height:22px}
+.nw{white-space:nowrap}
