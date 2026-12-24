@@ -179,9 +179,35 @@ window.WORKSHOP_DATA = {
         "fr": "Construite à l'échelle 1:1 d'après le plan MP-229. Dans le paquet : deux ensembles de bielles et de distribution, les effets de vapeur sur les deux cheminées, les soupapes, le sifflet et la cloche, les huit purgeurs de cylindres, et le tender 180F75, à atteler derrière la locomotive."
       },
       "released": "2026-12-24"
+    },
+    {
+      "id": "sp-gs-1",
+      "name": "Southern Pacific GS-1",
+      "wheels": "4-8-4",
+      "railway": "Southern Pacific",
+      "desc": {
+        "en": "The Southern Pacific's first 4-8-4s: 14 Northerns built by Baldwin in 1930, ten for the SP, numbered 4400 to 4409, and four for its Texas subsidiary, the Texas and New Orleans. Unlike the later GS classes, they were never streamlined.",
+        "fr": "Les premières 4-8-4 du Southern Pacific : 14 Northern construites par Baldwin en 1930, dix pour le SP, numérotées 4400 à 4409, et quatre pour sa filiale texane, le Texas and New Orleans. Contrairement aux classes GS suivantes, elles n'ont jamais été carénées."
+      },
+      "status": "preparing",
+      "images": [],
+      "link": "",
+      "credits": "",
+      "trainz": []
     }
   ],
   "news": [
+    {
+      "date": "2026-12-24",
+      "title": {
+        "en": "On the workbench: Southern Pacific GS-1",
+        "fr": "À l'atelier : Southern Pacific GS-1"
+      },
+      "text": {
+        "en": "Next out of the Workshop: the Southern Pacific GS-1, the railroad's first 4-8-4. Work has started.",
+        "fr": "La prochaine à sortir de l'atelier : la Southern Pacific GS-1, la première 4-8-4 du réseau. Le travail a commencé."
+      }
+    },
     {
       "date": "2026-12-24",
       "title": {

@@ -188,7 +188,7 @@
           <p class="foot pad-b">${UI.licence} <a href="#licence">${UI.readLicence}</a></p>
         </aside>
       </div>
-      ${window.WorkshopReviews && window.WorkshopReviews.enabled && !l.template ? '<section class="reviews" data-reviews></section>' : ''}`;
+      ${window.WorkshopReviews && window.WorkshopReviews.enabled && !l.template && l.status !== 'preparing' ? '<section class="reviews" data-reviews></section>' : ''}`;
   }
 
   function wireGallery(root){
@@ -262,7 +262,7 @@
       const lc = LOCOS.find(l => l.id === h.slice(5));
       locoEl.innerHTML = detail(lc);
       wireGallery(locoEl);
-      if (lc && window.WorkshopReviews) window.WorkshopReviews.mount(locoEl, lc.id);
+      if (lc && lc.status !== 'preparing' && window.WorkshopReviews) window.WorkshopReviews.mount(locoEl, lc.id);
       fillDownloads(locoEl);
     } else if (!PAGES.includes(h)) {
       const target = h && /^[a-z0-9-]+$/.test(h) && document.getElementById(h);
@@ -271,7 +271,7 @@
       else { h = page = 'home'; }
     }
     [...PAGES, 'loco'].forEach(p => { const el = document.getElementById('p-' + p); if (el) el.hidden = p !== page; });
-    const lcOk = page === 'loco' && LOCOS.some(l => l.id === h.slice(5));
+    const lcOk = page === 'loco' && LOCOS.some(l => l.id === h.slice(5) && !l.template && l.status !== 'preparing');
     if (page !== 'loco' || lcOk) countView(page === 'loco' ? h : page);
     const nav = page === 'loco' ? 'depot' : page;
     document.querySelectorAll('.tab, .side-item').forEach(a => {
