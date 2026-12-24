@@ -304,3 +304,4 @@ a.card{color:inherit;text-decoration:none}
   .stage .pill{align-self:center}
   .wb-sum{margin-left:0;width:100%}
 }
+#latest-cards{grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));justify-content:stretch}

@@ -60,11 +60,20 @@
   };
 
   const LOCOS = (DATA.locos || []).filter(l => okId(l.id));
-  const wheelsSvg = xs => xs.map(x => `<circle cx="${x}" cy="88" r="10" fill="#161312" stroke="#6a615b" stroke-width="3"/>`).join('');
-  const art = `<svg viewBox="0 0 240 110" aria-hidden="true"><rect y="98" width="240" height="4" fill="#5a534f"/><g fill="#342e2b"><rect x="40" y="46" width="124" height="34" rx="4"/><rect x="52" y="26" width="12" height="22"/><rect x="48" y="22" width="20" height="6"/><path d="M98 46q0-14 14-14t14 14z"/><rect x="160" y="26" width="44" height="54" rx="3"/><rect x="170" y="36" width="18" height="16" fill="#c1121f"/><path d="M18 96l24-16v16z"/>${wheelsSvg([46,82,110,138,166,196])}</g></svg>`;
+  /* Silhouette drawn from the real wheel arrangement: small truck wheels, big drivers */
+  const art = (l = {}) => {
+    const groups = String(l.wheels || '2-12-2').split('-').map(n => Math.max(0, Math.round((parseInt(n, 10) || 0) / 2)));
+    const axles = [];
+    groups.forEach((n, gi) => { const drv = gi > 0 && gi < groups.length - 1; for (let k = 0; k < n; k++) axles.push({r: drv ? 10 : 6.5, gap: k === 0 && gi > 0}); });
+    const span = axles.reduce((t, a, i) => t + a.r * 2 + (i ? (a.gap ? 7 : 2.5) : 0), 0);
+    let x = 120 - span / 2;
+    const wheels = axles.map((a, i) => { if (i) x += a.gap ? 7 : 2.5; const cx = x + a.r; x += a.r * 2; return `<circle cx="${cx.toFixed(1)}" cy="${98 - a.r}" r="${a.r}" fill="#161312" stroke="#6a615b" stroke-width="2.5"/>`; }).join('');
+    const left = Math.max(10, 120 - span / 2 - 8), right = Math.min(230, 120 + span / 2 + 6), len = right - left;
+    return `<svg viewBox="0 0 240 110" aria-hidden="true"><rect y="98" width="240" height="4" fill="#5a534f"/><g fill="#342e2b"><rect x="${left + 10}" y="46" width="${len * 0.66}" height="30" rx="4"/><rect x="${left + 18}" y="28" width="10" height="20"/><rect x="${left + 15}" y="24" width="16" height="5"/><path d="M${left + len * 0.36} 46q0-12 12-12t12 12z"/><rect x="${left + 10 + len * 0.62}" y="26" width="${len * 0.2}" height="52" rx="3"/><rect x="${left + 14 + len * 0.62}" y="34" width="${len * 0.09}" height="14" fill="#c1121f"/><rect x="${left + 4}" y="74" width="${len - 4}" height="6" fill="#2a2523"/>${wheels}</g></svg>`;
+  };
   const pill = l => l.template ? `<span class="pill"><i></i>${UI.template}</span>` : l.status === 'preparing' ? `<span class="pill wip"><i></i>${UI.preparing}</span>` : `<span class="pill ok"><i></i>${UI.available}</span>`;
   const badges = l => (l.trainz || []).length ? `<span class="badges">${l.trainz.map(t => `<span class="badge">${esc(t)}</span>`).join('')}</span>` : '';
-  const cover = l => { const src = safeImg((l.images || [])[0]); return src ? `<img src="${esc(src)}" alt="" loading="lazy">` : art; };
+  const cover = l => { const src = safeImg((l.images || [])[0]); return src ? `<img src="${esc(src)}" alt="" loading="lazy">` : art(l); };
 
   /* ---------- Depot cards ---------- */
   const card = l => `
@@ -92,7 +101,7 @@
   function detail(l){
     if (!l) return `<a class="btn plain back" href="#depot">‹ ${UI.back}</a><p class="empty-note">${UI.notFound}</p>`;
     const imgs = (l.images || []).map(safeImg).filter(Boolean);
-    const slides = imgs.length ? imgs.map((src, i) => `<figure class="slide"><img src="${esc(src)}" alt="${esc(l.name)}, ${UI.imageOf(i + 1, imgs.length)}" loading="${i ? 'lazy' : 'eager'}"></figure>`).join('') : `<figure class="slide art-slide">${art}</figure>`;
+    const slides = imgs.length ? imgs.map((src, i) => `<figure class="slide"><img src="${esc(src)}" alt="${esc(l.name)}, ${UI.imageOf(i + 1, imgs.length)}" loading="${i ? 'lazy' : 'eager'}"></figure>`).join('') : `<figure class="slide art-slide">${art(l)}</figure>`;
     const link = safeUrl(l.link);
     const hash = /^[a-f0-9]{64}$/i.test(l.sha256 || '') ? l.sha256.toLowerCase() : '';
     const rows = [[UI.kuid, l.kuid], [UI.wheels, l.wheels], [UI.railway, tr(l.railway)], [UI.version, l.version], [UI.released, l.released && fmtDate(l.released)], [UI.size, l.size]]

@@ -19,6 +19,51 @@ window.WORKSHOP_DATA = {
       "link": "",
       "sha256": "",
       "credits": ""
+    },
+    {
+      "id": "np-z-6",
+      "name": "Northern Pacific Z-6",
+      "wheels": "4-6-6-4",
+      "railway": "Northern Pacific Railway",
+      "desc": {
+        "en": "One of the very first Challenger classes: 21 articulated 4-6-6-4s built by ALCO in 1936 and 1937, numbered 5100 to 5120.",
+        "fr": "L'une des toutes premières séries Challenger : 21 locomotives articulées 4-6-6-4 construites par ALCO en 1936 et 1937, numérotées 5100 à 5120."
+      },
+      "status": "preparing",
+      "images": [],
+      "link": "",
+      "sha256": "",
+      "credits": ""
+    },
+    {
+      "id": "np-z-8",
+      "name": "Northern Pacific Z-8",
+      "wheels": "4-6-6-4",
+      "railway": "Northern Pacific Railway",
+      "desc": {
+        "en": "The last steam locomotives bought by the Northern Pacific: 20 Challengers built by ALCO in 1943 and 1944, numbered 5130 to 5149, and the most powerful 4-6-6-4s ever built.",
+        "fr": "Les dernières locomotives à vapeur achetées par le Northern Pacific : 20 Challenger construites par ALCO en 1943 et 1944, numérotées 5130 à 5149, et les 4-6-6-4 les plus puissantes jamais construites."
+      },
+      "status": "preparing",
+      "images": [],
+      "link": "",
+      "sha256": "",
+      "credits": ""
+    },
+    {
+      "id": "prr-q1",
+      "name": "PRR Q1 Duplex",
+      "wheels": "4-6-4-4",
+      "railway": "Pennsylvania Railroad",
+      "desc": {
+        "en": "A one-off experimental duplex, No. 6130, built at Altoona in 1942. Its rear driving set faces backwards, with the cylinders beside the firebox. It paved the way for the Q2.",
+        "fr": "Une duplex expérimentale unique, la n° 6130, construite à Altoona en 1942. Son groupe moteur arrière est inversé, avec les cylindres à côté du foyer. Elle a ouvert la voie à la Q2."
+      },
+      "status": "preparing",
+      "images": [],
+      "link": "",
+      "sha256": "",
+      "credits": ""
     }
   ],
   "news": [
