@@ -14,7 +14,7 @@
       count: n => n + (n > 1 ? ' locomotives' : ' locomotive'),
       none: 'No locomotives published yet. The card below is a template.',
       wheels: 'Wheel arrangement', railway: 'Railway', kuid: 'KUID', trainz: 'Compatibility',
-      version: 'Version', released: 'Released', size: 'File size', download: 'Download',
+      version: 'Version', released: 'Released', size: 'File size', download: 'Download', downloads: 'Downloads',
       verify: 'Verify your download (SHA-256)', deps: 'Dependencies', depsNone: 'No dependencies.',
       depsHint: 'Search these KUIDs in Content Manager or on the Download Station.',
       changelog: 'Version History', credits: 'Credits', back: 'Depot', copy: 'Copy', copied: 'Copied',
@@ -88,6 +88,7 @@
         <ul class="specs">
           <li><span>${UI.wheels}</span><b>${esc(l.wheels)}</b></li>
           <li><span>${UI.railway}</span><b>${esc(tr(l.railway))}</b></li>
+          ${safeUrl(l.link) ? `<li data-dl-row hidden><span>${UI.downloads}</span><b data-dl="${esc(l.id)}"></b></li>` : ''}
         </ul>
         <p>${esc(tr(l.desc))}</p>
         ${pillIfNotAvailable(l) ? `<div class="bar">${pillIfNotAvailable(l)}</div>` : ''}
@@ -100,6 +101,32 @@
     document.getElementById('count').textContent = published ? UI.count(published) : UI.none;
   }
 
+  /* ---------- Download counts, read from GitHub's public API (no cookie, no credentials) ---------- */
+  const DL = {};
+  function fillDownloads(root){
+    root.querySelectorAll('[data-dl]').forEach(b => {
+      const n = DL[b.dataset.dl]; if (typeof n !== 'number') return;
+      b.textContent = n.toLocaleString('en-GB');
+      const row = b.closest('[data-dl-row]'); if (row) row.hidden = false;
+    });
+  }
+  (() => {
+    const RE = /^https:\/\/github\.com\/([\w.-]+)\/([\w.-]+)\/releases\/download\//;
+    const byUrl = {}; let repo = '';
+    LOCOS.forEach(l => { const u = safeUrl(l.link), m = RE.exec(u); if (m) { byUrl[u] = l.id; repo = repo || m[1] + '/' + m[2]; } });
+    if (!repo || !window.fetch) return;
+    fetch(`https://api.github.com/repos/${repo}/releases?per_page=100`, {credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-cache', headers: {Accept: 'application/vnd.github+json'}})
+      .then(r => r.ok ? r.json() : [])
+      .then(list => {
+        (Array.isArray(list) ? list : []).forEach(rel => (rel.assets || []).forEach(a => {
+          const id = byUrl[a.browser_download_url];
+          if (id && Number.isInteger(a.download_count)) DL[id] = (DL[id] || 0) + a.download_count;
+        }));
+        fillDownloads(document);
+      })
+      .catch(() => {});
+  })();
+
   /* ---------- Locomotive page ---------- */
   function detail(l){
     if (!l) return `<a class="btn plain back" href="#depot">‹ ${UI.back}</a><p class="empty-note">${UI.notFound}</p>`;
@@ -108,7 +135,8 @@
     const link = safeUrl(l.link);
     const hash = /^[a-f0-9]{64}$/i.test(l.sha256 || '') ? l.sha256.toLowerCase() : '';
     const rows = [[UI.kuid, l.kuid], [UI.wheels, l.wheels], [UI.railway, tr(l.railway)], [UI.version, l.version], [UI.released, l.released && fmtDate(l.released)], [UI.size, l.size]]
-      .filter(r => r[1]).map(r => `<li class="row">${r[0]}<span class="val">${r[0] === UI.released ? r[1] : esc(r[1])}</span></li>`).join('');
+      .filter(r => r[1]).map(r => `<li class="row">${r[0]}<span class="val">${r[0] === UI.released ? r[1] : esc(r[1])}</span></li>`).join('')
+      + (link ? `<li class="row" data-dl-row hidden>${UI.downloads}<span class="val" data-dl="${esc(l.id)}"></span></li>` : '');
     const deps = !Array.isArray(l.deps) ? '' : l.deps.length ? `<ul class="list">${l.deps.map(d => `<li class="row"><div class="dep"><b>${esc(d.name)}</b><code>${esc(d.kuid)}</code></div>${safeUrl(d.url) ? `<a class="btn plain" href="${esc(safeUrl(d.url))}" rel="noopener noreferrer">↗</a>` : ''}<button class="btn tinted mini" type="button" data-copy="${esc(d.kuid)}">${UI.copy}</button></li>`).join('')}</ul><p class="foot pad-b">${UI.depsHint}</p>` : `<p class="foot pad-b">${UI.depsNone}</p>`;
     const log = (l.changelog || []).length ? `<ul class="list">${l.changelog.map(c => `<li class="row"><div><b>${esc(c.version)}</b><span class="sub">${esc(tr(c.notes))}</span></div><span class="val">${fmtDate(c.date)}</span></li>`).join('')}</ul>` : '';
     return `
@@ -216,6 +244,7 @@
       locoEl.innerHTML = detail(lc);
       wireGallery(locoEl);
       if (lc && window.WorkshopReviews) window.WorkshopReviews.mount(locoEl, lc.id);
+      fillDownloads(locoEl);
     } else if (!PAGES.includes(h)) {
       const target = h && /^[a-z0-9-]+$/.test(h) && document.getElementById(h);
       const sec = target && target.closest('[data-page]');

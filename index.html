@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'none'; connect-src https://workshop-reviews.fethimehdi367.workers.dev; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'none'; connect-src https://workshop-reviews.fethimehdi367.workers.dev https://api.github.com; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The People Workshop</title>
@@ -210,6 +210,7 @@
     </div></details></li>
     <li class="row"><details><summary>Hosting and downloads</summary><div class="body">
       <p>This site and its download files are hosted by GitHub, Inc. When you visit the site or download a file, GitHub may record technical information such as your IP address, to keep its service secure. GitHub processes this information under its own <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener noreferrer">privacy statement</a>. GitHub is based in the United States, so this information may be processed outside the European Union.</p>
+          <p>To show how many times each locomotive has been downloaded, the pages ask GitHub's public API for the download counts of the files. This request carries no cookie and no account; like any connection to GitHub, it reaches GitHub with your IP address. The counts are totals of downloads, not of people: the Workshop does not know who downloads what.</p>
     </div></details></li>
     <li class="row"><details><summary>When you email the Workshop</summary><div class="body">
       <p><strong>Data:</strong> your email address, your name or username, and the content of your message and any attachments.</p>
@@ -237,7 +238,7 @@
   <h3 class="hdr">General</h3>
   <ul class="list">
     <li class="row" id="security"><details><summary>Security</summary><div class="body">
-      <p>This site has no accounts, no cookies and no sessions, so there is no password or login to steal. A strict security policy stops the browser from loading anything that does not come from this site, and only lets pages talk to the Workshop's own reviews server.</p>
+      <p>This site has no accounts, no cookies and no sessions, so there is no password or login to steal. A strict security policy stops the browser from loading anything that does not come from this site, and only lets pages talk to the Workshop's own reviews server and to GitHub's public API, which gives the download counts.</p>
       <p>Reviews are sent without cookies or credentials and are always shown as plain text, so a review can never run code in your browser.</p>
       <p>Only download locomotives from this site's own Download buttons. When a locomotive's page shows a SHA-256 checksum, you can compare it with your file to make sure it has not been altered.</p>
       <p>To report a security issue, email the Workshop with the subject “Security issue”.</p>
