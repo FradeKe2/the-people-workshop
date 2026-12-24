@@ -140,7 +140,8 @@
           ${l.credits ? `<h2 class="hdr">${UI.credits}</h2><p class="foot pad-b">${esc(l.credits)}</p>` : ''}
           <p class="foot pad-b">${UI.licence} <a href="#licence">${UI.readLicence}</a></p>
         </aside>
-      </div>`;
+      </div>
+      ${window.WorkshopReviews && window.WorkshopReviews.enabled && !l.template ? '<section class="reviews" data-reviews></section>' : ''}`;
   }
 
   function wireGallery(root){
@@ -211,8 +212,10 @@
     let h = location.hash.slice(1), page = h, deep = null;
     if (h.startsWith('loco-') && locoEl) {
       page = 'loco';
-      locoEl.innerHTML = detail(LOCOS.find(l => l.id === h.slice(5)));
+      const lc = LOCOS.find(l => l.id === h.slice(5));
+      locoEl.innerHTML = detail(lc);
       wireGallery(locoEl);
+      if (lc && window.WorkshopReviews) window.WorkshopReviews.mount(locoEl, lc.id);
     } else if (!PAGES.includes(h)) {
       const target = h && /^[a-z0-9-]+$/.test(h) && document.getElementById(h);
       const sec = target && target.closest('[data-page]');

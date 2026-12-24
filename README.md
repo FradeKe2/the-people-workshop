@@ -88,3 +88,10 @@ Set `CONTACT_EMAIL` at the top of `assets/app.js`.
 ## Copyright
 
 © FradeKe2. All 3D models, textures, animations, scripts, images and text are original works, all rights reserved. See the licence on the site's Contact & Legal page. The code of this site is not licensed for reuse either.
+
+## Reviews
+
+Each locomotive page can show anonymous reviews, served by a small Cloudflare Worker (source in `reviews-server/`).
+They stay hidden while `reviewsApi` in `assets/data.js` is empty. To switch them on, put the Worker's address
+there (for example `https://workshop-reviews.NAME.workers.dev`) and add the same address to `connect-src`
+in the security policy at the top of `index.html` (replacing `'none'`). Moderation: `https://<worker>/admin`.

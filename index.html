@@ -136,7 +136,7 @@
 
 <div class="group legal-all">
   <h2 class="title-2">Full Legal Terms</h2>
-  <p class="foot terms-sub">Legal notice, licence, takedown procedure and privacy policy, in full.</p>
+  <p class="foot terms-sub">Legal notice, licence, takedown procedure, review rules and privacy policy, in full.</p>
 
 <div class="legal">
   <h3 class="hdr">Legal Notice</h3>
@@ -202,7 +202,8 @@
   <h3 class="hdr">Privacy Policy</h3>
   <ul class="list">
     <li class="row" id="privacy"><details><summary>What this site collects</summary><div class="body">
-      <p><strong>Nothing.</strong> This site has no accounts, no cookies, no analytics, no advertising and no tracking. It loads no fonts, images or scripts from any other website.</p>
+      <p><strong>Nothing about you while you browse.</strong> This site has no accounts, no cookies, no analytics, no advertising and no tracking. It loads no fonts, images or scripts from any other website.</p>
+      <p>The only things kept are what you choose to send: an email to the Workshop, or a review on a locomotive's page (see below).</p>
     </div></details></li>
     <li class="row"><details><summary>Data controller</summary><div class="body">
       <p>The controller of the personal data described here is the publisher, FradeKe2, reachable at the Workshop's email address. This policy follows the EU General Data Protection Regulation (GDPR) and the French Data Protection Act.</p>
@@ -217,6 +218,14 @@
       <p><strong>Recipients:</strong> no one. Your data is never sold, shared or used to send you anything else. The publisher's email provider stores messages as a technical service.</p>
       <p><strong>Retention:</strong> as long as needed to handle your request, then deleted no later than 12 months after the last exchange. Takedown requests may be kept longer if needed to establish or defend legal claims.</p>
     </div></details></li>
+    <li class="row" id="reviews-privacy"><details><summary>When you post a review</summary><div class="body">
+      <p><strong>Data:</strong> the locomotive, your rating, your review, the name you type if you give one, and the date. You do not need an account and no cookie is used. The Workshop's code does not record your IP address, your browser or anything else about your device. Please do not write personal information about yourself or anyone else in a review.</p>
+      <p><strong>Purpose:</strong> to publish reviews of the locomotives, and to remove reviews that break the rules below.</p>
+      <p><strong>Legal basis:</strong> the publisher's legitimate interest in letting visitors share their opinion of the Assets (Article 6(1)(f) GDPR).</p>
+      <p><strong>Recipients:</strong> reviews are public on this site. They are stored by Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, United States, which runs the small reviews server for the Workshop. To deliver your request, Cloudflare necessarily receives your IP address and processes it under its own <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener noreferrer">privacy policy</a>; the Workshop does not receive it. Transfers to the United States are covered by Cloudflare's data processing terms, which rely on the EU-US Data Privacy Framework and the European Commission's standard contractual clauses.</p>
+      <p><strong>Retention:</strong> as long as the locomotive's page is online, unless the review is removed earlier.</p>
+      <p><strong>Deleting a review:</strong> as reviews are anonymous, the Workshop cannot tell who wrote one. To have your review removed, email the Workshop and quote it: it will be deleted.</p>
+    </div></details></li>
     <li class="row"><details><summary>Your rights</summary><div class="body">
       <p>You have the right to access, correct and erase your data, to restrict or object to its use, and to receive it in a portable format. You may also give instructions about what happens to your data after your death. To exercise these rights, email the Workshop with the subject “Privacy request”.</p>
       <p>If you are not satisfied with the answer, you can lodge a complaint with the French data protection authority, the CNIL (<a href="https://www.cnil.fr" rel="noopener noreferrer">cnil.fr</a>), or with the authority of your country.</p>
@@ -228,14 +237,21 @@
   <h3 class="hdr">General</h3>
   <ul class="list">
     <li class="row" id="security"><details><summary>Security</summary><div class="body">
-      <p>This site has no accounts, no cookies, no server code and no database, so there is no password or session to steal. A strict security policy stops the browser from loading anything that does not come from this site.</p>
+      <p>This site has no accounts, no cookies and no sessions, so there is no password or login to steal. A strict security policy stops the browser from loading anything that does not come from this site, and only lets pages talk to the Workshop's own reviews server.</p>
+      <p>Reviews are sent without cookies or credentials and are always shown as plain text, so a review can never run code in your browser.</p>
       <p>Only download locomotives from this site's own Download buttons. When a locomotive's page shows a SHA-256 checksum, you can compare it with your file to make sure it has not been altered.</p>
       <p>To report a security issue, email the Workshop with the subject “Security issue”.</p>
+    </div></details></li>
+    <li class="row" id="review-rules"><details><summary>Reviews: rules and moderation</summary><div class="body">
+      <p>Reviews are welcome, positive or negative, as long as they stay civil. Not allowed: insults, threats, harassment, racist, sexist, homophobic, transphobic or other hateful content, sexual content, personal information, links, advertising and spam.</p>
+      <p>Each review is checked automatically before it is published. Reviews containing forbidden words, links, e-mail addresses or phone numbers are refused. As an automatic filter cannot understand context, it may sometimes refuse a harmless review or miss an offensive one.</p>
+      <p>Anyone can report a review with its Report button. A review reported several times is hidden until the publisher checks it. The publisher may remove any review that breaks these rules or the law, without notice. To report illegal content, you can also email the Workshop with the subject “Review report”: it is dealt with promptly.</p>
+      <p>The author of a review is responsible for its content. The Workshop is not responsible for opinions expressed in reviews, but removes illegal content promptly once it is reported.</p>
     </div></details></li>
     <li class="row"><details><summary>Applicable law and changes</summary><div class="body">
       <p>These terms are governed by French law. If you are a consumer, you keep the protection of the mandatory rules of the country where you live.</p>
       <p>These terms may be updated when the site changes. The version published here applies from its date.</p>
-      <p><strong>Last updated:</strong> 12 December 2026.</p>
+      <p><strong>Last updated:</strong> 24 December 2026.</p>
     </div></details></li>
   </ul>
 </div>
@@ -253,6 +269,7 @@
 
 
 <script src="assets/data.js"></script>
+<script src="assets/reviews.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>

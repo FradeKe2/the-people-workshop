@@ -1,4 +1,5 @@
 window.WORKSHOP_DATA = {
+  "reviewsApi": "",
   "locos": [
     {
       "id": "p38-0001",
