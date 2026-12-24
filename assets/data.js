@@ -14,7 +14,7 @@ window.WORKSHOP_DATA = {
       },
       "status": "available",
       "images": [
-        "assets/locos/p38-0001-1.jpg"
+        "assets/locos/p38-0001-trainz.jpg"
       ],
       "link": "https://github.com/FradeKe2/the-people-workshop/releases/download/p38-0001-v1.0/SZD_P38_0001.cdp",
       "sha256": "d1690d623354e88e41e33387a5f21edf152692d6a6d260c1ea3426f7ca8c4a68",
