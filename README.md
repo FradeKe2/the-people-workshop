@@ -1,14 +1,14 @@
 # The People Workshop
 
 Free, hand-made steam locomotives for the Trainz railway simulator.
-Live site: https://fradeke2.github.io/the-people-workshop/ (French: `/fr/`)
+Live site: https://fradeke2.github.io/the-people-workshop/ (English only; the old `/fr/` address redirects there)
 
 ## Files
 
 | File | What it is |
 | --- | --- |
 | `index.html` | English page (home, depot, locomotive pages, contact and legal) |
-| `fr/index.html` | French page, **generated** from `index.html` by `tools/make_fr.py` |
+| `fr/index.html` | Redirect from the old French address to the English site |
 | `assets/data.js` | All content: locomotives, news, workbench, community links |
 | `assets/app.js` | Page logic (rendering, navigation, contact form) |
 | `assets/styles.css` | All styles |
@@ -74,16 +74,12 @@ Keep CSS and JavaScript in their files: the security policy of the pages blocks 
 - The home page picture is the first image of the latest published locomotive, or of the first locomotive with an image while none is published.
 - `community`: a list of `{"name": {"en": "…", "fr": "…"}, "text": {"en": "…", "fr": "…"}, "url": "https://…"}`. The section stays hidden while the list is empty.
 
-## Changing page text
-
-Edit `index.html`, then run `python3 tools/make_fr.py`. If an English sentence you changed has no French version yet, the script names it: add the pair to `tools/make_fr.py`.
-
 ## Custom domain (optional)
 
 1. Buy a domain (for example from a French registrar such as OVHcloud or Gandi).
 2. In the repository: *Settings* → *Pages* → *Custom domain*, enter it, save, then tick *Enforce HTTPS* once available.
 3. At the registrar, add the DNS records GitHub lists for an apex domain, or a `CNAME` record pointing `www` to `fradeke2.github.io`.
-4. Replace `https://fradeke2.github.io/the-people-workshop/` in `index.html`, `tools/build.py` and `tools/make_fr.py`, and `/the-people-workshop/` in `404.html`, then run both tools.
+4. Replace `https://fradeke2.github.io/the-people-workshop/` in `index.html`, `fr/index.html` and `tools/build.py`, and `/the-people-workshop/` in `404.html`, then run `python3 tools/build.py`.
 
 ## Contact address
 

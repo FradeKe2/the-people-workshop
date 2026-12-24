@@ -57,18 +57,10 @@ feed = f"""<?xml version="1.0" encoding="UTF-8"?>
 (ROOT / "feed.xml").write_text(feed, encoding="utf-8")
 
 sitemap = f"""<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>{SITE}</loc>
     <lastmod>{last}</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="{SITE}"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="{SITE}fr/"/>
-  </url>
-  <url>
-    <loc>{SITE}fr/</loc>
-    <lastmod>{last}</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="{SITE}"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="{SITE}fr/"/>
   </url>
 </urlset>
 """
