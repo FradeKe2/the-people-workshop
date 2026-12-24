@@ -45,7 +45,9 @@ window.WORKSHOP_DATA = {
         "fr": "Les dernières locomotives à vapeur achetées par le Northern Pacific : 20 Challenger construites par ALCO en 1943 et 1944, numérotées 5130 à 5149, et les 4-6-6-4 les plus puissantes jamais construites."
       },
       "status": "preparing",
-      "images": [],
+      "images": [
+        "assets/locos/np-z-8-1.jpg"
+      ],
       "link": "",
       "sha256": "",
       "credits": ""
