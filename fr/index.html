@@ -6,8 +6,8 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The People Workshop</title>
-<meta name="description" content="Des locomotives à vapeur faites main, gratuites, pour le simulateur ferroviaire Trainz.">
-<meta name="claude:search" content="Website of an independent creator who gives away hand-made steam locomotives for the Trainz railway simulator, styled like an Apple app in dark appearance, in English and French. Home page with a blurred black-and-white locomotive photograph behind a rotating red gear, news, workbench and install steps; a depot of locomotive cards that open detail pages with gallery, KUID, dependencies, version history and download; and a contact and legal page with legal notice, licence, takedown procedure and GDPR privacy policy.">
+<meta name="description" content="Des locomotives à vapeur faites main pour le simulateur ferroviaire Trainz. Pas de payware, pas de paywall.">
+<meta name="claude:search" content="Website of an independent creator who gives away hand-made steam locomotives for the Trainz railway simulator, in English and French, styled like a dark Apple app with a workshop blueprint feel: fine grid lines, monospace serial plates and Trainz version badges. Home page with the creator's own locomotive render, a workbench dashboard of project stages and news; a depot whose cards open locomotive pages with gallery, KUID, dependencies and download; and a contact page with a copyable email, a short licence summary and full legal terms.">
 <link rel="canonical" href="https://fradeke2.github.io/the-people-workshop/fr/">
 <link rel="alternate" hreflang="en" href="https://fradeke2.github.io/the-people-workshop/">
 <link rel="alternate" hreflang="fr" href="https://fradeke2.github.io/the-people-workshop/fr/">
@@ -16,16 +16,16 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="The People Workshop">
 <meta property="og:title" content="The People Workshop">
-<meta property="og:description" content="Des locomotives à vapeur de qualité pour Trainz, gratuites autant que possible.">
+<meta property="og:description" content="Des locomotives à vapeur faites main pour Trainz. Pas de payware, pas de paywall.">
 <meta property="og:url" content="https://fradeke2.github.io/the-people-workshop/fr/">
 <meta property="og:image" content="https://fradeke2.github.io/the-people-workshop/assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The People Workshop : un engrenage rouge devant une locomotive à vapeur en noir et blanc">
+<meta property="og:image:alt" content="The People Workshop : la locomotive à vapeur P38-0001 sur un plan d'atelier sombre">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:locale:alternate" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#0c0d0f">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/styles.css">
 </head>
@@ -42,65 +42,48 @@
     <a class="side-item" href="#depot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a1 1 0 0 1 1 1v3H3V5a1 1 0 0 1 1-1zm-1 6h18v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zm6 2v2h6v-2z"/></svg>Dépôt</a>
     <a class="side-item" href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v.4l-10 6.2L2 6.4V6a1 1 0 0 1 1-1zm-1 3.7 10 6.2 10-6.2V18a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/></svg>Contact et mentions</a>
     <a class="side-item lang-switch" data-base="../" href="../" hreflang="en" lang="en"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-2.9a15.7 15.7 0 0 0-1.4-3.6A8 8 0 0 1 18.9 8zM12 4c.8 1.1 1.5 2.5 1.9 4h-3.8c.4-1.5 1.1-2.9 1.9-4zM4.3 14a8.2 8.2 0 0 1 0-4h3.3a16.5 16.5 0 0 0 0 4zm.8 2h2.9c.3 1.3.8 2.5 1.4 3.6A8 8 0 0 1 5.1 16zM8 8H5.1a8 8 0 0 1 4.3-3.6C8.8 5.5 8.3 6.7 8 8zm4 12c-.8-1.1-1.5-2.5-1.9-4h3.8c-.4 1.5-1.1 2.9-1.9 4zm2.3-6H9.7a14.7 14.7 0 0 1 0-4h4.6a14.7 14.7 0 0 1 0 4zm.3 5.6c.6-1.1 1.1-2.3 1.4-3.6h2.9a8 8 0 0 1-4.3 3.6zm1.8-5.6a16.5 16.5 0 0 0 0-4h3.3a8.2 8.2 0 0 1 0 4z"/></svg>English</a>
-    <p class="foot side-note">© <span class="yr">2026</span> FradeKe2. Tous les assets sont des œuvres originales, tous droits réservés. Sans lien avec N3V Games.</p>
   </aside>
 
   <div>
-    <header class="navbar glass">The People Workshop<a class="nav-lang lang-switch" data-base="../" href="../" hreflang="en" lang="en" aria-label="English version">EN</a></header>
+    <header class="navbar glass"><span id="nav-title">The People Workshop</span><a class="nav-lang lang-switch" data-base="../" href="../" hreflang="en" lang="en" aria-label="English version">EN</a></header>
     <main class="screen">
 
 <!-- ================= HOME ================= -->
 <section id="p-home" data-page>
-<div class="hero">
-  <div class="hero-bg" role="img" aria-label="Photographie historique de la locomotive à vapeur Northern Pacific n° 5130 dans un dépôt"></div>
-  <div>
-    <svg class="gear-mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="14" fill="none" stroke="#d0202c" stroke-width="6" stroke-dasharray="5.5 5.5"/><circle cx="20" cy="20" r="8.5" fill="none" stroke="#d0202c" stroke-width="1.5" opacity=".7"/><circle cx="20" cy="20" r="4" fill="#fff"/></svg>
+<div class="hero bp">
+  <div class="hero-copy">
+    <p class="plate hero-plate"><svg class="gear-mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="14" fill="none" stroke="#d0202c" stroke-width="6" stroke-dasharray="5.5 5.5"/><circle cx="20" cy="20" r="8.5" fill="none" stroke="#d0202c" stroke-width="1.5" opacity=".7"/><circle cx="20" cy="20" r="4" fill="#fff"/></svg>Journal d'atelier · 2026</p>
     <h1 class="display">The People Workshop</h1>
-    <p class="lead">L'atelier essaie de vous offrir des assets de qualité, gratuitement autant que possible.</p>
-    <div class="actions">
-      <a class="btn prominent" href="#depot">Ouvrir le dépôt</a>
-      <a class="btn tinted" href="#contact">Contacter l'atelier</a>
-    </div>
+    <p class="lead">Des locomotives à vapeur faites main pour Trainz. Pas de payware, pas de paywall. Gardez votre monnaie, monsieur.</p>
+    <p class="motto">Quelqu'un qui puise en vous sa motivation pour lutter contre le payware</p>
+    <div class="actions"><a class="btn prominent" href="#depot">Ouvrir le dépôt</a></div>
   </div>
-  <p class="credit">Fond : photographie historique de la Northern Pacific n° 5130. Ne fait pas partie des assets de l'atelier.</p>
+  <a class="hero-feature" id="hero-feature" href="#depot">
+    <span class="frame"><img src="../assets/locos/p38-0001-1.jpg" alt="P38-0001, locomotive à vapeur soviétique 2-8-8-4, rendu Blender" width="1280" height="720"></span>
+    <span class="caption"><span class="plate">P38-0001</span><span class="cap-sub">2-8-8-4 · Chemins de fer soviétiques</span></span>
+  </a>
 </div>
 
-<div class="group">
-  <h2 class="title-2 center">L'atelier</h2>
-  <p class="lede sub">Quelqu'un qui puise en vous sa motivation pour lutter contre le payware</p>
-  <div class="features">
-    <div class="feature"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.2 14.2-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4z"/></svg></span><b>Téléchargement gratuit</b><p>Gardez votre monnaie, monsieur.</p></div>
-    <div class="feature"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v11a3 3 0 0 1-3 3l2 3h-2.2l-2-3h-3.6l-2 3H6l2-3a3 3 0 0 1-3-3zm2 2v4h10V6zm1.5 7a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm7 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/></svg></span><b>Conçu uniquement pour Trainz</b><p>Livré en paquets .cdp pour le Content Manager.</p></div>
-  </div>
+<div class="group" id="latest" hidden>
+  <h2 class="title-2">Dernières sorties de l'atelier</h2>
+  <div class="cards" id="latest-cards"></div>
 </div>
 
-<div class="group narrow">
-  <h2 class="title-2 center">Nouveautés</h2>
+<div class="group" id="workbench">
+  <h2 class="title-2">Sur l'établi</h2>
+  <div id="wb-projects"></div>
+</div>
+
+<div class="group narrow-left">
+  <h2 class="title-2">Nouveautés</h2>
   <ul class="list" id="news"></ul>
-  <p class="foot center pad-b"><a href="../feed.xml">Suivre les nouvelles sorties (RSS, en anglais)</a></p>
+  <p class="foot pad-b"><a href="../feed.xml">Suivre les nouvelles sorties (RSS, en anglais)</a></p>
 </div>
 
-<div class="group narrow" id="workbench">
-  <h2 class="title-2 center">Sur l'établi</h2>
-  <div class="wb-card"></div>
-</div>
-
-<div class="group narrow">
-  <h2 class="title-2 center">Installer un asset</h2>
-  <ol class="list">
-    <li class="row"><span class="num">1</span><div><b>Télécharger le paquet .cdp</b><span class="sub">Depuis la fiche de la locomotive, dans le dépôt.</span></div></li>
-    <li class="row"><span class="num">2</span><div><b>Ouvrir le Content Manager</b><span class="sub">Depuis le lanceur de Trainz.</span></div></li>
-    <li class="row"><span class="num">3</span><div><b>Importer le fichier</b><span class="sub">Avec la fonction d'import de contenu.</span></div></li>
-    <li class="row"><span class="num">4</span><div><b>Vérifier les dépendances</b><span class="sub">Téléchargez ce qui manque depuis le Download Station.</span></div></li>
-  </ol>
-</div>
-
-<div class="group narrow" id="community">
-  <h2 class="title-2 center">Communauté</h2>
+<div class="group" id="community">
+  <h2 class="title-2">Communauté</h2>
   <ul class="list"></ul>
 </div>
-
-<p class="foot home-foot">© <span class="yr">2026</span> FradeKe2 · The People Workshop · <a href="#contact" data-to="ownership">Droits d'auteur et licence</a></p>
 </section>
 
 <!-- ================= DEPOT ================= -->
@@ -110,7 +93,16 @@
   <p class="foot" id="count"></p>
 </div>
 <div class="cards" id="cards"></div>
-<div class="notice"><b>Œuvres originales, tous droits réservés.</b> Ces assets sont créés par FradeKe2 et protégés par le droit d'auteur. Libres de téléchargement et d'utilisation, mais pas de republication, de vente ou d'appropriation. Lisez la <a href="#contact" data-to="licence">licence</a> avant de télécharger.</div>
+<details class="faq" id="install">
+  <summary>Installer un asset</summary>
+  <ol class="steps">
+    <li><b>Télécharger le paquet .cdp</b><span>Depuis la fiche de la locomotive.</span></li>
+    <li><b>Ouvrir le Content Manager</b><span>Depuis le lanceur de Trainz.</span></li>
+    <li><b>Importer le fichier</b><span>Avec la fonction d'import de contenu.</span></li>
+    <li><b>Vérifier les dépendances</b><span>Téléchargez ce qui manque depuis le Download Station.</span></li>
+  </ol>
+</details>
+<div class="notice"><b>Œuvres originales, tous droits réservés.</b> Libres de téléchargement et d'utilisation dans Trainz. Pas de republication, de vente ni d'appropriation. <a href="#contact" data-to="licence">Lire la licence</a></div>
 </section>
 
 <!-- ================= LOCOMOTIVE PAGE ================= -->
@@ -119,55 +111,51 @@
 <!-- ================= CONTACT & LEGAL ================= -->
 <section id="p-contact" data-page hidden>
 <h1 class="large-title">Contact et mentions légales</h1>
-<p class="page-sub sub">Questions, bugs et demandes liées aux droits d'auteur arrivent toutes à l'atelier. Plus bas : qui publie ce site, à qui appartiennent les assets, ce que vous pouvez en faire, et comment vos données sont traitées.</p>
 
-<div class="two">
-  <div>
-    <h2 class="hdr">Votre message</h2>
-    <form id="form">
-      <ul class="list form-list">
-        <li class="row"><label for="f-name">Nom ou pseudo</label><input id="f-name" required autocomplete="nickname" placeholder="Votre nom"></li>
-        <li class="row"><label for="f-mail">E-mail</label><input id="f-mail" type="email" required autocomplete="email" inputmode="email" placeholder="vous@exemple.fr"></li>
-        <li class="row"><label for="f-subject">Sujet</label>
-          <select id="f-subject"><option>Question sur une locomotive</option><option>Signaler un bug</option><option>Droits d'auteur ou demande de retrait</option><option>Demande d'autorisation</option><option>Demande liée à mes données</option><option>Problème de sécurité</option><option>Autre</option></select></li>
-        <li class="row"><label for="f-msg">Message</label><textarea id="f-msg" required placeholder="Version de Trainz, nom de la locomotive, ce qui se passe…"></textarea></li>
-      </ul>
-      <div class="below">
-        <button class="btn prominent full" type="submit">Préparer le message</button>
-        <p class="foot mt8">Ce formulaire se contente de rédiger votre message dans votre navigateur. Ce site n'envoie et ne conserve rien ; vous envoyez le message depuis votre propre messagerie.</p>
-      </div>
-    </form>
-    <div class="out" id="out" hidden><pre id="out-text"></pre><div class="bar" id="out-bar"></div></div>
+<div class="two contact-top">
+  <div class="contact-card bp">
+    <h2 class="hdr">Écrire à l'atelier</h2>
+    <p class="mail" id="mail-text">fradekeii@gmail.com</p>
+    <div class="actions">
+      <button class="btn tinted" type="button" data-copy="fradekeii@gmail.com" data-label="Copier l'adresse" data-done="Adresse copiée">Copier l'adresse</button>
+      <a class="btn prominent" id="mail-link" href="mailto:fradekeii@gmail.com?subject=%5BThe%20People%20Workshop%5D%20">Écrire un e-mail</a>
+    </div>
+    <p class="foot">Questions, bugs, demandes d'autorisation et de retrait. Réponse sous 7 jours, les demandes de retrait en priorité.</p>
   </div>
   <div>
-    <h2 class="hdr">Joindre l'atelier</h2>
-    <ul class="list">
-      <li class="row">E-mail<span class="val" id="mail-text"><a href="mailto:fradekeii@gmail.com">fradekeii@gmail.com</a></span></li>
-      <li class="row">Délai de réponse<span class="val">Sous 7 jours</span></li>
-      <li class="row">Demandes de retrait<span class="val">Traitées en priorité</span></li>
+    <h2 class="hdr">En bref</h2>
+    <ul class="list short">
+      <li class="row"><span class="mark yes" aria-label="Autorisé">✓</span>Les télécharger et rouler avec dans Trainz, gratuitement.</li>
+      <li class="row"><span class="mark yes" aria-label="Autorisé">✓</span>Captures et vidéos, même monétisées, avec crédit.</li>
+      <li class="row"><span class="mark no" aria-label="Interdit">✕</span>Pas de republication ni de miroir. Mettez un lien ici.</li>
+      <li class="row"><span class="mark no" aria-label="Interdit">✕</span>Pas de vente, de paywall ni de pack payant.</li>
+      <li class="row"><span class="mark no" aria-label="Interdit">✕</span>Pas d'entraînement d'IA, pas d'appropriation.</li>
     </ul>
-    <p class="foot pad-b">Pour une demande liée aux droits d'auteur ou un retrait, choisissez ce sujet et suivez les étapes de la section « Réclamations et retrait de contenu ».</p>
+    <p class="foot pad-b">Un contenu vous appartient ? Écrivez-moi : il est retiré le temps que je vérifie.</p>
   </div>
 </div>
 
-<div class="group legal">
-  <h2 class="title-2">Mentions légales</h2>
+<div class="group legal-all">
+  <h2 class="title-2">Conditions complètes</h2>
+  <p class="foot terms-sub">Mentions légales, licence, procédure de retrait et politique de confidentialité, en intégralité.</p>
+
+<div class="legal">
+  <h3 class="hdr">Mentions légales</h3>
   <ul class="list">
-    <li class="row" id="notice"><details open><summary>Éditeur et hébergeur</summary><div class="body">
+    <li class="row" id="notice"><details><summary>Éditeur et hébergeur</summary><div class="body">
       <p><strong>Éditeur :</strong> The People Workshop, site personnel gratuit et non commercial, édité par un particulier sous le nom <strong>FradeKe2</strong>. Comme la loi française le permet aux éditeurs non professionnels, l'identité de l'éditeur a été communiquée à l'hébergeur et n'est pas rendue publique.</p>
       <p><strong>Directeur de la publication :</strong> FradeKe2.</p>
-      <p><strong>Contact :</strong> voir « Joindre l'atelier » ci-dessus.</p>
+      <p><strong>Contact :</strong> voir « Écrire à l'atelier » ci-dessus.</p>
       <p><strong>Hébergeur :</strong> GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis, <a href="https://github.com" rel="noopener noreferrer">github.com</a>.</p>
     </div></details></li>
   </ul>
 </div>
 
-<div class="group legal">
-  <h2 class="title-2">Droits d'auteur et licence</h2>
+<div class="legal">
+  <h3 class="hdr">Droits d'auteur et licence</h3>
   <ul class="list">
-    <li class="row" id="ownership"><details open><summary>Propriété des assets</summary><div class="body">
+    <li class="row" id="ownership"><details><summary>Propriété des assets</summary><div class="body">
       <p>Tous les modèles 3D, textures, animations, scripts, fichiers de configuration, images, illustrations et textes publiés sur ce site (les « Assets ») sont des œuvres originales créées par <strong>FradeKe2</strong>, sauf si la fiche d'une locomotive crédite un autre auteur. Ils sont protégés par le Code de la propriété intellectuelle et les conventions internationales sur le droit d'auteur.</p>
-      <p>La photographie historique utilisée en fond de la page d'accueil ne fait pas partie des Assets : elle appartient à son ayant droit et n'est pas couverte par la licence ci-dessous.</p>
       <p>Gratuit ne veut pas dire libre de droits. FradeKe2 conserve tous les droits sur les Assets, à l'exception des droits limités accordés par la licence ci-dessous. Toute utilisation non expressément autorisée nécessite une autorisation écrite préalable.</p>
     </div></details></li>
     <li class="row" id="licence"><details><summary>Licence : ce que vous pouvez faire</summary><div class="body">
@@ -211,11 +199,11 @@
   </ul>
 </div>
 
-<div class="group legal">
-  <h2 class="title-2">Politique de confidentialité</h2>
+<div class="legal">
+  <h3 class="hdr">Politique de confidentialité</h3>
   <ul class="list">
-    <li class="row" id="privacy"><details open><summary>Ce que ce site collecte</summary><div class="body">
-      <p><strong>Rien.</strong> Ce site n'a ni comptes, ni cookies, ni mesure d'audience, ni publicité, ni pistage. Il ne charge aucune police, image ou script depuis un autre site. Le formulaire de contact fonctionne entièrement dans votre navigateur et n'envoie rien.</p>
+    <li class="row" id="privacy"><details><summary>Ce que ce site collecte</summary><div class="body">
+      <p><strong>Rien.</strong> Ce site n'a ni comptes, ni cookies, ni mesure d'audience, ni publicité, ni pistage. Il ne charge aucune police, image ou script depuis un autre site.</p>
     </div></details></li>
     <li class="row"><details><summary>Responsable du traitement</summary><div class="body">
       <p>Le responsable du traitement des données personnelles décrites ici est l'éditeur, FradeKe2, joignable à l'adresse e-mail de l'atelier. Cette politique suit le Règlement général sur la protection des données (RGPD) et la loi Informatique et Libertés.</p>
@@ -237,8 +225,8 @@
   </ul>
 </div>
 
-<div class="group legal">
-  <h2 class="title-2">Dispositions générales</h2>
+<div class="legal">
+  <h3 class="hdr">Dispositions générales</h3>
   <ul class="list">
     <li class="row" id="security"><details><summary>Sécurité</summary><div class="body">
       <p>Ce site n'a ni comptes, ni cookies, ni code serveur, ni base de données : il n'y a donc aucun mot de passe ni aucune session à voler. Une politique de sécurité stricte empêche le navigateur de charger quoi que ce soit qui ne vienne pas de ce site.</p>
@@ -251,11 +239,12 @@
       <p><strong>Dernière mise à jour :</strong> 12 décembre 2026.</p>
     </div></details></li>
   </ul>
-  <p class="foot pad-a">© <span class="yr">2026</span> FradeKe2 · The People Workshop. Tous les Assets sont des œuvres originales, tous droits réservés. Sans lien avec N3V Games.</p>
+</div>
 </div>
 </section>
 
     </main>
+    <footer class="site-foot">© <span class="yr">2026</span> FradeKe2 · The People Workshop · Tous droits réservés · Sans lien avec N3V Games · <a href="#contact" data-to="ownership">Droits d'auteur et licence</a></footer>
   </div>
 </div>
 

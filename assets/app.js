@@ -22,7 +22,9 @@
       notFound: 'This locomotive could not be found.', about: 'About',
       licence: 'Free for personal use in Trainz. Do not re-upload, sell or claim as your own.', readLicence: 'Read the licence',
       copyMsg: 'Copy Message', msgCopied: 'Message Copied', selectText: 'Select the text to copy it',
-      openMail: 'Open Email App', to: 'To: ', noMail: "The Workshop's email address has not been added yet.", subject: 'Subject: '
+      openMail: 'Open Email App', to: 'To: ', noMail: "The Workshop's email address has not been added yet.", subject: 'Subject: ',
+      done: 'Done', wip: 'In progress', todo: 'To do', stagesDone: (d, n) => `${d} of ${n} stages done`, viewLoco: 'View locomotive',
+      nav: {home: 'The People Workshop', depot: 'Depot', contact: 'Contact & Legal'}
     },
     fr: {
       template: 'Modèle', preparing: 'En préparation', available: 'Disponible',
@@ -38,7 +40,9 @@
       notFound: "Cette locomotive est introuvable.", about: 'Description',
       licence: "Gratuit pour un usage personnel dans Trainz. Ne pas republier, vendre ni s'approprier.", readLicence: 'Lire la licence',
       copyMsg: 'Copier le message', msgCopied: 'Message copié', selectText: 'Sélectionnez le texte pour le copier',
-      openMail: 'Ouvrir ma messagerie', to: 'Destinataire : ', noMail: "L'adresse de l'atelier n'est pas encore renseignée.", subject: 'Objet : '
+      openMail: 'Ouvrir ma messagerie', to: 'Destinataire : ', noMail: "L'adresse de l'atelier n'est pas encore renseignée.", subject: 'Objet : ',
+      done: 'Terminé', wip: 'En cours', todo: 'À faire', stagesDone: (d, n) => `${d} étape${d > 1 ? 's' : ''} sur ${n} terminée${d > 1 ? 's' : ''}`, viewLoco: 'Voir la locomotive',
+      nav: {home: 'The People Workshop', depot: 'Dépôt', contact: 'Contact et mentions'}
     }
   }[LANG];
 
@@ -59,6 +63,7 @@
   const wheelsSvg = xs => xs.map(x => `<circle cx="${x}" cy="88" r="10" fill="#161312" stroke="#6a615b" stroke-width="3"/>`).join('');
   const art = `<svg viewBox="0 0 240 110" aria-hidden="true"><rect y="98" width="240" height="4" fill="#5a534f"/><g fill="#342e2b"><rect x="40" y="46" width="124" height="34" rx="4"/><rect x="52" y="26" width="12" height="22"/><rect x="48" y="22" width="20" height="6"/><path d="M98 46q0-14 14-14t14 14z"/><rect x="160" y="26" width="44" height="54" rx="3"/><rect x="170" y="36" width="18" height="16" fill="#c1121f"/><path d="M18 96l24-16v16z"/>${wheelsSvg([46,82,110,138,166,196])}</g></svg>`;
   const pill = l => l.template ? `<span class="pill"><i></i>${UI.template}</span>` : l.status === 'preparing' ? `<span class="pill wip"><i></i>${UI.preparing}</span>` : `<span class="pill ok"><i></i>${UI.available}</span>`;
+  const badges = l => (l.trainz || []).length ? `<span class="badges">${l.trainz.map(t => `<span class="badge">${esc(t)}</span>`).join('')}</span>` : '';
   const cover = l => { const src = safeImg((l.images || [])[0]); return src ? `<img src="${esc(src)}" alt="" loading="lazy">` : art; };
 
   /* ---------- Depot cards ---------- */
@@ -66,7 +71,8 @@
     <a class="card" href="#loco-${l.id}">
       <div class="art">${cover(l)}</div>
       <div class="in">
-        <h3>${esc(l.name)}</h3>
+        <h3 class="serial">${esc(l.name)}</h3>
+        ${badges(l)}
         <ul class="specs">
           <li><span>${UI.wheels}</span><b>${esc(l.wheels)}</b></li>
           <li><span>${UI.railway}</span><b>${esc(tr(l.railway))}</b></li>
@@ -113,7 +119,7 @@
         <aside class="d-side">
           <div class="dl-card">
             ${link ? `<a class="btn prominent full" href="${esc(link)}" rel="noopener noreferrer">${UI.download}</a>` : `<span class="btn tinted full off">${l.status === 'preparing' ? UI.comingSoon : UI.linkToAdd}</span>`}
-            ${(l.trainz || []).length ? `<p class="foot center mt8">${UI.trainz}${LANG === 'fr' ? ' : ' : ': '}${l.trainz.map(esc).join(', ')}</p>` : ''}
+            ${(l.trainz || []).length ? `<p class="foot center mt8">${UI.trainz}</p><div class="center">${badges(l)}</div>` : ''}
             ${hash ? `<details class="hash"><summary>${UI.verify}</summary><code>${hash}</code></details>` : ''}
           </div>
           <ul class="list">${rows}</ul>
@@ -142,13 +148,41 @@
     newsEl.innerHTML = items.map(n => `<li class="row news-row"><div><span class="news-date">${fmtDate(n.date)}</span><b>${esc(tr(n.title))}</b><span class="sub">${esc(tr(n.text))}</span></div></li>`).join('');
     if (!items.length) newsEl.closest('.group').hidden = true;
   }
-  const wb = DATA.workbench, wbEl = document.getElementById('workbench');
+  /* Hero feature: latest published locomotive with an image, else the first one with an image */
+  const withImg = LOCOS.filter(l => safeImg((l.images || [])[0]));
+  const featured = withImg.find(l => !l.template && l.status !== 'preparing') || withImg[0];
+  const heroEl = document.getElementById('hero-feature');
+  if (heroEl && featured) {
+    heroEl.href = '#loco-' + featured.id;
+    heroEl.innerHTML = `<span class="frame"><img src="${esc(safeImg(featured.images[0]))}" alt="${esc(featured.name)}" width="1280" height="720"></span><span class="caption"><span class="plate">${esc(featured.name)}</span><span class="cap-sub">${esc(featured.wheels)} · ${esc(tr(featured.railway))}</span>${pill(featured)}</span>`;
+  } else if (heroEl) heroEl.hidden = true;
+
+  /* Latest creations, besides the featured one */
+  const latestEl = document.getElementById('latest');
+  if (latestEl) {
+    const rest = LOCOS.filter(l => l !== featured && !l.template).slice(0, 3);
+    if (rest.length) { latestEl.hidden = false; document.getElementById('latest-cards').innerHTML = rest.map(card).join(''); }
+  }
+
+  /* Workbench dashboard: real stages for each project */
+  const wbEl = document.getElementById('workbench');
   if (wbEl) {
-    if (!wb) wbEl.hidden = true;
-    else {
-      const src = safeImg(wb.image);
-      wbEl.querySelector('.wb-card').innerHTML = `${src ? `<img class="wb-img" src="${esc(src)}" alt="" loading="lazy">` : `<div class="wb-art">${art}</div>`}<div class="wb-in">${wb.template ? `<span class="pill"><i></i>${UI.template}</span>` : ''}<h3>${esc(tr(wb.title))}</h3><p>${esc(tr(wb.text))}</p></div>`;
-    }
+    const projects = ((DATA.workbench || {}).projects || []).filter(p => (p.stages || []).length);
+    if (!projects.length) wbEl.hidden = true;
+    else document.getElementById('wb-projects').innerHTML = projects.map(p => {
+      const st = p.stages.filter(x => ['done', 'wip', 'todo'].includes(x.status));
+      const done = st.filter(x => x.status === 'done').length;
+      const loco = okId(p.loco) && LOCOS.find(l => l.id === p.loco);
+      return `<article class="wb bp">
+        <header class="wb-head">
+          <span class="plate">${esc(p.name)}</span>
+          ${loco ? `<span class="cap-sub">${esc(loco.wheels)} · ${esc(tr(loco.railway))}</span>` : ''}
+          <span class="wb-sum">${UI.stagesDone(done, st.length)}</span>
+        </header>
+        <ol class="stages">${st.map(x => `<li class="stage ${x.status}"><span class="stage-name">${esc(tr(x.name))}</span><span class="pill ${x.status === 'done' ? 'ok' : x.status === 'wip' ? 'wip' : ''}"><i></i>${UI[x.status]}</span></li>`).join('')}</ol>
+        <footer class="wb-foot">${p.note ? `<span class="foot">${esc(tr(p.note))}</span>` : '<span></span>'}${loco ? `<a class="more" href="#loco-${loco.id}">${UI.viewLoco}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>` : ''}</footer>
+      </article>`;
+    }).join('');
   }
   const comEl = document.getElementById('community');
   if (comEl) {
@@ -173,6 +207,8 @@
       if (a.getAttribute('href') === '#' + nav) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
     document.querySelectorAll('.lang-switch').forEach(a => { a.href = a.dataset.base + '#' + h; });
+    const navT = document.getElementById('nav-title');
+    if (navT) { const lc = page === 'loco' && LOCOS.find(l => l.id === h.slice(5)); navT.textContent = lc ? lc.name : (UI.nav[page] || UI.nav.home); }
     window.scrollTo(0, 0);
     const sec = document.getElementById('p-' + page);
     sec.classList.remove('page-in'); void sec.offsetWidth; sec.classList.add('page-in');
@@ -184,7 +220,7 @@
   if (hero) { hero.classList.add('intro'); setTimeout(() => hero.classList.remove('intro'), 1800); }
 
   /* Sections fade in once, the first time they come into view */
-  const targets = document.querySelectorAll('#p-home .group, #p-depot .cards, #p-depot .notice, .legal');
+  const targets = document.querySelectorAll('#p-home .group, #p-depot .cards, #p-depot .faq, #p-depot .notice, #p-contact .contact-top, .legal-all');
   targets.forEach(el => el.classList.add('reveal'));
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(entries => {
@@ -199,7 +235,9 @@
   document.addEventListener('click', async e => {
     const c = e.target.closest('[data-copy]');
     if (c) {
-      try { await navigator.clipboard.writeText(c.dataset.copy); c.textContent = UI.copied; c.classList.remove('copied'); void c.offsetWidth; c.classList.add('copied'); setTimeout(() => { c.textContent = UI.copy; }, 1600); } catch {}
+      const label = c.dataset.label || UI.copy, doneLabel = c.dataset.done || UI.copied;
+      try { await navigator.clipboard.writeText(c.dataset.copy); c.textContent = doneLabel; c.classList.remove('copied'); void c.offsetWidth; c.classList.add('copied'); setTimeout(() => { c.textContent = label; }, 1800); }
+      catch { c.textContent = c.dataset.copy; }
       return;
     }
     const a = e.target.closest('[data-to]'); if (!a) return;
@@ -211,39 +249,11 @@
   });
 
   /* ---------- Contact ---------- */
-  const mailText = document.getElementById('mail-text');
-  if (mailText && CONTACT_EMAIL) mailText.textContent = CONTACT_EMAIL;
-  document.getElementById('form')?.addEventListener('submit', e => {
-    e.preventDefault();
-    const v = id => document.getElementById(id).value.trim();
-    const subject = '[The People Workshop] ' + v('f-subject');
-    const body = `${v('f-msg')}\n\n— ${v('f-name')} (${v('f-mail')})`;
-    const text = UI.subject + subject + '\n\n' + body;
-    document.getElementById('out-text').textContent = text;
-    const bar = document.getElementById('out-bar');
-    bar.innerHTML = '';
-    const copy = document.createElement('button');
-    copy.className = 'btn tinted'; copy.type = 'button'; copy.textContent = UI.copyMsg;
-    copy.addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(text); copy.textContent = UI.msgCopied; copy.classList.remove('copied'); void copy.offsetWidth; copy.classList.add('copied'); }
-      catch { copy.textContent = UI.selectText; }
-    });
-    bar.append(copy);
-    const info = document.createElement('span');
-    info.className = 'foot';
-    if (CONTACT_EMAIL) {
-      const a = document.createElement('a');
-      a.className = 'btn plain';
-      a.href = `mailto:${encodeURIComponent(CONTACT_EMAIL).replace('%40', '@')}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      a.textContent = UI.openMail;
-      bar.append(a);
-      info.textContent = UI.to + CONTACT_EMAIL;
-    } else {
-      info.textContent = UI.noMail;
-    }
-    bar.append(info);
-    document.getElementById('out').hidden = false;
-  });
+  const mailText = document.getElementById('mail-text'), mailLink = document.getElementById('mail-link');
+  if (CONTACT_EMAIL) {
+    if (mailText) mailText.textContent = CONTACT_EMAIL;
+    if (mailLink) mailLink.href = `mailto:${encodeURIComponent(CONTACT_EMAIL).replace('%40', '@')}?subject=${encodeURIComponent('[The People Workshop] ')}`;
+  }
 
   document.querySelectorAll('.yr').forEach(n => { n.textContent = new Date().getFullYear(); });
 }

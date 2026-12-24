@@ -58,7 +58,20 @@ Keep CSS and JavaScript in their files: the security policy of the pages blocks 
 
 ## Workbench and community
 
-- `workbench`: title, text and an optional `image` under `assets/`. Remove `"template": true`, or set `"workbench": null` to hide the section.
+- `workbench.projects`: one entry per project in progress, shown as a dashboard on the home page:
+
+```json
+{"loco": "p38-0001", "name": "P38-0001",
+ "note": {"en": "No cab interior planned.", "fr": "Pas d'intérieur de cabine prévu."},
+ "stages": [
+   {"name": {"en": "3D model", "fr": "Modélisation 3D"}, "status": "wip"},
+   {"name": {"en": "Textures", "fr": "Textures"}, "status": "done"},
+   {"name": {"en": "Script & tests", "fr": "Script et tests"}, "status": "done"}
+ ]}
+```
+
+  `status` is `done`, `wip` or `todo`. `loco` (optional) links the project to its Depot page. Remove a project once it is released.
+- The home page picture is the first image of the latest published locomotive, or of the first locomotive with an image while none is published.
 - `community`: a list of `{"name": {"en": "…", "fr": "…"}, "text": {"en": "…", "fr": "…"}, "url": "https://…"}`. The section stays hidden while the list is empty.
 
 ## Changing page text
@@ -78,4 +91,4 @@ Set `CONTACT_EMAIL` at the top of `assets/app.js`.
 
 ## Copyright
 
-© FradeKe2. All 3D models, textures, animations, scripts, images and text are original works, all rights reserved. See the licence on the site's Contact & Legal page. The code of this site is not licensed for reuse either. The home page background photograph belongs to its rights holder.
+© FradeKe2. All 3D models, textures, animations, scripts, images and text are original works, all rights reserved. See the licence on the site's Contact & Legal page. The code of this site is not licensed for reuse either.
