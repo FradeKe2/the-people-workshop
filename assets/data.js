@@ -30,7 +30,9 @@ window.WORKSHOP_DATA = {
         "fr": "L'une des toutes premières séries Challenger : 21 locomotives articulées 4-6-6-4 construites par ALCO en 1936 et 1937, numérotées 5100 à 5120."
       },
       "status": "preparing",
-      "images": [],
+      "images": [
+        "assets/locos/np-z-6-1.jpg"
+      ],
       "link": "",
       "sha256": "",
       "credits": ""
