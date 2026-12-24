@@ -13,7 +13,7 @@
       comingSoon: 'Coming soon', linkToAdd: 'Link to be added', viewDetails: 'View Details',
       count: n => n + (n > 1 ? ' locomotives' : ' locomotive'),
       none: 'No locomotives published yet. The card below is a template.',
-      wheels: 'Wheel arrangement', railway: 'Railway', kuid: 'KUID', trainz: 'Trainz versions',
+      wheels: 'Wheel arrangement', railway: 'Railway', kuid: 'KUID', trainz: 'Compatibility',
       version: 'Version', released: 'Released', size: 'File size', download: 'Download',
       verify: 'Verify your download (SHA-256)', deps: 'Dependencies', depsNone: 'No dependencies.',
       depsHint: 'Search these KUIDs in Content Manager or on the Download Station.',
@@ -31,7 +31,7 @@
       comingSoon: 'Bientôt disponible', linkToAdd: 'Lien à ajouter', viewDetails: 'Voir la fiche',
       count: n => n + (n > 1 ? ' locomotives' : ' locomotive'),
       none: "Aucune locomotive publiée pour l'instant. La fiche ci-dessous est un modèle.",
-      wheels: "Disposition d'essieux", railway: 'Compagnie', kuid: 'KUID', trainz: 'Versions de Trainz',
+      wheels: "Disposition d'essieux", railway: 'Compagnie', kuid: 'KUID', trainz: 'Compatibilité',
       version: 'Version', released: 'Publiée le', size: 'Taille du fichier', download: 'Télécharger',
       verify: 'Vérifier votre téléchargement (SHA-256)', deps: 'Dépendances', depsNone: 'Aucune dépendance.',
       depsHint: 'Recherchez ces KUID dans le Content Manager ou sur le Download Station.',
@@ -123,6 +123,7 @@
           </div>
           <h2 class="hdr">${UI.about}</h2>
           <p class="d-desc">${esc(tr(l.desc))}</p>
+          ${l.features ? `<p class="d-desc mt8">${esc(tr(l.features))}</p>` : ''}
           ${log ? `<h2 class="hdr">${UI.changelog}</h2>${log}` : ''}
         </div>
         <aside class="d-side">

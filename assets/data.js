@@ -17,8 +17,29 @@ window.WORKSHOP_DATA = {
         "assets/locos/p38-0001-1.jpg"
       ],
       "link": "",
-      "sha256": "",
-      "credits": ""
+      "sha256": "d1690d623354e88e41e33387a5f21edf152692d6a6d260c1ea3426f7ca8c4a68",
+      "credits": "",
+      "kuid": "<kuid:1033401:100210>",
+      "size": "139 MB",
+      "trainz": [
+        "Build 3.0+"
+      ],
+      "features": {
+        "en": "In the package: four simple cylinders, its own engine spec, a five-tone whistle, engine sound and steam effects, and the 8-axle type 38 tender, to couple behind the engine.",
+        "fr": "Dans le paquet : quatre cylindres simples, son propre enginespec, un sifflet à cinq tons, le son moteur et les effets de vapeur, et le tender type 38 à 8 essieux, à atteler derrière la locomotive."
+      },
+      "version": "1.0",
+      "deps": [],
+      "changelog": [
+        {
+          "version": "1.0",
+          "date": "2026-12-24",
+          "notes": {
+            "en": "First release.",
+            "fr": "Première version."
+          }
+        }
+      ]
     },
     {
       "id": "np-z-6",
@@ -34,8 +55,29 @@ window.WORKSHOP_DATA = {
         "assets/locos/np-z-6-1.jpg"
       ],
       "link": "",
-      "sha256": "",
-      "credits": ""
+      "sha256": "61e91091a12a917c2a784be96f7c1817bf9ab6ba4e2a933dd23eccd252ef6df8",
+      "credits": "",
+      "kuid": "<kuid:1033401:100200>",
+      "size": "210 MB",
+      "trainz": [
+        "Build 3.0+"
+      ],
+      "features": {
+        "en": "In the package: its own engine spec, a Hancock three-chime whistle, engine sound and steam effects, a swinging bell, and the 22,000-gallon tender, to couple behind the engine.",
+        "fr": "Dans le paquet : son propre enginespec, un sifflet Hancock trois tons, le son moteur et les effets de vapeur, une cloche animée, et le tender de 83 m³, à atteler derrière la locomotive."
+      },
+      "version": "1.0",
+      "deps": [],
+      "changelog": [
+        {
+          "version": "1.0",
+          "date": "2026-12-24",
+          "notes": {
+            "en": "First release.",
+            "fr": "Première version."
+          }
+        }
+      ]
     },
     {
       "id": "np-z-8",
@@ -51,8 +93,29 @@ window.WORKSHOP_DATA = {
         "assets/locos/np-z-8-1.jpg"
       ],
       "link": "",
-      "sha256": "",
-      "credits": ""
+      "sha256": "8c5b9d16fcb23ddfe3801a8a7370631ef7d1811790a56d690a6377ac6b6b118a",
+      "credits": "",
+      "kuid": "<kuid2:1033401:513001:1>",
+      "size": "83 MB",
+      "trainz": [
+        "Build 4.6+"
+      ],
+      "features": {
+        "en": "In the package: its own engine spec, a Hancock three-chime whistle, engine sound and steam effects, a swinging bell, and the 14-wheel Centipede tender, to couple behind the engine.",
+        "fr": "Dans le paquet : son propre enginespec, un sifflet Hancock trois tons, le son moteur et les effets de vapeur, une cloche animée, et le tender Centipede à 14 roues, à atteler derrière la locomotive."
+      },
+      "version": "1.0",
+      "deps": [],
+      "changelog": [
+        {
+          "version": "1.0",
+          "date": "2026-12-24",
+          "notes": {
+            "en": "First release.",
+            "fr": "Première version."
+          }
+        }
+      ]
     },
     {
       "id": "prr-q1",
@@ -86,39 +149,7 @@ window.WORKSHOP_DATA = {
     }
   ],
   "workbench": {
-    "projects": [
-      {
-        "loco": "p38-0001",
-        "name": "P38-0001",
-        "note": {
-          "en": "No cab interior planned.",
-          "fr": "Pas d'intérieur de cabine prévu."
-        },
-        "stages": [
-          {
-            "name": {
-              "en": "3D model",
-              "fr": "Modélisation 3D"
-            },
-            "status": "wip"
-          },
-          {
-            "name": {
-              "en": "Textures",
-              "fr": "Textures"
-            },
-            "status": "done"
-          },
-          {
-            "name": {
-              "en": "Script & tests",
-              "fr": "Script et tests"
-            },
-            "status": "done"
-          }
-        ]
-      }
-    ]
+    "projects": []
   },
   "community": []
 };
