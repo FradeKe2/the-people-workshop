@@ -50,7 +50,7 @@ Keep CSS and JavaScript in their files: the security policy of the pages blocks 
 }
 ```
 
-- `id`: lowercase letters, digits and hyphens; the page address becomes `#loco-my-locomotive`.
+- `id`: lowercase letters, digits and hyphens; the page address becomes `locos/my-locomotive/`.
 - `status`: `available` or `preparing`.
 - `images`: only files under `assets/`; other addresses are ignored for security.
 - `link` and dependency `url`: only `https://` links are shown.
