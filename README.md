@@ -12,7 +12,10 @@ Live site: https://fradeke2.github.io/the-people-workshop/ (English only; the ol
 | `assets/data.js` | All content: locomotives, news, workbench, community links |
 | `assets/app.js` | Page logic (rendering, navigation, contact form) |
 | `assets/styles.css` | All styles |
-| `feed.xml`, `sitemap.xml` | **Generated** by `tools/build.py` |
+| `locos/<id>/index.html` | One page per locomotive, **generated** by `tools/build.mjs`: do not edit by hand |
+| `assets/render.js` | How a locomotive's card and page are drawn (used by the site and by the generator) |
+| `assets/og/<id>.jpg` | Preview image shown when a locomotive's page is shared, made by `tools/og.py` |
+| `feed.xml`, `sitemap.xml` | **Generated** by `tools/build.mjs` |
 | `404.html` | “Wrong Track” page shown for unknown addresses |
 
 Keep CSS and JavaScript in their files: the security policy of the pages blocks inline styles and scripts.
@@ -54,7 +57,7 @@ Keep CSS and JavaScript in their files: the security policy of the pages blocks 
 - Delete the entry that has `"template": true` once a real locomotive is added.
 
 5. **Add a news item** to `news` (`date`, `title`, `text`, each text with `en` and `fr`).
-6. Run `python3 tools/build.py` to refresh `feed.xml` and `sitemap.xml`, then commit and push.
+6. Run `python3 tools/og.py ID` (preview image), then `node tools/build.mjs` (its page, `feed.xml`, `sitemap.xml`), then commit and push. Without this step the locomotive has no page.
 
 ## Workbench and community
 
@@ -79,7 +82,7 @@ Keep CSS and JavaScript in their files: the security policy of the pages blocks 
 1. Buy a domain (for example from a French registrar such as OVHcloud or Gandi).
 2. In the repository: *Settings* → *Pages* → *Custom domain*, enter it, save, then tick *Enforce HTTPS* once available.
 3. At the registrar, add the DNS records GitHub lists for an apex domain, or a `CNAME` record pointing `www` to `fradeke2.github.io`.
-4. Replace `https://fradeke2.github.io/the-people-workshop/` in `index.html`, `fr/index.html` and `tools/build.py`, and `/the-people-workshop/` in `404.html`, then run `python3 tools/build.py`.
+4. Replace `https://fradeke2.github.io/the-people-workshop/` in `index.html`, `fr/index.html` and `tools/build.mjs`, and `/the-people-workshop/` in `404.html`, then run `node tools/build.mjs`.
 
 ## Contact address
 

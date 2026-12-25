@@ -37,7 +37,7 @@
     headers: body ? { 'Content-Type': 'application/json' } : {}, body: body ? JSON.stringify(body) : undefined,
   }).then(async res => ({ ok: res.ok, status: res.status, data: await res.json().catch(() => ({})) }));
 
-  function mount(root, loco) {
+  function mount(root, loco, home = '') {
     const box = root.querySelector('[data-reviews]');
     if (!box || !API || !loco) return;
     const shownAt = performance.now();
@@ -107,7 +107,7 @@
     const trap = el('input', { type: 'text', name: 'website', tabIndex: -1, autocomplete: 'off' });
     const trapBox = el('div', { className: 'rv-trap' }, el('label', { textContent: 'Website' }, trap)); trapBox.setAttribute('aria-hidden', 'true');
     const send = el('button', { type: 'submit', className: 'btn prominent', textContent: T.post });
-    const privacy = el('a', { href: '#reviews-privacy', textContent: T.privacy });
+    const privacy = el('a', { href: home + '#reviews-privacy', textContent: T.privacy });
 
     const form = el('form', { className: 'rv-form', noValidate: true },
       el('h3', { className: 'rv-form-title', textContent: T.write }),
