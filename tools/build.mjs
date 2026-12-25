@@ -68,6 +68,7 @@ function page(l) {
   s = swap(s, /<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`, 'title');
   s = swap(s, /<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(clip(full, 158))}">`, 'description');
   s = swap(s, /<meta name="claude:search" content="[^"]*">\n/, '', 'claude:search');
+  s = s.replace(/<meta name="google-site-verification"[^>]*>\n/, ''); // only needed on the main page
   s = swap(s, /<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${url}">`, 'canonical');
   s = swap(s, /<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${esc(l.name)} for Trainz">`, 'og:title');
   s = swap(s, /<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${esc(full)}">`, 'og:description');
