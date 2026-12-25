@@ -234,7 +234,42 @@ window.WORKSHOP_DATA = {
     }
   ],
   "workbench": {
-    "projects": []
+    "projects": [
+      {
+        "name": "Southern Pacific GS-1",
+        "loco": "sp-gs-1",
+        "stages": [
+          {
+            "name": {
+              "en": "3D modelling",
+              "fr": "Modélisation 3D"
+            },
+            "status": "wip"
+          },
+          {
+            "name": {
+              "en": "Textures",
+              "fr": "Textures"
+            },
+            "status": "todo"
+          },
+          {
+            "name": {
+              "en": "Script",
+              "fr": "Script"
+            },
+            "status": "todo"
+          },
+          {
+            "name": {
+              "en": "Testing in Trainz",
+              "fr": "Tests dans Trainz"
+            },
+            "status": "todo"
+          }
+        ]
+      }
+    ]
   },
   "community": []
 };
