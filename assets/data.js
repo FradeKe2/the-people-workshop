@@ -190,7 +190,9 @@ window.WORKSHOP_DATA = {
         "fr": "Les premières 4-8-4 du Southern Pacific : 14 Northern construites par Baldwin en 1930, dix pour le SP, numérotées 4400 à 4409, et quatre pour sa filiale texane, le Texas and New Orleans. Contrairement aux classes GS suivantes, elles n'ont jamais été carénées."
       },
       "status": "preparing",
-      "images": [],
+      "images": [
+        "assets/locos/sp-gs-1-1.jpg"
+      ],
       "link": "",
       "credits": "",
       "trainz": []
