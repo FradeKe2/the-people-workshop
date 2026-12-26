@@ -65,6 +65,9 @@
   function openLoco(){
     wireGallery(locoEl);
     fillDownloads(locoEl);
+    /* After a click on Download: what to do with the file */
+    const dl = locoEl.querySelector('.dl a.prominent'), after = locoEl.querySelector('[data-after]');
+    if (dl && after) dl.addEventListener('click', () => { after.hidden = false; });
   }
   function route(){
     let h = location.hash.slice(1), page = h, deep = null;

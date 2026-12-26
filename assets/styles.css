@@ -112,8 +112,9 @@ a:hover{text-decoration-color:var(--text)}
 .dot{flex:none;width:8px;height:8px;border-radius:50%;border:1.5px solid var(--text-3)}
 .done>.dot,.dot.done{background:var(--done);border-color:var(--done)}
 .wip>.dot,.dot.wip{background:var(--wip);border-color:var(--wip)}
-.wb-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;padding-top:16px;border-top:1px solid var(--line);font-size:0.875rem;line-height:1.25rem;color:var(--text-2)}
+.wb-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 16px;padding-top:4px;border-top:1px solid var(--line);font-size:0.875rem;line-height:1.25rem;color:var(--text-2)}
 .wb-foot a{color:var(--text)}
+.wb-foot a,.tap a{display:inline-flex;align-items:center;min-height:44px}
 @media (min-width:1000px){.wb{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}.wb-pic img{aspect-ratio:auto}.wb-in{padding:24px}}
 
 /* News */
@@ -121,7 +122,7 @@ a:hover{text-decoration-color:var(--text)}
 .news-row:last-child{border-bottom:1px solid var(--line)}
 .news-date{display:block;margin-bottom:4px;font-size:0.875rem;line-height:1.25rem;color:var(--text-3)}
 .news-row b{display:block}
-.news-row+.foot,.list+.foot,.news+.foot{margin-top:12px}
+.news-row+.foot,.list+.foot,.news+.foot{margin-top:4px}
 @media (min-width:700px){.news-row{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px}.news-date{margin:0;line-height:1.5rem}}
 
 /* Lists in a card */
@@ -188,6 +189,9 @@ details[open]>summary::after{transform:rotate(225deg)}
 .d-desc+.d-desc{margin-top:12px}
 .dl{margin-bottom:20px}
 .size{font-weight:400;opacity:.8}
+.after>div{margin-top:12px;padding:12px 16px;border-radius:10px;background:var(--raised);font-size:0.875rem;line-height:1.25rem}
+.after ol{margin-top:8px;padding-left:20px;list-style:decimal;color:var(--text-2)}
+.after li+li{margin-top:4px}
 .dl-links{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:12px;font-size:0.875rem;line-height:1.25rem}
 .dl-links a,.text-btn{display:inline-flex;align-items:center;min-height:32px}
 .text-btn{padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-decoration-color:var(--text-3);text-underline-offset:4px;cursor:pointer}

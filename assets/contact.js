@@ -7,7 +7,8 @@
     const opened = performance.now(), send = form.querySelector('button[type=submit]'), F = form.elements;
     const ERR = {
       email: 'Please enter a valid email address, so I can reply', message: 'Your message must be between 10 and 4,000 characters', name: 'The name can be 80 characters at most',
-      busy: 'Too many messages right now, please try again in 10 minutes', other: "Your message couldn't be sent, please try again later"
+      busy: 'Too many messages right now, please try again in 10 minutes', other: "Your message couldn't be sent, please try again later",
+      silent: "The server didn't answer, so your message may or may not have arrived. You can press Send again: it won't arrive twice."
     };
     const say = (text, field) => {
       out.textContent = text; out.className = field === true ? 'form-status good' : 'form-status bad';
@@ -22,12 +23,13 @@
       if (!api) return say(ERR.other);
       send.disabled = true; send.textContent = 'Sending…'; out.textContent = '';
       try {
-        const r = await fetch(api + '/api/messages', {method: 'POST', mode: 'cors', credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store', headers: {'Content-Type': 'application/json'},
+        const r = await fetch(api + '/api/messages', {method: 'POST', mode: 'cors', credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store', signal: AbortSignal.timeout(20000), headers: {'Content-Type': 'application/json'},
           body: JSON.stringify({topic: F.topic.value, name: F.name.value.trim(), email: F.email.value.trim(), message: text, website: F.website.value, elapsed: Math.round(performance.now() - opened)})});
         const d = await r.json().catch(() => ({}));
         if (r.ok && d.ok) { form.reset(); say('Message sent, thank you', true); }
+        else if (r.status >= 500) say(ERR.silent);
         else say(ERR[d.error] || ERR.other, F[d.error] instanceof HTMLElement ? F[d.error] : null);
-      } catch { say(ERR.other); }
+      } catch { say(ERR.silent); }
       send.disabled = false; send.textContent = 'Send';
     });
   }

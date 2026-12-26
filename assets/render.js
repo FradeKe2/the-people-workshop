@@ -8,15 +8,15 @@
     comingSoon: 'Coming soon', linkToAdd: 'Link to be added', 
     count: n => n + (n > 1 ? ' locomotives' : ' locomotive'),
     none: 'No locomotives published yet. The card below is a template.',
-    wheels: 'Wheel arrangement', railway: 'Railway', kuid: 'KUID', trainz: 'Compatibility',
-    version: 'Version', released: 'Released', size: 'File size', download: 'Download', downloads: 'Downloads', install: 'How to install it', copyLink: 'Copy link', linkCopied: 'Link copied', more: 'More from the Depot',
+    kuid: 'KUID', trainz: 'Compatibility',
+    version: 'Version', released: 'Released', size: 'File size', download: 'Download', downloads: 'Downloads', install: 'How to install it', started: 'Once the file is downloaded', steps: ['Open Content Manager from the Trainz launcher', 'Import the .cdp file', 'If a dependency is missing, get it from the Download Station'], copyLink: 'Copy link', linkCopied: 'Link copied', more: 'More from the Depot',
     verify: 'Verify your download (SHA-256)', deps: 'Dependencies', depsNone: 'No dependencies',
     depsHint: 'Search these KUIDs in Content Manager or on the Download Station.',
     changelog: 'Version history', credits: 'Credits', back: 'Depot', copy: 'Copy', copied: 'Copied',
     prev: 'Previous image', next: 'Next image', imageOf: (i, n) => `Image ${i} of ${n}`,
     notFound: 'There is no locomotive at this address', about: 'About',
     licence: "Free for personal use in Trainz. Don't re-upload it, sell it or claim it as your own.", readLicence: 'Read the licence',
-    done: 'Done', wip: 'In progress', todo: 'To do', stagesDone: (d, n) => `${d} of ${n} stages done`, viewLoco: 'View locomotive',
+    done: 'Done', wip: 'In progress', todo: 'To do', viewLoco: 'View locomotive',
     nav: {home: 'The People Workshop', depot: 'Depot', contact: 'Contact and legal'}
   };
 
@@ -68,7 +68,7 @@
 
   /* Depot card */
   const card = l => `
-    <a class="card" href="${locoHref(l)}">
+    <a class="card" id="card-${esc(l.id)}" href="${locoHref(l)}">
       <div class="art">${cover(l, '(min-width:1200px) 510px, (min-width:700px) 46vw, 94vw')}</div>
       <div class="in">
         <div><h3>${nobreak(l.name)}</h3>${meta(l)}</div>
@@ -83,9 +83,13 @@
   const HERO_SIZES = '(min-width:900px) calc(100vw - 240px), 134vw';
   const featuredOf = locos => { const w = locos.filter(l => safeImg((l.images || [])[0])); return w.find(l => l.status !== 'preparing') || w[0]; };
   const hero = l => l ? `<a class="hero-feature" href="${locoHref(l)}">${picture(safeImg(l.images[0]), `${l.name}, a ${l.wheels} steam locomotive, in Trainz`, HERO_SIZES, 'fetchpriority="high"')}<span class="caption"><b>${esc(l.name)}</b><span>${esc(l.wheels)}</span><span>${esc(tr(l.railway))}</span>${state(l)}</span></a>` : '';
-  const latest = locos => locos.filter(l => l !== featuredOf(locos)).slice(0, 3).map(line).join('');
+  /* Only once the depot is long enough for a shortlist to help (7 released locomotives) */
+  const latest = locos => {
+    const out = locos.filter(l => l.released && l.status !== 'preparing');
+    return out.length < 7 ? '' : [...out].sort((a, b) => b.released.localeCompare(a.released)).slice(0, 3).map(line).join('');
+  };
   const workbench = (projects, locos) => projects.filter(p => (p.stages || []).length).map(p => {
-    const st = p.stages.filter(x => ['done', 'wip', 'todo'].includes(x.status)), done = st.filter(x => x.status === 'done').length;
+    const st = p.stages.filter(x => ['done', 'wip', 'todo'].includes(x.status));
     const loco = locos.find(l => l.id === p.loco), pic = loco && safeImg((loco.images || [])[0]);
     return `<article class="wb">
         ${pic ? `<div class="wb-pic">${picture(pic, p.name, '(min-width:1000px) 600px, 94vw')}</div>` : ''}
@@ -93,7 +97,7 @@
           <h3>${esc(p.name)}</h3>
           ${loco ? meta(loco) : ''}
           <ol class="stages">${st.map(x => `<li class="stage ${x.status}"><i class="dot"></i><span>${esc(tr(x.name))}</span><span>${UI[x.status]}</span></li>`).join('')}</ol>
-          <p class="wb-foot"><span>${p.note ? esc(tr(p.note)) : UI.stagesDone(done, st.length)}</span>${loco ? `<a href="${locoHref(loco)}">${UI.viewLoco}</a>` : ''}</p>
+          ${p.note || loco ? `<p class="wb-foot">${p.note ? `<span>${esc(tr(p.note))}</span>` : ''}${loco ? `<a href="${locoHref(loco)}">${UI.viewLoco}</a>` : ''}</p>` : ''}
         </div>
       </article>`;
   }).join('');
@@ -110,13 +114,14 @@
     /* The next three locomotives in the list, starting over at the end */
     const at = locos.indexOf(l), others = locos.length > 1 ? [...locos.slice(at + 1), ...locos.slice(0, at)].slice(0, 3) : [];
     const hash = /^[a-f0-9]{64}$/i.test(l.sha256 || '') ? l.sha256.toLowerCase() : '';
-    const rows = [[UI.wheels, l.wheels], [UI.railway, tr(l.railway)], [UI.trainz, compat(l)], [UI.kuid, l.kuid], [UI.version, l.version], [UI.released, l.released && fmtDate(l.released)]]
+    /* Wheel arrangement and railway are under the title; the history starts with the second version */
+    const rows = [[UI.trainz, compat(l)], [UI.kuid, l.kuid], [UI.version, l.version], [UI.released, l.released && fmtDate(l.released)]]
       .filter(r => r[1]).map(r => `<li class="row">${r[0]}<span class="val">${r[0] === UI.released ? r[1] : esc(r[1])}</span></li>`).join('')
       + (link ? `<li class="row" data-dl-row hidden>${UI.downloads}<span class="val" data-dl="${esc(l.id)}"></span></li>` : '');
     const deps = !Array.isArray(l.deps) ? '' : l.deps.length ? `<ul class="list">${l.deps.map(d => `<li class="row"><div class="dep"><b>${esc(d.name)}</b><code>${esc(d.kuid)}</code></div>${safeUrl(d.url) ? `<a href="${esc(safeUrl(d.url))}" rel="noopener noreferrer">↗</a>` : ''}<button class="btn tinted mini" type="button" data-copy="${esc(d.kuid)}">${UI.copy}</button></li>`).join('')}</ul><p class="foot">${UI.depsHint}</p>` : `<p class="foot">${UI.depsNone}</p>`;
-    const log = (l.changelog || []).length ? `<ul class="list">${l.changelog.map(c => `<li class="row"><div><b>${esc(c.version)}</b><span class="sub">${esc(tr(c.notes))}</span></div><span class="val">${fmtDate(c.date)}</span></li>`).join('')}</ul>` : '';
+    const log = (l.changelog || []).length > 1 ? `<ul class="list">${l.changelog.map(c => `<li class="row"><div><b>${esc(c.version)}</b><span class="sub">${esc(tr(c.notes))}</span></div><span class="val">${fmtDate(c.date)}</span></li>`).join('')}</ul>` : '';
     return `
-      <div class="back-row"><a class="back" href="${home}#depot">${back}${UI.back}</a></div>
+      <div class="back-row"><a class="back" href="${home}#card-${esc(l.id)}">${back}${UI.back}</a></div>
       <header class="d-head">
         <h1 class="large-title">${esc(l.name)}</h1>
         <p class="meta"><span>${esc(l.wheels)}</span><span>${esc(tr(l.railway))}</span>${state(l)}</p>
@@ -137,11 +142,15 @@
         <aside class="d-side">
           <div class="dl">
             ${link ? `<a class="btn prominent full" href="${esc(link)}" rel="noopener noreferrer">${UI.download}${l.size ? ` <span class="size">${esc(l.size)}</span>` : ''}</a>` : `<span class="btn tinted full off">${l.status === 'preparing' ? UI.comingSoon : UI.linkToAdd}</span>`}
+            ${link ? `<div class="after" role="status"><div data-after hidden>
+              <p><b>${UI.started}</b></p>
+              <ol>${UI.steps.map(t => `<li>${t}</li>`).join('')}</ol>
+            </div></div>` : ''}
             <p class="dl-links">${link ? `<a href="${home}#install">${UI.install}</a>` : ''}<button class="text-btn" type="button" data-copy="${SITE}locos/${esc(l.id)}/" data-label="${UI.copyLink}" data-done="${UI.linkCopied}" aria-live="polite">${UI.copyLink}</button></p>
             ${hash ? `<details class="hash"><summary>${UI.verify}</summary><code>${hash}</code></details>` : ''}
           </div>
           <div class="d-specs">
-          <ul class="list">${rows}</ul>
+          ${rows ? `<ul class="list">${rows}</ul>` : ''}
           ${deps ? `<h2 class="hdr">${UI.deps}</h2>${deps}` : ''}
           ${l.credits ? `<h2 class="hdr">${UI.credits}</h2><p class="foot">${esc(l.credits)}</p>` : ''}
           <p class="foot">${UI.licence} <a href="${home}#licence">${UI.readLicence}</a></p>

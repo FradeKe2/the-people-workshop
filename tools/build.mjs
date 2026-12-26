@@ -44,7 +44,8 @@ const fill = (name, html) => { index = swap(index, new RegExp(`<!--build:${name}
 const group = (title, inner) => inner ? `<div class="group">\n  <h2 class="title-2">${title}</h2>\n  ${inner}\n</div>` : '';
 fill('cards', LOCOS.map(R.card).join(''));
 fill('hero', R.hero(R.featuredOf(LOCOS)));
-fill('latest', R.latest(LOCOS));
+const latest = R.latest(LOCOS);
+fill('latest', group('Latest from the Workshop', latest && `<div class="lines">${latest}</div>`));
 fill('workbench', group('On the workbench', R.workbench((DATA.workbench || {}).projects || [], LOCOS)));
 fill('news', R.news(DATA.news || []));
 const com = R.community(DATA.community || []);
