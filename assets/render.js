@@ -50,29 +50,21 @@
     const left = Math.max(10, 120 - span / 2 - 8), right = Math.min(230, 120 + span / 2 + 6), len = right - left;
     return `<svg viewBox="0 0 240 110" aria-hidden="true"><rect y="98" width="240" height="4" fill="#38383d"/><g fill="#2a2a2e"><rect x="${left + 10}" y="46" width="${len * 0.66}" height="30" rx="4"/><rect x="${left + 18}" y="28" width="10" height="20"/><rect x="${left + 15}" y="24" width="16" height="5"/><path d="M${left + len * 0.36} 46q0-12 12-12t12 12z"/><rect x="${left + 10 + len * 0.62}" y="26" width="${len * 0.2}" height="52" rx="3"/><rect x="${left + 14 + len * 0.62}" y="34" width="${len * 0.09}" height="14" fill="#151518"/><rect x="${left + 4}" y="74" width="${len - 4}" height="6" fill="#202024"/>${wheels}</g></svg>`;
   };
-  /* The wheel arrangement as a small diagram, engine facing left: 4-8-4 is two small axles, four driving axles, two small */
-  const wheels = l => {
-    const g = String(l.wheels || '').split('-').map(n => Math.round((parseInt(n, 10) || 0) / 2));
-    if (g.length < 3) return '';
-    let x = 1, out = '';
-    g.forEach((n, i) => {
-      const drv = i > 0 && i < g.length - 1, r = drv ? 5.5 : 3;
-      if (i && n) x += 4;
-      for (let k = 0; k < n; k++) { out += drv ? `<circle cx="${x + r}" cy="${13 - r}" r="${r}" fill="currentColor"/>` : `<circle cx="${x + r}" cy="${13 - r}" r="${r - .6}" fill="none" stroke="currentColor" stroke-width="1.2"/>`; x += r * 2 + 1.5; }
-    });
-    const w = Math.ceil(x);
-    return `<svg class="wheels" viewBox="0 0 ${w} 16" width="${w}" height="16" aria-hidden="true">${out}<path d="M0 14.5h${w}" stroke="currentColor" stroke-opacity=".5"/></svg>`;
-  };
+  /* First game of each trainz-build number (wiki.trainzsimulator.com, "Trainz-build" number) */
+  const GAMES = {'2.9': 'TS2009', '3.0': 'TS2009 SP1', '3.1': 'TS2009 SP2', '3.2': 'TS2010', '3.3': 'TS2010 SP2', '3.4': 'TS2010 SP4', '3.5': 'TS12', '3.7': 'TS12 SP1',
+    '4.2': 'TANE', '4.3': 'TANE SP1', '4.5': 'TANE SP2', '4.6': 'TRS19', '4.7': 'TRS19 SP2', '4.8': 'TRS19 SP3', '4.9': 'TRS19 SP4', '5.0': 'TRS19 SP5',
+    '5.1': 'TRS22', '5.2': 'TRS22 SP1', '5.3': 'TRS22 SP2', '5.4': 'TRS22 SP3', '5.5': 'TRS22 SP4', '5.6': 'TRS22 SP5', '5.7': 'TRS22 SP7', '5.8': 'TRS22 SP8'};
+  const compat = l => (l.trainz || []).map(t => { const g = GAMES[(/^Build (\d\.\d)\+$/.exec(t) || [])[1]]; return g ? `${t} (${g} or later)` : t; }).join(', ');
   const icon = d => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
   const chevron = icon('<path d="m9 18 6-6-6-6"/>');
   const state = l => l.template || l.status === 'preparing' ? `<span class="state"><i class="dot wip"></i>${l.template ? UI.template : UI.preparing}</span>` : '';
-  const builds = l => (l.trainz || []).map(esc).join(', ');
+  const builds = l => esc(compat(l));
   const downloads = l => safeUrl(l.link) ? `<span data-dl-row hidden><span data-dl="${esc(l.id)}"></span> ${UI.downloads.toLowerCase()}</span>` : '';
   /* Light WebP versions made by tools/images.py; the browser picks the size it needs */
   const srcset = src => [480, 960, 1600].map(w => `${src.replace(/\.\w+$/, '')}-${w}.webp ${w}w`).join(', ');
   const picture = (src, alt, sizes, extra = 'loading="lazy"') => `<img src="${esc(src)}" srcset="${esc(srcset(src))}" sizes="${sizes}" alt="${esc(alt)}" width="1600" height="824" ${extra}>`;
   const cover = (l, sizes) => { const src = safeImg((l.images || [])[0]); return src ? picture(src, '', sizes) : art(l); };
-  const meta = l => `<p class="meta">${wheels(l)}<span>${esc(l.wheels)}</span><span>${esc(tr(l.railway))}</span></p>`;
+  const meta = l => `<p class="meta"><span>${esc(l.wheels)}</span><span>${esc(tr(l.railway))}</span></p>`;
 
   /* Depot card */
   const card = l => `
@@ -90,7 +82,7 @@
   /* ---------- Home page blocks, written into index.html by tools/build.mjs ---------- */
   const HERO_SIZES = '(min-width:900px) calc(100vw - 240px), 134vw';
   const featuredOf = locos => { const w = locos.filter(l => safeImg((l.images || [])[0])); return w.find(l => l.status !== 'preparing') || w[0]; };
-  const hero = l => l ? `<a class="hero-feature" href="${locoHref(l)}">${picture(safeImg(l.images[0]), `${l.name}, a ${l.wheels} steam locomotive, in Trainz`, HERO_SIZES, 'fetchpriority="high"')}<span class="caption"><b>${esc(l.name)}</b>${wheels(l)}<span>${esc(l.wheels)}</span><span>${esc(tr(l.railway))}</span>${state(l)}</span></a>` : '';
+  const hero = l => l ? `<a class="hero-feature" href="${locoHref(l)}">${picture(safeImg(l.images[0]), `${l.name}, a ${l.wheels} steam locomotive, in Trainz`, HERO_SIZES, 'fetchpriority="high"')}<span class="caption"><b>${esc(l.name)}</b><span>${esc(l.wheels)}</span><span>${esc(tr(l.railway))}</span>${state(l)}</span></a>` : '';
   const latest = locos => locos.filter(l => l !== featuredOf(locos)).slice(0, 3).map(line).join('');
   const workbench = (projects, locos) => projects.filter(p => (p.stages || []).length).map(p => {
     const st = p.stages.filter(x => ['done', 'wip', 'todo'].includes(x.status)), done = st.filter(x => x.status === 'done').length;
@@ -118,7 +110,7 @@
     /* The next three locomotives in the list, starting over at the end */
     const at = locos.indexOf(l), others = locos.length > 1 ? [...locos.slice(at + 1), ...locos.slice(0, at)].slice(0, 3) : [];
     const hash = /^[a-f0-9]{64}$/i.test(l.sha256 || '') ? l.sha256.toLowerCase() : '';
-    const rows = [[UI.wheels, l.wheels], [UI.railway, tr(l.railway)], [UI.trainz, (l.trainz || []).join(', ')], [UI.kuid, l.kuid], [UI.version, l.version], [UI.released, l.released && fmtDate(l.released)]]
+    const rows = [[UI.wheels, l.wheels], [UI.railway, tr(l.railway)], [UI.trainz, compat(l)], [UI.kuid, l.kuid], [UI.version, l.version], [UI.released, l.released && fmtDate(l.released)]]
       .filter(r => r[1]).map(r => `<li class="row">${r[0]}<span class="val">${r[0] === UI.released ? r[1] : esc(r[1])}</span></li>`).join('')
       + (link ? `<li class="row" data-dl-row hidden>${UI.downloads}<span class="val" data-dl="${esc(l.id)}"></span></li>` : '')
       + `<li class="row" data-views-row hidden>${UI.views}<span class="val" data-views="${esc(l.id)}"></span></li>`;
@@ -128,7 +120,7 @@
       <div class="back-row"><a class="back" href="${home}#depot">${back}${UI.back}</a></div>
       <header class="d-head">
         <h1 class="large-title">${esc(l.name)}</h1>
-        <p class="meta">${wheels(l)}<span>${esc(l.wheels)}</span><span>${esc(tr(l.railway))}</span>${state(l)}</p>
+        <p class="meta"><span>${esc(l.wheels)}</span><span>${esc(tr(l.railway))}</span>${state(l)}</p>
       </header>
       <div class="d-grid">
         <div class="d-main">
@@ -160,7 +152,7 @@
       ${others.length ? `<section class="group"><h2 class="title-2">${UI.more}</h2><div class="lines">${others.map(line).join('')}</div></section>` : ''}`;
   }
 
-  return {esc, nobreak, safeUrl, safeImg, okId, tr, fmtDate, wheels, srcset, HERO_SIZES, featuredOf, locoHref, card, hero, latest, workbench, news, community, detail};
+  return {esc, nobreak, safeUrl, safeImg, okId, tr, fmtDate, compat, srcset, HERO_SIZES, featuredOf, locoHref, card, hero, latest, workbench, news, community, detail};
   }
 
   const api = {UI, SITE, create};

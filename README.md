@@ -39,7 +39,7 @@ Keep CSS and JavaScript in their files: the security policy of the pages blocks 
   "status": "available",
   "images": ["assets/locos/my-locomotive-1.jpg", "assets/locos/my-locomotive-2.jpg"],
   "kuid": "<kuid:123456:1001>",
-  "trainz": ["TRS22", "Trainz Plus"],
+  "trainz": ["Build 4.6+"],
   "version": "1.0",
   "size": "48 MB",
   "released": "2027-01-15",
@@ -52,6 +52,7 @@ Keep CSS and JavaScript in their files: the security policy of the pages blocks 
 ```
 
 - `id`: lowercase letters, digits and hyphens; the page address becomes `locos/my-locomotive/`.
+- `trainz`: write `Build 4.6+` and the site adds the game itself (“TRS19 or later”).
 - `status`: `available` or `preparing`.
 - `images`: only files under `assets/`; other addresses are ignored for security.
 - `link` and dependency `url`: only `https://` links are shown.

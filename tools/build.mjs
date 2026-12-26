@@ -68,7 +68,7 @@ function ogImage(l) {
 function page(l) {
   const url = `${SITE}locos/${l.id}/`, wip = l.status === 'preparing', railway = tr(l.railway);
   const title = wip ? `${l.name} for Trainz, in preparation · The People Workshop` : `${l.name} for Trainz, free download · The People Workshop`;
-  const intro = `${wip ? 'In preparation' : 'Free download'}: ${l.name}, a ${l.wheels} steam locomotive for Trainz${(l.trainz || []).length ? ` (${l.trainz.join(', ')})` : ''}. `;
+  const intro = `${wip ? 'In preparation' : 'Free download'}: ${l.name}, a ${l.wheels} steam locomotive for Trainz${R.compat(l) ? `, ${R.compat(l).replace(' (', ', ').replace(')', '')}` : ''}. `;
   const full = intro + tr(l.desc), image = SITE + ogImage(l);
   const crumbs = {'@type': 'BreadcrumbList', itemListElement: [
     {'@type': 'ListItem', position: 1, name: 'The People Workshop', item: SITE},
@@ -76,7 +76,7 @@ function page(l) {
   const author = {'@type': 'Person', name: 'FradeKe2'};
   const item = wip ? {'@type': 'WebPage', name: l.name, url, description: full, image, author} : {
     '@type': 'SoftwareApplication', name: `${l.name} for Trainz`, url, description: full, image, author,
-    applicationCategory: 'GameApplication', softwareRequirements: ['Trainz', ...(l.trainz || [])].join(', '),
+    applicationCategory: 'GameApplication', softwareRequirements: `Trainz, ${R.compat(l)}`,
     softwareVersion: l.version, datePublished: l.released, fileSize: l.size, isAccessibleForFree: true,
     offers: {'@type': 'Offer', price: '0', priceCurrency: 'EUR'}};
   const ld = JSON.stringify({'@context': 'https://schema.org', '@graph': [item, crumbs]}).replace(/</g, '\\u003c');

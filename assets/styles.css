@@ -1,6 +1,6 @@
 /* The People Workshop
    A locomotive by the lineside at night: near-black neutral surfaces, off-white text, and the pictures carry the colour.
-   Dark red marks the main action and the gear, nothing else. Signature: each locomotive's wheel diagram. */
+   Dark red marks the main action and the gear, nothing else. */
 @font-face{font-family:Plex;src:url(fonts/plex-sans-400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Plex;src:url(fonts/plex-sans-500.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:Plex;src:url(fonts/plex-sans-cyrillic-400.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0400-04FF}
@@ -32,8 +32,6 @@ a:hover{text-decoration-color:var(--text)}
 .gear{flex:none;width:28px;height:28px;color:var(--gear);animation:spin 24s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 
-/* Wheel diagram: small wheels outlined, driving wheels filled, all on one rail */
-.wheels{flex:none;height:16px;width:auto;color:var(--text-2)}
 .meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;font-size:0.875rem;line-height:1.25rem;color:var(--text-2)}
 
 /* Buttons */
