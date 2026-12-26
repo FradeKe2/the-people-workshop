@@ -8,17 +8,11 @@
   const ROOT = OWN ? '../../' : '';
   const IN_PAGE = !!DATA.singlePage;
   const {UI, create} = window.WorkshopRender;
-  const {esc, nobreak, safeUrl, safeImg, okId, tr, fmtDate, wheels, state, locoHref, card, line, detail} =
-    create({root: ROOT, home: OWN ? ROOT : '', inPage: IN_PAGE});
+  const {safeUrl, okId, locoHref, detail} = create({root: ROOT, home: OWN ? ROOT : '', inPage: IN_PAGE});
 
   const LOCOS = (DATA.locos || []).filter(l => okId(l.id));
-  /* ---------- Depot cards ---------- */
-  const cardsEl = document.getElementById('cards');
-  if (cardsEl) {
-    cardsEl.innerHTML = LOCOS.map(card).join('');
-    const published = LOCOS.filter(l => !l.template).length;
-    document.getElementById('count').textContent = published ? UI.count(published) : UI.none;
-  }
+  /* Cards, news and workbench are already in the page (tools/build.mjs). The one-page copy only needs its links adapted. */
+  if (IN_PAGE) document.querySelectorAll('a[href^="locos/"]').forEach(a => { a.setAttribute('href', a.getAttribute('href').replace(/^locos\/([a-z0-9-]+)\/$/, '#loco-$1')); });
 
   /* ---------- Download counts, read from GitHub's public API (no cookie, no credentials) ---------- */
   const DL = {};
@@ -75,57 +69,6 @@
     if (count) track.addEventListener('scroll', () => { count.textContent = UI.imageOf(index() + 1, slides.length); }, {passive: true});
   }
 
-  /* ---------- Home: news, workbench, community ---------- */
-  const newsEl = document.getElementById('news');
-  if (newsEl) {
-    const items = [...(DATA.news || [])].sort((a, b) => (b.date || '').localeCompare(a.date || '')).slice(0, 3);
-    newsEl.innerHTML = items.map(n => `<li class="news-row"><span class="news-date">${fmtDate(n.date)}</span><div><b>${nobreak(tr(n.title))}</b><p class="sub">${nobreak(tr(n.text))}</p></div></li>`).join('');
-    if (!items.length) newsEl.closest('.group').hidden = true;
-  }
-  /* Hero feature: latest published locomotive with an image, else the first one with an image */
-  const withImg = LOCOS.filter(l => safeImg((l.images || [])[0]));
-  const featured = withImg.find(l => !l.template && l.status !== 'preparing') || withImg[0];
-  const heroEl = document.getElementById('hero-feature');
-  if (heroEl && featured) {
-    heroEl.href = locoHref(featured);
-    heroEl.innerHTML = `<img src="${esc(safeImg(featured.images[0]))}" alt="${esc(featured.name)}" width="1600" height="824"><span class="caption"><b>${esc(featured.name)}</b>${wheels(featured)}<span>${esc(featured.wheels)}</span><span>${esc(tr(featured.railway))}</span>${state(featured)}</span>`;
-  } else if (heroEl) heroEl.hidden = true;
-
-  /* Latest creations, besides the featured one */
-  const latestEl = document.getElementById('latest');
-  if (latestEl) {
-    const rest = LOCOS.filter(l => l !== featured && !l.template).slice(0, 3);
-    if (rest.length) { latestEl.hidden = false; document.getElementById('latest-cards').innerHTML = rest.map(line).join(''); }
-  }
-
-  /* Workbench dashboard: real stages for each project */
-  const wbEl = document.getElementById('workbench');
-  if (wbEl) {
-    const projects = ((DATA.workbench || {}).projects || []).filter(p => (p.stages || []).length);
-    if (!projects.length) wbEl.hidden = true;
-    else wbEl.hidden = false, document.getElementById('wb-projects').innerHTML = projects.map(p => {
-      const st = p.stages.filter(x => ['done', 'wip', 'todo'].includes(x.status));
-      const done = st.filter(x => x.status === 'done').length;
-      const loco = okId(p.loco) && LOCOS.find(l => l.id === p.loco);
-      const pic = loco && safeImg((loco.images || [])[0]);
-      return `<article class="wb">
-        ${pic ? `<div class="wb-pic"><img src="${esc(pic)}" alt="${esc(p.name)}" loading="lazy"></div>` : ''}
-        <div class="wb-in">
-          <h3>${esc(p.name)}</h3>
-          ${loco ? `<p class="meta">${wheels(loco)}<span>${esc(loco.wheels)}</span><span>${esc(tr(loco.railway))}</span></p>` : ''}
-          <ol class="stages">${st.map(x => `<li class="stage ${x.status}"><i class="dot"></i><span>${esc(tr(x.name))}</span><span>${UI[x.status]}</span></li>`).join('')}</ol>
-          <p class="wb-foot"><span>${p.note ? esc(tr(p.note)) : UI.stagesDone(done, st.length)}</span>${loco ? `<a href="${locoHref(loco)}">${UI.viewLoco}</a>` : ''}</p>
-        </div>
-      </article>`;
-    }).join('');
-  }
-  const comEl = document.getElementById('community');
-  if (comEl) {
-    const links = (DATA.community || []).filter(c => safeUrl(c.url));
-    if (!links.length) comEl.hidden = true;
-    else comEl.hidden = false, comEl.querySelector('ul').innerHTML = links.map(c => `<li class="row"><a class="row-link" href="${esc(safeUrl(c.url))}" rel="noopener noreferrer"><b>${esc(tr(c.name))}</b><span class="sub">${esc(tr(c.text))}</span></a></li>`).join('');
-  }
-
   /* ---------- Navigation ---------- */
   const PAGES = ['home', 'depot', 'contact'];
   function openLoco(){
@@ -139,7 +82,7 @@
       const lc = LOCOS.find(l => l.id === h.slice(5));
       /* Old addresses (#loco-np-z-8) lead to the locomotive's own page */
       if (lc && !IN_PAGE) { location.replace(locoHref(lc)); return; }
-      locoEl.innerHTML = detail(lc);
+      locoEl.innerHTML = detail(lc, LOCOS.filter(l => !l.template));
       openLoco();
     } else if (!PAGES.includes(h)) {
       const target = h && /^[a-z0-9-]+$/.test(h) && document.getElementById(h);
@@ -158,7 +101,7 @@
     if (navT) { const lc = page === 'loco' && LOCOS.find(l => l.id === h.slice(5)); navT.textContent = lc ? lc.name : (UI.nav[page] || UI.nav.home); }
     window.scrollTo(0, 0);
     if (deep) setTimeout(() => {
-      const d = deep.querySelector('details'); if (d) d.open = true;
+      const d = deep.matches('details') ? deep : deep.querySelector('details'); if (d) d.open = true;
       const bar = document.querySelector('.navbar'), off = (bar && bar.offsetHeight) || 0; /* 0 on desktop */
       window.scrollTo(0, deep.getBoundingClientRect().top + window.scrollY - off - 56);
     }, 60);

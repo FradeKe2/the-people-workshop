@@ -2,13 +2,14 @@
    Shared by the site (app.js) and by tools/build.mjs, which writes the pages in locos/. */
 (g => {
   'use strict';
+  const SITE = 'https://fradeke2.github.io/the-people-workshop/';
   const UI = {
     template: 'Template', preparing: 'In preparation', available: 'Available',
     comingSoon: 'Coming soon', linkToAdd: 'Link to be added', 
     count: n => n + (n > 1 ? ' locomotives' : ' locomotive'),
     none: 'No locomotives published yet. The card below is a template.',
     wheels: 'Wheel arrangement', railway: 'Railway', kuid: 'KUID', trainz: 'Compatibility',
-    version: 'Version', released: 'Released', size: 'File size', download: 'Download', downloads: 'Downloads', views: 'Views',
+    version: 'Version', released: 'Released', size: 'File size', download: 'Download', downloads: 'Downloads', install: 'How to install it', copyLink: 'Copy link', linkCopied: 'Link copied', more: 'More from the Depot', views: 'Views',
     verify: 'Verify your download (SHA-256)', deps: 'Dependencies', depsNone: 'No dependencies',
     depsHint: 'Search these KUIDs in Content Manager or on the Download Station.',
     changelog: 'Version history', credits: 'Credits', back: 'Depot', copy: 'Copy', copied: 'Copied',
@@ -67,13 +68,16 @@
   const state = l => l.template || l.status === 'preparing' ? `<span class="state"><i class="dot wip"></i>${l.template ? UI.template : UI.preparing}</span>` : '';
   const builds = l => (l.trainz || []).map(esc).join(', ');
   const downloads = l => safeUrl(l.link) ? `<span data-dl-row hidden><span data-dl="${esc(l.id)}"></span> ${UI.downloads.toLowerCase()}</span>` : '';
-  const cover = l => { const src = safeImg((l.images || [])[0]); return src ? `<img src="${esc(src)}" alt="" loading="lazy">` : art(l); };
+  /* Light WebP versions made by tools/images.py; the browser picks the size it needs */
+  const srcset = src => [480, 960, 1600].map(w => `${src.replace(/\.\w+$/, '')}-${w}.webp ${w}w`).join(', ');
+  const picture = (src, alt, sizes, extra = 'loading="lazy"') => `<img src="${esc(src)}" srcset="${esc(srcset(src))}" sizes="${sizes}" alt="${esc(alt)}" width="1600" height="824" ${extra}>`;
+  const cover = (l, sizes) => { const src = safeImg((l.images || [])[0]); return src ? picture(src, '', sizes) : art(l); };
   const meta = l => `<p class="meta">${wheels(l)}<span>${esc(l.wheels)}</span><span>${esc(tr(l.railway))}</span></p>`;
 
   /* Depot card */
   const card = l => `
     <a class="card" href="${locoHref(l)}">
-      <div class="art">${cover(l)}</div>
+      <div class="art">${cover(l, '(min-width:1200px) 510px, (min-width:700px) 46vw, 94vw')}</div>
       <div class="in">
         <div><h3>${nobreak(l.name)}</h3>${meta(l)}</div>
         <p>${nobreak(tr(l.desc))}</p>
@@ -81,16 +85,40 @@
       </div>
     </a>`;
   /* Compact row for the home page */
-  const line = l => `<a class="line" href="${locoHref(l)}"><div class="art">${cover(l)}</div><div><h3>${nobreak(l.name)}</h3>${meta(l)}</div>${chevron}</a>`;
+  const line = l => `<a class="line" href="${locoHref(l)}"><div class="art">${cover(l, '(min-width:700px) 200px, 112px')}</div><div><h3>${nobreak(l.name)}</h3>${meta(l)}</div>${chevron}</a>`;
+
+  /* ---------- Home page blocks, written into index.html by tools/build.mjs ---------- */
+  const HERO_SIZES = '(min-width:900px) calc(100vw - 240px), 134vw';
+  const featuredOf = locos => { const w = locos.filter(l => safeImg((l.images || [])[0])); return w.find(l => l.status !== 'preparing') || w[0]; };
+  const hero = l => l ? `<a class="hero-feature" href="${locoHref(l)}">${picture(safeImg(l.images[0]), `${l.name}, a ${l.wheels} steam locomotive, in Trainz`, HERO_SIZES, 'fetchpriority="high"')}<span class="caption"><b>${esc(l.name)}</b>${wheels(l)}<span>${esc(l.wheels)}</span><span>${esc(tr(l.railway))}</span>${state(l)}</span></a>` : '';
+  const latest = locos => locos.filter(l => l !== featuredOf(locos)).slice(0, 3).map(line).join('');
+  const workbench = (projects, locos) => projects.filter(p => (p.stages || []).length).map(p => {
+    const st = p.stages.filter(x => ['done', 'wip', 'todo'].includes(x.status)), done = st.filter(x => x.status === 'done').length;
+    const loco = locos.find(l => l.id === p.loco), pic = loco && safeImg((loco.images || [])[0]);
+    return `<article class="wb">
+        ${pic ? `<div class="wb-pic">${picture(pic, p.name, '(min-width:1000px) 600px, 94vw')}</div>` : ''}
+        <div class="wb-in">
+          <h3>${esc(p.name)}</h3>
+          ${loco ? meta(loco) : ''}
+          <ol class="stages">${st.map(x => `<li class="stage ${x.status}"><i class="dot"></i><span>${esc(tr(x.name))}</span><span>${UI[x.status]}</span></li>`).join('')}</ol>
+          <p class="wb-foot"><span>${p.note ? esc(tr(p.note)) : UI.stagesDone(done, st.length)}</span>${loco ? `<a href="${locoHref(loco)}">${UI.viewLoco}</a>` : ''}</p>
+        </div>
+      </article>`;
+  }).join('');
+  const news = items => [...items].sort((a, b) => (b.date || '').localeCompare(a.date || '')).slice(0, 3)
+    .map(n => `<li class="news-row"><span class="news-date">${fmtDate(n.date)}</span><div><b>${nobreak(tr(n.title))}</b><p class="sub">${nobreak(tr(n.text))}</p></div></li>`).join('');
+  const community = items => items.filter(c => safeUrl(c.url)).map(c => `<li class="row"><a class="row-link" href="${esc(safeUrl(c.url))}" rel="noopener noreferrer"><b>${esc(tr(c.name))}</b><span class="sub">${esc(tr(c.text))}</span></a></li>`).join('');
 
   const back = icon('<path d="m15 18-6-6 6-6"/>');
-  function detail(l){
+  function detail(l, locos = []){
     if (!l) return `<a class="back" href="${home}#depot">${back}${UI.back}</a><p class="empty-note">${UI.notFound}</p>`;
     const imgs = (l.images || []).map(safeImg).filter(Boolean);
-    const slides = imgs.length ? imgs.map((src, i) => `<figure class="slide"><img src="${esc(src)}" alt="${esc(l.name)}, ${UI.imageOf(i + 1, imgs.length)}" loading="${i ? 'lazy' : 'eager'}"></figure>`).join('') : `<figure class="slide art-slide">${art(l)}</figure>`;
+    const slides = imgs.length ? imgs.map((src, i) => `<figure class="slide">${picture(src, imgs.length > 1 ? `${l.name}, ${UI.imageOf(i + 1, imgs.length)}` : l.name, '(min-width:1100px) 640px, 94vw', i ? 'loading="lazy"' : 'fetchpriority="high"')}</figure>`).join('') : `<figure class="slide art-slide">${art(l)}</figure>`;
     const link = safeUrl(l.link);
+    /* The next three locomotives in the list, starting over at the end */
+    const at = locos.indexOf(l), others = locos.length > 1 ? [...locos.slice(at + 1), ...locos.slice(0, at)].slice(0, 3) : [];
     const hash = /^[a-f0-9]{64}$/i.test(l.sha256 || '') ? l.sha256.toLowerCase() : '';
-    const rows = [[UI.wheels, l.wheels], [UI.railway, tr(l.railway)], [UI.trainz, (l.trainz || []).join(', ')], [UI.kuid, l.kuid], [UI.version, l.version], [UI.released, l.released && fmtDate(l.released)], [UI.size, l.size]]
+    const rows = [[UI.wheels, l.wheels], [UI.railway, tr(l.railway)], [UI.trainz, (l.trainz || []).join(', ')], [UI.kuid, l.kuid], [UI.version, l.version], [UI.released, l.released && fmtDate(l.released)]]
       .filter(r => r[1]).map(r => `<li class="row">${r[0]}<span class="val">${r[0] === UI.released ? r[1] : esc(r[1])}</span></li>`).join('')
       + (link ? `<li class="row" data-dl-row hidden>${UI.downloads}<span class="val" data-dl="${esc(l.id)}"></span></li>` : '')
       + `<li class="row" data-views-row hidden>${UI.views}<span class="val" data-views="${esc(l.id)}"></span></li>`;
@@ -108,27 +136,33 @@
             <div class="slides">${slides}</div>
             ${imgs.length > 1 ? `<button class="gal-btn prev" type="button" aria-label="${UI.prev}">${chevron}</button><button class="gal-btn next" type="button" aria-label="${UI.next}">${chevron}</button><p class="gal-count" aria-live="polite">${UI.imageOf(1, imgs.length)}</p>` : ''}
           </div>
+          <div class="d-text">
           <h2 class="hdr">${UI.about}</h2>
           <p class="d-desc">${nobreak(tr(l.desc))}</p>
           ${l.features ? `<p class="d-desc">${nobreak(tr(l.features))}</p>` : ''}
           ${log ? `<h2 class="hdr">${UI.changelog}</h2>${log}` : ''}
+          </div>
         </div>
         <aside class="d-side">
           <div class="dl">
-            ${link ? `<a class="btn prominent full" href="${esc(link)}" rel="noopener noreferrer">${UI.download}</a>` : `<span class="btn tinted full off">${l.status === 'preparing' ? UI.comingSoon : UI.linkToAdd}</span>`}
+            ${link ? `<a class="btn prominent full" href="${esc(link)}" rel="noopener noreferrer">${UI.download}${l.size ? ` <span class="size">${esc(l.size)}</span>` : ''}</a>` : `<span class="btn tinted full off">${l.status === 'preparing' ? UI.comingSoon : UI.linkToAdd}</span>`}
+            <p class="dl-links">${link ? `<a href="${home}#install">${UI.install}</a>` : ''}<button class="text-btn" type="button" data-copy="${SITE}locos/${esc(l.id)}/" data-label="${UI.copyLink}" data-done="${UI.linkCopied}" aria-live="polite">${UI.copyLink}</button></p>
             ${hash ? `<details class="hash"><summary>${UI.verify}</summary><code>${hash}</code></details>` : ''}
           </div>
+          <div class="d-specs">
           <ul class="list">${rows}</ul>
           ${deps ? `<h2 class="hdr">${UI.deps}</h2>${deps}` : ''}
           ${l.credits ? `<h2 class="hdr">${UI.credits}</h2><p class="foot">${esc(l.credits)}</p>` : ''}
           <p class="foot">${UI.licence} <a href="${home}#licence">${UI.readLicence}</a></p>
+          </div>
         </aside>
-      </div>`;
+      </div>
+      ${others.length ? `<section class="group"><h2 class="title-2">${UI.more}</h2><div class="lines">${others.map(line).join('')}</div></section>` : ''}`;
   }
 
-  return {esc, nobreak, safeUrl, safeImg, okId, tr, fmtDate, wheels, state, cover, locoHref, card, line, detail};
+  return {esc, nobreak, safeUrl, safeImg, okId, tr, fmtDate, wheels, srcset, HERO_SIZES, featuredOf, locoHref, card, hero, latest, workbench, news, community, detail};
   }
 
-  const api = {UI, create};
+  const api = {UI, SITE, create};
   if (typeof module === 'object' && module.exports) module.exports = api; else g.WorkshopRender = api;
 })(typeof window === 'object' ? window : globalThis);

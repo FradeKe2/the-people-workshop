@@ -24,7 +24,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0d0d0f">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/styles.css">
+<link rel="preload" href="assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/plex-sans-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/styles.css?v=201d2327">
 </head>
 <body>
 
@@ -57,29 +59,34 @@
     <p class="lead">Free steam locomotives for Trainz. No payware, no paywall. Keep your change sir.</p>
     <div class="actions"><a class="btn prominent" href="#depot">Open the Depot</a></div>
   </div>
-  <a class="hero-feature" id="hero-feature" href="#depot"><img src="assets/locos/p38-0001-trainz.jpg" alt="P38-0001, a Soviet 2-8-8-4 steam locomotive, in Trainz" width="1600" height="824"></a>
-</div>
-
-<div class="group" id="latest" hidden>
-  <h2 class="title-2">Latest from the Workshop</h2>
-  <div class="lines" id="latest-cards"></div>
-</div>
-
-<div class="group" id="workbench" hidden>
-  <h2 class="title-2">On the workbench</h2>
-  <div id="wb-projects"></div>
+  <!--build:hero--><a class="hero-feature" href="locos/p38-0001/"><img src="assets/locos/p38-0001-trainz.jpg" srcset="assets/locos/p38-0001-trainz-480.webp 480w, assets/locos/p38-0001-trainz-960.webp 960w, assets/locos/p38-0001-trainz-1600.webp 1600w" sizes="(min-width:900px) calc(100vw - 240px), 134vw" alt="P38-0001, a 2-8-8-4 steam locomotive, in Trainz" width="1600" height="824" fetchpriority="high"><span class="caption"><b>P38-0001</b><svg class="wheels" viewBox="0 0 136 16" width="136" height="16" aria-hidden="true"><circle cx="4" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="18" cy="7.5" r="5.5" fill="currentColor"/><circle cx="30.5" cy="7.5" r="5.5" fill="currentColor"/><circle cx="43" cy="7.5" r="5.5" fill="currentColor"/><circle cx="55.5" cy="7.5" r="5.5" fill="currentColor"/><circle cx="72" cy="7.5" r="5.5" fill="currentColor"/><circle cx="84.5" cy="7.5" r="5.5" fill="currentColor"/><circle cx="97" cy="7.5" r="5.5" fill="currentColor"/><circle cx="109.5" cy="7.5" r="5.5" fill="currentColor"/><circle cx="123.5" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="131" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M0 14.5h136" stroke="currentColor" stroke-opacity=".5"/></svg><span>2-8-8-4</span><span>Soviet Railways</span></span></a><!--/build:hero-->
 </div>
 
 <div class="group">
+  <h2 class="title-2">Latest from the Workshop</h2>
+  <div class="lines"><!--build:latest--><a class="line" href="locos/np-z-6/"><div class="art"><img src="assets/locos/np-z-6-1.jpg" srcset="assets/locos/np-z-6-1-480.webp 480w, assets/locos/np-z-6-1-960.webp 960w, assets/locos/np-z-6-1-1600.webp 1600w" sizes="(min-width:700px) 200px, 112px" alt="" width="1600" height="824" loading="lazy"></div><div><h3>Northern Pacific <span class="nw">Z-6</span></h3><p class="meta"><svg class="wheels" viewBox="0 0 118 16" width="118" height="16" aria-hidden="true"><circle cx="4" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="11.5" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="25.5" cy="7.5" r="5.5" fill="currentColor"/><circle cx="38" cy="7.5" r="5.5" fill="currentColor"/><circle cx="50.5" cy="7.5" r="5.5" fill="currentColor"/><circle cx="67" cy="7.5" r="5.5" fill="currentColor"/><circle cx="79.5" cy="7.5" r="5.5" fill="currentColor"/><circle cx="92" cy="7.5" r="5.5" fill="currentColor"/><circle cx="106" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="113.5" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M0 14.5h118" stroke="currentColor" stroke-opacity=".5"/></svg><span>4-6-6-4</span><span>Northern Pacific Railway</span></p></div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a><a class="line" href="locos/np-z-8/"><div class="art"><img src="assets/locos/np-z-8-1.jpg" srcset="assets/locos/np-z-8-1-480.webp 480w, assets/locos/np-z-8-1-960.webp 960w, assets/locos/np-z-8-1-1600.webp 1600w" sizes="(min-width:700px) 200px, 112px" alt="" width="1600" height="824" loading="lazy"></div><div><h3>Northern Pacific <span class="nw">Z-8</span></h3><p class="meta"><svg class="wheels" viewBox="0 0 118 16" width="118" height="16" aria-hidden="true"><circle cx="4" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="11.5" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="25.5" cy="7.5" r="5.5" fill="currentColor"/><circle cx="38" cy="7.5" r="5.5" fill="currentColor"/><circle cx="50.5" cy="7.5" r="5.5" fill="currentColor"/><circle cx="67" cy="7.5" r="5.5" fill="currentColor"/><circle cx="79.5" cy="7.5" r="5.5" fill="currentColor"/><circle cx="92" cy="7.5" r="5.5" fill="currentColor"/><circle cx="106" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="113.5" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M0 14.5h118" stroke="currentColor" stroke-opacity=".5"/></svg><span>4-6-6-4</span><span>Northern Pacific Railway</span></p></div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a><a class="line" href="locos/prr-q1/"><div class="art"><img src="assets/locos/prr-q1-1.jpg" srcset="assets/locos/prr-q1-1-480.webp 480w, assets/locos/prr-q1-1-960.webp 960w, assets/locos/prr-q1-1-1600.webp 1600w" sizes="(min-width:700px) 200px, 112px" alt="" width="1600" height="824" loading="lazy"></div><div><h3>PRR Q1 Duplex</h3><p class="meta"><svg class="wheels" viewBox="0 0 106 16" width="106" height="16" aria-hidden="true"><circle cx="4" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="11.5" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="25.5" cy="7.5" r="5.5" fill="currentColor"/><circle cx="38" cy="7.5" r="5.5" fill="currentColor"/><circle cx="50.5" cy="7.5" r="5.5" fill="currentColor"/><circle cx="67" cy="7.5" r="5.5" fill="currentColor"/><circle cx="79.5" cy="7.5" r="5.5" fill="currentColor"/><circle cx="93.5" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="101" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M0 14.5h106" stroke="currentColor" stroke-opacity=".5"/></svg><span>4-6-4-4</span><span>Pennsylvania Railroad</span></p></div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a><!--/build:latest--></div>
+</div>
+
+<!--build:workbench--><div class="group">
+  <h2 class="title-2">On the workbench</h2>
+  <article class="wb">
+        <div class="wb-pic"><img src="assets/locos/sp-gs-1-1.jpg" srcset="assets/locos/sp-gs-1-1-480.webp 480w, assets/locos/sp-gs-1-1-960.webp 960w, assets/locos/sp-gs-1-1-1600.webp 1600w" sizes="(min-width:1000px) 600px, 94vw" alt="Southern Pacific GS-1" width="1600" height="824" loading="lazy"></div>
+        <div class="wb-in">
+          <h3>Southern Pacific GS-1</h3>
+          <p class="meta"><svg class="wheels" viewBox="0 0 89 16" width="89" height="16" aria-hidden="true"><circle cx="4" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="11.5" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="25.5" cy="7.5" r="5.5" fill="currentColor"/><circle cx="38" cy="7.5" r="5.5" fill="currentColor"/><circle cx="50.5" cy="7.5" r="5.5" fill="currentColor"/><circle cx="63" cy="7.5" r="5.5" fill="currentColor"/><circle cx="77" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="84.5" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M0 14.5h89" stroke="currentColor" stroke-opacity=".5"/></svg><span>4-8-4</span><span>Southern Pacific</span></p>
+          <ol class="stages"><li class="stage wip"><i class="dot"></i><span>3D modelling</span><span>In progress</span></li><li class="stage todo"><i class="dot"></i><span>Textures</span><span>To do</span></li><li class="stage todo"><i class="dot"></i><span>Script</span><span>To do</span></li><li class="stage todo"><i class="dot"></i><span>Testing in Trainz</span><span>To do</span></li></ol>
+          <p class="wb-foot"><span>0 of 4 stages done</span><a href="locos/sp-gs-1/">View locomotive</a></p>
+        </div>
+      </article>
+</div><!--/build:workbench-->
+
+<div class="group">
   <h2 class="title-2">What's new</h2>
-  <ul class="news" id="news"></ul>
+  <ul class="news"><!--build:news--><li class="news-row"><span class="news-date">24 December 2026</span><div><b>On the workbench: Southern Pacific <span class="nw">GS-1</span></b><p class="sub">The next locomotive is the Southern Pacific <span class="nw">GS-1,</span> the railroad&#39;s first <span class="nw">4-8-4.</span> The 3D model is under way.</p></div></li><li class="news-row"><span class="news-date">24 December 2026</span><div><b>Four locomotives leave the Workshop</b><p class="sub">You can now download the <span class="nw">P38-0001,</span> the Northern Pacific <span class="nw">Z-6</span> and <span class="nw">Z-8,</span> and the PRR Q1 Duplex for free from the Depot.</p></div></li><li class="news-row"><span class="news-date">12 December 2026</span><div><b>The Workshop opens</b><p class="sub">The site is online. The first locomotives will arrive in the Depot soon.</p></div></li><!--/build:news--></ul>
   <p class="foot"><a href="feed.xml">Follow new releases (RSS)</a></p>
 </div>
 
-<div class="group" id="community" hidden>
-  <h2 class="title-2">Community</h2>
-  <ul class="list"></ul>
-</div>
+<!--build:community--><!--/build:community-->
 </section>
 
 <!-- ================= DEPOT ================= -->
@@ -90,7 +97,7 @@
 </div>
 <div class="cards" id="cards"><!--build:cards-->
     <a class="card" href="locos/p38-0001/">
-      <div class="art"><img src="assets/locos/p38-0001-trainz.jpg" alt="" loading="lazy"></div>
+      <div class="art"><img src="assets/locos/p38-0001-trainz.jpg" srcset="assets/locos/p38-0001-trainz-480.webp 480w, assets/locos/p38-0001-trainz-960.webp 960w, assets/locos/p38-0001-trainz-1600.webp 1600w" sizes="(min-width:1200px) 510px, (min-width:700px) 46vw, 94vw" alt="" width="1600" height="824" loading="lazy"></div>
       <div class="in">
         <div><h3><span class="nw">P38-0001</span></h3><p class="meta"><svg class="wheels" viewBox="0 0 136 16" width="136" height="16" aria-hidden="true"><circle cx="4" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="18" cy="7.5" r="5.5" fill="currentColor"/><circle cx="30.5" cy="7.5" r="5.5" fill="currentColor"/><circle cx="43" cy="7.5" r="5.5" fill="currentColor"/><circle cx="55.5" cy="7.5" r="5.5" fill="currentColor"/><circle cx="72" cy="7.5" r="5.5" fill="currentColor"/><circle cx="84.5" cy="7.5" r="5.5" fill="currentColor"/><circle cx="97" cy="7.5" r="5.5" fill="currentColor"/><circle cx="109.5" cy="7.5" r="5.5" fill="currentColor"/><circle cx="123.5" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="131" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M0 14.5h136" stroke="currentColor" stroke-opacity=".5"/></svg><span>2-8-8-4</span><span>Soviet Railways</span></p></div>
         <p>Kolomna built this <span class="nw">2-8-8-4</span> in 1954 (works number 10202). It was the first П38, an articulated Soviet freight class, and went to the Krasnoyarsk Railway first.</p>
@@ -98,7 +105,7 @@
       </div>
     </a>
     <a class="card" href="locos/np-z-6/">
-      <div class="art"><img src="assets/locos/np-z-6-1.jpg" alt="" loading="lazy"></div>
+      <div class="art"><img src="assets/locos/np-z-6-1.jpg" srcset="assets/locos/np-z-6-1-480.webp 480w, assets/locos/np-z-6-1-960.webp 960w, assets/locos/np-z-6-1-1600.webp 1600w" sizes="(min-width:1200px) 510px, (min-width:700px) 46vw, 94vw" alt="" width="1600" height="824" loading="lazy"></div>
       <div class="in">
         <div><h3>Northern Pacific <span class="nw">Z-6</span></h3><p class="meta"><svg class="wheels" viewBox="0 0 118 16" width="118" height="16" aria-hidden="true"><circle cx="4" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="11.5" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="25.5" cy="7.5" r="5.5" fill="currentColor"/><circle cx="38" cy="7.5" r="5.5" fill="currentColor"/><circle cx="50.5" cy="7.5" r="5.5" fill="currentColor"/><circle cx="67" cy="7.5" r="5.5" fill="currentColor"/><circle cx="79.5" cy="7.5" r="5.5" fill="currentColor"/><circle cx="92" cy="7.5" r="5.5" fill="currentColor"/><circle cx="106" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="113.5" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M0 14.5h118" stroke="currentColor" stroke-opacity=".5"/></svg><span>4-6-6-4</span><span>Northern Pacific Railway</span></p></div>
         <p>The <span class="nw">Z-6</span> was one of the very first Challenger classes. ALCO built 21 of these articulated <span class="nw">4-6-6-4s</span> in 1936 and 1937, numbered 5100 to 5120.</p>
@@ -106,7 +113,7 @@
       </div>
     </a>
     <a class="card" href="locos/np-z-8/">
-      <div class="art"><img src="assets/locos/np-z-8-1.jpg" alt="" loading="lazy"></div>
+      <div class="art"><img src="assets/locos/np-z-8-1.jpg" srcset="assets/locos/np-z-8-1-480.webp 480w, assets/locos/np-z-8-1-960.webp 960w, assets/locos/np-z-8-1-1600.webp 1600w" sizes="(min-width:1200px) 510px, (min-width:700px) 46vw, 94vw" alt="" width="1600" height="824" loading="lazy"></div>
       <div class="in">
         <div><h3>Northern Pacific <span class="nw">Z-8</span></h3><p class="meta"><svg class="wheels" viewBox="0 0 118 16" width="118" height="16" aria-hidden="true"><circle cx="4" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="11.5" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="25.5" cy="7.5" r="5.5" fill="currentColor"/><circle cx="38" cy="7.5" r="5.5" fill="currentColor"/><circle cx="50.5" cy="7.5" r="5.5" fill="currentColor"/><circle cx="67" cy="7.5" r="5.5" fill="currentColor"/><circle cx="79.5" cy="7.5" r="5.5" fill="currentColor"/><circle cx="92" cy="7.5" r="5.5" fill="currentColor"/><circle cx="106" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="113.5" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M0 14.5h118" stroke="currentColor" stroke-opacity=".5"/></svg><span>4-6-6-4</span><span>Northern Pacific Railway</span></p></div>
         <p>The <span class="nw">Z-8s</span> were the last steam locomotives the Northern Pacific bought, and the most powerful <span class="nw">4-6-6-4s</span> ever built. ALCO delivered 20 of these Challengers in 1943 and 1944, numbered 5130 to 5149.</p>
@@ -114,7 +121,7 @@
       </div>
     </a>
     <a class="card" href="locos/prr-q1/">
-      <div class="art"><img src="assets/locos/prr-q1-1.jpg" alt="" loading="lazy"></div>
+      <div class="art"><img src="assets/locos/prr-q1-1.jpg" srcset="assets/locos/prr-q1-1-480.webp 480w, assets/locos/prr-q1-1-960.webp 960w, assets/locos/prr-q1-1-1600.webp 1600w" sizes="(min-width:1200px) 510px, (min-width:700px) 46vw, 94vw" alt="" width="1600" height="824" loading="lazy"></div>
       <div class="in">
         <div><h3>PRR Q1 Duplex</h3><p class="meta"><svg class="wheels" viewBox="0 0 106 16" width="106" height="16" aria-hidden="true"><circle cx="4" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="11.5" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="25.5" cy="7.5" r="5.5" fill="currentColor"/><circle cx="38" cy="7.5" r="5.5" fill="currentColor"/><circle cx="50.5" cy="7.5" r="5.5" fill="currentColor"/><circle cx="67" cy="7.5" r="5.5" fill="currentColor"/><circle cx="79.5" cy="7.5" r="5.5" fill="currentColor"/><circle cx="93.5" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="101" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M0 14.5h106" stroke="currentColor" stroke-opacity=".5"/></svg><span>4-6-4-4</span><span>Pennsylvania Railroad</span></p></div>
         <p>Only one Q1 was ever built: No. 6130, an experimental duplex made at Altoona in 1942. Its rear driving set faces backwards, with the cylinders beside the firebox. The Q2 followed from it.</p>
@@ -122,7 +129,7 @@
       </div>
     </a>
     <a class="card" href="locos/sp-gs-1/">
-      <div class="art"><img src="assets/locos/sp-gs-1-1.jpg" alt="" loading="lazy"></div>
+      <div class="art"><img src="assets/locos/sp-gs-1-1.jpg" srcset="assets/locos/sp-gs-1-1-480.webp 480w, assets/locos/sp-gs-1-1-960.webp 960w, assets/locos/sp-gs-1-1-1600.webp 1600w" sizes="(min-width:1200px) 510px, (min-width:700px) 46vw, 94vw" alt="" width="1600" height="824" loading="lazy"></div>
       <div class="in">
         <div><h3>Southern Pacific <span class="nw">GS-1</span></h3><p class="meta"><svg class="wheels" viewBox="0 0 89 16" width="89" height="16" aria-hidden="true"><circle cx="4" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="11.5" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="25.5" cy="7.5" r="5.5" fill="currentColor"/><circle cx="38" cy="7.5" r="5.5" fill="currentColor"/><circle cx="50.5" cy="7.5" r="5.5" fill="currentColor"/><circle cx="63" cy="7.5" r="5.5" fill="currentColor"/><circle cx="77" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="84.5" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M0 14.5h89" stroke="currentColor" stroke-opacity=".5"/></svg><span>4-8-4</span><span>Southern Pacific</span></p></div>
         <p>These were the Southern Pacific&#39;s first <span class="nw">4-8-4s.</span> Baldwin built 14 of them in 1930: ten for the SP, numbered 4400 to 4409, and four for its Texas subsidiary, the Texas and New Orleans. Unlike the later GS classes, they were never streamlined.</p>
@@ -295,8 +302,8 @@
 
 
 
-<script src="assets/data.js"></script>
-<script src="assets/render.js"></script>
-<script src="assets/app.js"></script>
+<script src="assets/data.js?v=e33d2794"></script>
+<script src="assets/render.js?v=32ba367c"></script>
+<script src="assets/app.js?v=d979c4ac"></script>
 </body>
 </html>

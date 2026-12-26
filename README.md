@@ -57,7 +57,7 @@ Keep CSS and JavaScript in their files: the security policy of the pages blocks 
 - `link` and dependency `url`: only `https://` links are shown.
 
 5. **Add a news item** to `news` (`date`, `title`, `text`, each text with `en` and `fr`).
-6. Run `python3 tools/og.py ID` (preview image), then `node tools/build.mjs` (its page, `feed.xml`, `sitemap.xml`), then commit and push. Without this step the locomotive has no page.
+6. Run `python3 tools/images.py` (light pictures) and `python3 tools/og.py ID` (preview image), then `node tools/build.mjs` (its page, the home page, the depot, `feed.xml`, `sitemap.xml`), then commit and push. Run `build.mjs` after any change to `data.js`: the pages do not change without it.
 
 ## Workbench and community
 

@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 /* Regenerates everything that comes from assets/data.js:
      locos/<id>/index.html   one real page per locomotive
-     index.html              the depot cards (between the build markers)
+     index.html              cards, scene, workbench and news (between the build markers)
      feed.xml, sitemap.xml
    Run from anywhere after editing assets/data.js or index.html:
      node tools/build.mjs
-   Preview images (assets/og/<id>.jpg) are made by tools/og.py. */
+   Preview images (assets/og/<id>.jpg) are made by tools/og.py, light pictures by tools/images.py. */
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -14,8 +14,7 @@ import {createRequire} from 'node:module';
 import {fileURLToPath} from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const SITE = 'https://fradeke2.github.io/the-people-workshop/';
-const {create, UI} = createRequire(import.meta.url)(path.join(ROOT, 'assets/render.js'));
+const {create, UI, SITE} = createRequire(import.meta.url)(path.join(ROOT, 'assets/render.js'));
 const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const write = (f, s) => { const p = path.join(ROOT, f); fs.mkdirSync(path.dirname(p), {recursive: true}); fs.writeFileSync(p, s); };
 
@@ -37,11 +36,27 @@ const clip = (s, max) => s.length <= max ? s : s.slice(0, s.lastIndexOf(' ', max
 
 /* ---------- index.html: depot cards readable without JavaScript ---------- */
 let index = read('index.html');
-index = swap(index, /<!--build:cards-->[\s\S]*?<!--\/build:cards-->/, `<!--build:cards-->${LOCOS.map(R.card).join('')}<!--/build:cards-->`, 'cards');
+for (const l of LOCOS) for (const f of l.images || []) for (const w of [480, 960, 1600]) {
+  const v = f.replace(/\.\w+$/, `-${w}.webp`);
+  if (!fs.existsSync(path.join(ROOT, v))) throw new Error(`${v} is missing: run python3 tools/images.py`);
+}
+const fill = (name, html) => { index = swap(index, new RegExp(`<!--build:${name}-->[\\s\\S]*?<!--/build:${name}-->`), `<!--build:${name}-->${html}<!--/build:${name}-->`, name); };
+const group = (title, inner) => inner ? `<div class="group">\n  <h2 class="title-2">${title}</h2>\n  ${inner}\n</div>` : '';
+fill('cards', LOCOS.map(R.card).join(''));
+fill('hero', R.hero(R.featuredOf(LOCOS)));
+fill('latest', R.latest(LOCOS));
+fill('workbench', group('On the workbench', R.workbench((DATA.workbench || {}).projects || [], LOCOS)));
+fill('news', R.news(DATA.news || []));
+const com = R.community(DATA.community || []);
+fill('community', group('Community', com && `<ul class="list">${com}</ul>`));
 index = swap(index, /<p class="foot" id="count">[^<]*<\/p>/, `<p class="foot" id="count">${UI.count(LOCOS.length)}</p>`, 'count');
 const version = f => crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT, f))).digest('hex').slice(0, 8);
 index = swap(index, /<meta property="og:image" content="[^"]*">/, `<meta property="og:image" content="${SITE}assets/og.jpg?v=${version('assets/og.jpg')}">`, 'og:image');
+// Style and script addresses change with their content, so nobody gets a new page with old styles
+const stamp = html => html.replace(/(assets\/(?:styles\.css|[a-z]+\.js))(?:\?v=[0-9a-f]+)?"/g, (m, f) => `${f}?v=${version(f)}"`);
+index = stamp(index);
 write('index.html', index);
+write('404.html', stamp(read('404.html')));
 
 /* ---------- One page per locomotive ---------- */
 function ogImage(l) {
@@ -82,7 +97,7 @@ function page(l) {
   // Same frame as the main page; links and files go two folders up
   s = s.replace(/href="#/g, 'href="../../#').replace(/(href|src)="(assets\/|feed\.xml)/g, '$1="../../$2')
        .replace(/(<a class="(?:side-item|tab)" href="\.\.\/\.\.\/#depot")/g, '$1 aria-current="page"');
-  s = swap(s, /<main class="screen">[\s\S]*<\/main>/, `<main class="screen">\n<section id="p-loco" data-page data-loco="${l.id}">${P.detail(l)}</section>\n    </main>`, 'main');
+  s = swap(s, /<main class="screen">[\s\S]*<\/main>/, `<main class="screen">\n<section id="p-loco" data-page data-loco="${l.id}">${P.detail(l, LOCOS)}</section>\n    </main>`, 'main');
   return s.replace('<!DOCTYPE html>\n', '<!DOCTYPE html>\n<!-- Written by tools/build.mjs from index.html and assets/data.js: do not edit by hand -->\n');
 }
 for (const l of LOCOS) write(`locos/${l.id}/index.html`, page(l));
