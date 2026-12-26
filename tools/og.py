@@ -47,4 +47,16 @@ with sync_playwright() as p:
         pg.wait_for_timeout(200)
         pg.screenshot(path=str(out / f'{l["id"]}.jpg'), type="jpeg", quality=86)
         print("assets/og/" + l["id"] + ".jpg")
+    if not sys.argv[1:]:  # general preview image of the site
+        l = next(x for x in data["locos"] if x.get("images") and x.get("status") != "preparing")
+        src = base64.b64encode((ROOT / l["images"][0]).read_bytes()).decode()
+        pg.set_content(f"""<style>*{{box-sizing:border-box;margin:0}}
+body{{width:1200px;height:630px;color:#fff;font-family:Inter,Arial,sans-serif;display:grid;grid-template-columns:400px 1fr;gap:36px;align-items:center;padding:0 48px 0 56px;
+background:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(#0c0d0f 45%,#330d13)}}
+.plate{{display:inline-block;font:700 19px "Liberation Mono",monospace;border:2px solid #fff;border-radius:8px;padding:8px 13px;background:#0c0d0f}}
+h1{{font:700 71px/1.06 "Liberation Serif",Georgia,serif;margin:26px 0 22px}} p{{font-size:29px;line-height:1.3}}
+.f{{position:relative}} img{{display:block;width:100%;border-radius:18px;border:2px solid #fff}} .c{{font:700 19px "Liberation Mono",monospace;margin-top:14px}}</style>
+<div><span class="plate">WORKSHOP LOG · EST. 2026</span><h1>The People Workshop</h1><p>Free steam locomotives for Trainz. No payware.</p></div>
+<div class="f"><img src="data:image/jpeg;base64,{src}"><div class="c">{e(l["name"])} · {e(l["wheels"])}</div></div>""")
+        pg.wait_for_timeout(200); pg.screenshot(path=str(ROOT / "assets/og.jpg"), type="jpeg", quality=88); print("assets/og.jpg")
     b.close()

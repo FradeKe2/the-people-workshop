@@ -1,6 +1,6 @@
 # The People Workshop
 
-Free, hand-made steam locomotives for the Trainz railway simulator.
+Free steam locomotives for the Trainz railway simulator.
 Live site: https://fradeke2.github.io/the-people-workshop/ (English only; the old `/fr/` address redirects there)
 
 ## Files
@@ -90,7 +90,7 @@ Set `CONTACT_EMAIL` at the top of `assets/app.js`.
 
 ## Copyright
 
-© FradeKe2. All 3D models, textures, animations, scripts, images and text are original works, all rights reserved. See the licence on the site's Contact & Legal page. The code of this site is not licensed for reuse either.
+© FradeKe2. All rights reserved. The 3D models and this site are made with the help of AI tools, see “Use of AI tools” on the Contact & Legal page. See the licence on the site's Contact & Legal page. The code of this site is not licensed for reuse either.
 
 ## Visit counter
 

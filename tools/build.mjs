@@ -39,6 +39,8 @@ const clip = (s, max) => s.length <= max ? s : s.slice(0, s.lastIndexOf(' ', max
 let index = read('index.html');
 index = swap(index, /<!--build:cards-->[\s\S]*?<!--\/build:cards-->/, `<!--build:cards-->${LOCOS.map(R.card).join('')}<!--/build:cards-->`, 'cards');
 index = swap(index, /<p class="foot" id="count">[^<]*<\/p>/, `<p class="foot" id="count">${UI.count(LOCOS.length)}</p>`, 'count');
+const version = f => crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT, f))).digest('hex').slice(0, 8);
+index = swap(index, /<meta property="og:image" content="[^"]*">/, `<meta property="og:image" content="${SITE}assets/og.jpg?v=${version('assets/og.jpg')}">`, 'og:image');
 write('index.html', index);
 
 /* ---------- One page per locomotive ---------- */
