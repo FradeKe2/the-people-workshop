@@ -1,5 +1,5 @@
 window.WORKSHOP_DATA = {
-  "reviewsApi": "https://workshop-reviews.fethimehdi367.workers.dev",
+  "counterApi": "https://workshop-reviews.fethimehdi367.workers.dev",
   "locos": [
     {
       "id": "p38-0001",

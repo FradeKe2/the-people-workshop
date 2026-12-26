@@ -9,10 +9,9 @@
   const OWN = (locoEl && locoEl.dataset.loco) || '';
   const ROOT = OWN ? '../../' : '';
   const IN_PAGE = !!DATA.singlePage;
-  const REVIEWS = window.WorkshopReviews;
   const {UI, create} = window.WorkshopRender;
   const {esc, safeUrl, safeImg, okId, tr, fmtDate, pillIfNotAvailable, locoHref, card, detail} =
-    create({root: ROOT, home: OWN ? ROOT : '', inPage: IN_PAGE, reviews: !!(REVIEWS && REVIEWS.enabled)});
+    create({root: ROOT, home: OWN ? ROOT : '', inPage: IN_PAGE});
 
   const LOCOS = (DATA.locos || []).filter(l => okId(l.id));
   /* ---------- Depot cards ---------- */
@@ -50,7 +49,7 @@
   })();
 
   /* ---------- Visit counter: the Workshop's own server adds 1 to a page's daily total. Nothing about the visitor is sent. ---------- */
-  const COUNTER = (() => { try { const u = new URL(DATA.reviewsApi || ''); return u.protocol === 'https:' ? u.origin : ''; } catch { return ''; } })();
+  const COUNTER = (() => { try { const u = new URL(DATA.counterApi || ''); return u.protocol === 'https:' ? u.origin : ''; } catch { return ''; } })();
   const counted = new Set(), VIEWS = {};
   function fillViews(root){
     root.querySelectorAll('[data-views]').forEach(b => {
@@ -130,9 +129,8 @@
 
   /* ---------- Navigation ---------- */
   const PAGES = ['home', 'depot', 'contact'];
-  function openLoco(l){
+  function openLoco(){
     wireGallery(locoEl);
-    if (l && l.status !== 'preparing' && REVIEWS) REVIEWS.mount(locoEl, l.id, OWN ? ROOT : '');
     fillDownloads(locoEl);
   }
   function route(){
@@ -143,7 +141,7 @@
       /* Old addresses (#loco-np-z-8) lead to the locomotive's own page */
       if (lc && !IN_PAGE) { location.replace(locoHref(lc)); return; }
       locoEl.innerHTML = detail(lc);
-      openLoco(lc);
+      openLoco();
     } else if (!PAGES.includes(h)) {
       const target = h && /^[a-z0-9-]+$/.test(h) && document.getElementById(h);
       const sec = target && target.closest('[data-page]');
@@ -186,7 +184,7 @@
 
   if (OWN) {
     const l = LOCOS.find(x => x.id === OWN);
-    openLoco(l);
+    openLoco();
     /* Coming back with the browser's Back button is not a new visit */
     const nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
     if (l && !l.template && l.status !== 'preparing' && !(nav && nav.type === 'back_forward')) countView('loco-' + l.id);

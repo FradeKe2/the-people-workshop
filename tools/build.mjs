@@ -23,7 +23,7 @@ const ctx = {window: {}};
 vm.runInNewContext(read('assets/data.js'), ctx);
 const DATA = ctx.window.WORKSHOP_DATA;
 const R = create();                                                    // for the main page
-const P = create({root: '../../', home: '../../', reviews: !!DATA.reviewsApi}); // for pages in locos/
+const P = create({root: '../../', home: '../../'}); // for pages in locos/
 const {esc, tr} = R;
 const LOCOS = DATA.locos.filter(l => R.okId(l.id) && !l.template);
 

@@ -314,41 +314,4 @@ a.card .more svg{width:20px;height:20px}
 .title-row{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .title-row .more svg{width:22px;height:22px}
 .nw{white-space:nowrap}
-/* Reviews */
 [hidden]{display:none!important}
-.reviews{margin-top:28px;max-width:760px}
-.list.rv-list{margin-bottom:8px}
-.rv-summary{display:flex;align-items:baseline;flex-wrap:wrap;gap:10px;padding:0 16px 12px}
-.rv-avg{font:700 2rem/1 var(--font)}
-.rv-stars{color:var(--accent);letter-spacing:2px}
-.rv-item{flex-direction:column;align-items:stretch;gap:6px}
-.rv-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px}
-.row .rv-head b{display:inline}
-.row .rv-head span.sub{display:inline;font-size:.8125rem}
-.rv-text{white-space:pre-line;overflow-wrap:anywhere;line-height:1.45}
-.rv-report{align-self:flex-start;min-height:32px;padding:0;font-size:.8125rem;color:var(--label-2)}
-.rv-report[disabled]{cursor:default;opacity:.8}
-.rv-more{margin:0 8px 8px}
-.rv-load{padding:0 16px 12px}
-.rv-form{position:relative;margin-top:16px;padding:20px 16px;background:var(--cell);border-radius:var(--r-lg);display:grid;gap:8px}
-.rv-form-title{font:600 1.25rem/1.2 var(--font);margin-bottom:4px}
-.rv-label{font-weight:600;font-size:.9375rem;margin-top:8px}
-.rv-rate{border:0;margin:0;padding:0;min-width:0}
-.rv-rate legend{padding:0}
-.rv-rate-row{display:flex;gap:2px;margin-top:4px}
-.rv-radio{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
-.rv-star{font-size:2rem;line-height:1;color:var(--label-3);cursor:pointer;padding:4px;min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:10px;transition:color .15s ease,transform .15s var(--ease)}
-.rv-star.on{color:var(--accent)}
-.rv-radio:focus-visible+.rv-star{outline:3px solid var(--accent);outline-offset:0}
-@media (hover:hover){.rv-star:hover{transform:scale(1.12)}}
-.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.rv-form input[type=text],.rv-form textarea{width:100%;background:var(--bg);color:var(--label);border:1px solid var(--sep);border-radius:var(--r-sm);padding:12px;font:400 1.0625rem/1.4 var(--font)}
-.rv-form textarea{resize:vertical;min-height:110px}
-.rv-form input[type=text]:focus,.rv-form textarea:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px rgba(208,32,44,.35)}
-.rv-count{justify-self:end}
-.rv-trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
-.rv-note{margin-top:4px}
-.rv-send{margin-top:4px}
-.rv-msg{font-size:.9375rem;min-height:1.4em}
-.rv-msg.good{color:var(--green)}
-.rv-msg.bad{color:#ff8a8a}

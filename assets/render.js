@@ -23,7 +23,7 @@
 
   /* root: path to the site's folder ('' or '../../'); home: address of the main page;
      inPage: open locomotives inside the main page (#loco-id) instead of on their own page */
-  function create({root = '', home = '', inPage = false, reviews = false} = {}) {
+  function create({root = '', home = '', inPage = false} = {}) {
   /* ---------- Safety helpers ---------- */
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   /* Only https links are rendered, so a bad entry can never become a javascript: link */
@@ -113,8 +113,7 @@
           ${l.credits ? `<h2 class="hdr">${UI.credits}</h2><p class="foot pad-b">${esc(l.credits)}</p>` : ''}
           <p class="foot pad-b">${UI.licence} <a href="${home}#licence">${UI.readLicence}</a></p>
         </aside>
-      </div>
-      ${reviews && !l.template && l.status !== 'preparing' ? '<section class="reviews" data-reviews></section>' : ''}`;
+      </div>`;
   }
 
   return {esc, safeUrl, safeImg, okId, tr, fmtDate, pillIfNotAvailable, locoHref, art, card, detail};
