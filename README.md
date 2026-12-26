@@ -12,11 +12,12 @@ Live site: https://fradeke2.github.io/the-people-workshop/ (English only; the ol
 | `assets/data.js` | All content: locomotives, news, workbench, community links |
 | `assets/app.js` | Page logic (navigation, counters, news) |
 | `assets/styles.css` | All styles |
+| `assets/fonts/` | IBM Plex Sans and Mono, SIL Open Font License (`LICENSE.txt`) |
 | `locos/<id>/index.html` | One page per locomotive, **generated** by `tools/build.mjs`: do not edit by hand |
 | `assets/render.js` | How a locomotive's card and page are drawn (used by the site and by the generator) |
 | `assets/og/<id>.jpg` | Preview image shown when a locomotive's page is shared, made by `tools/og.py` |
 | `feed.xml`, `sitemap.xml` | **Generated** by `tools/build.mjs` |
-| `404.html` | “Wrong Track” page shown for unknown addresses |
+| `404.html` | “Wrong track” page shown for unknown addresses |
 
 Keep CSS and JavaScript in their files: the security policy of the pages blocks inline styles and scripts.
 
@@ -89,7 +90,7 @@ Set `CONTACT_EMAIL` at the top of `assets/app.js`.
 
 ## Copyright
 
-© FradeKe2. All rights reserved, including the code of this site. The 3D models and the site are made with the help of AI tools. The licence and the details are on the site's Contact & Legal page.
+© FradeKe2. All rights reserved, including the code of this site. The 3D models and the site are made with the help of AI tools. The licence and the details are on the site's Contact and legal page.
 
 ## Visit counter
 

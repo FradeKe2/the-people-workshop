@@ -41,7 +41,7 @@ window.WORKSHOP_DATA = {
           "version": "1.0",
           "date": "2026-12-24",
           "notes": {
-            "en": "First release.",
+            "en": "First release",
             "fr": "Première version."
           }
         }
@@ -85,7 +85,7 @@ window.WORKSHOP_DATA = {
           "version": "1.0",
           "date": "2026-12-24",
           "notes": {
-            "en": "First release.",
+            "en": "First release",
             "fr": "Première version."
           }
         }
@@ -129,7 +129,7 @@ window.WORKSHOP_DATA = {
           "version": "1.0",
           "date": "2026-12-24",
           "notes": {
-            "en": "First release.",
+            "en": "First release",
             "fr": "Première version."
           }
         }
@@ -169,7 +169,7 @@ window.WORKSHOP_DATA = {
           "version": "1.0",
           "date": "2026-12-24",
           "notes": {
-            "en": "First release.",
+            "en": "First release",
             "fr": "Première version."
           }
         }

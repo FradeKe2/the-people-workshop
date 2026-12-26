@@ -1,6 +1,4 @@
 {
-  document.documentElement.classList.add('js');
-
   /* ---------- Settings ---------- */
   const CONTACT_EMAIL = 'fradekeii@gmail.com';
   const DATA = window.WORKSHOP_DATA || {locos: [], news: [], workbench: null, community: []};
@@ -10,7 +8,7 @@
   const ROOT = OWN ? '../../' : '';
   const IN_PAGE = !!DATA.singlePage;
   const {UI, create} = window.WorkshopRender;
-  const {esc, safeUrl, safeImg, okId, tr, fmtDate, pillIfNotAvailable, locoHref, card, detail} =
+  const {esc, nobreak, safeUrl, safeImg, okId, tr, fmtDate, wheels, state, locoHref, card, line, detail} =
     create({root: ROOT, home: OWN ? ROOT : '', inPage: IN_PAGE});
 
   const LOCOS = (DATA.locos || []).filter(l => okId(l.id));
@@ -81,7 +79,7 @@
   const newsEl = document.getElementById('news');
   if (newsEl) {
     const items = [...(DATA.news || [])].sort((a, b) => (b.date || '').localeCompare(a.date || '')).slice(0, 3);
-    newsEl.innerHTML = items.map(n => `<li class="row news-row"><div><span class="news-date">${fmtDate(n.date)}</span><b>${esc(tr(n.title))}</b><span class="sub">${esc(tr(n.text))}</span></div></li>`).join('');
+    newsEl.innerHTML = items.map(n => `<li class="news-row"><span class="news-date">${fmtDate(n.date)}</span><div><b>${nobreak(tr(n.title))}</b><p class="sub">${nobreak(tr(n.text))}</p></div></li>`).join('');
     if (!items.length) newsEl.closest('.group').hidden = true;
   }
   /* Hero feature: latest published locomotive with an image, else the first one with an image */
@@ -90,14 +88,14 @@
   const heroEl = document.getElementById('hero-feature');
   if (heroEl && featured) {
     heroEl.href = locoHref(featured);
-    heroEl.innerHTML = `<span class="frame"><img src="${esc(safeImg(featured.images[0]))}" alt="${esc(featured.name)}" width="1280" height="720"></span><span class="caption"><span class="plate">${esc(featured.name)}</span><span class="cap-sub">${esc(featured.wheels)} · ${esc(tr(featured.railway))}</span>${pillIfNotAvailable(featured)}</span>`;
+    heroEl.innerHTML = `<img src="${esc(safeImg(featured.images[0]))}" alt="${esc(featured.name)}" width="1600" height="824"><span class="caption"><b>${esc(featured.name)}</b>${wheels(featured)}<span>${esc(featured.wheels)}</span><span>${esc(tr(featured.railway))}</span>${state(featured)}</span>`;
   } else if (heroEl) heroEl.hidden = true;
 
   /* Latest creations, besides the featured one */
   const latestEl = document.getElementById('latest');
   if (latestEl) {
     const rest = LOCOS.filter(l => l !== featured && !l.template).slice(0, 3);
-    if (rest.length) { latestEl.hidden = false; document.getElementById('latest-cards').innerHTML = rest.map(card).join(''); }
+    if (rest.length) { latestEl.hidden = false; document.getElementById('latest-cards').innerHTML = rest.map(line).join(''); }
   }
 
   /* Workbench dashboard: real stages for each project */
@@ -109,14 +107,15 @@
       const st = p.stages.filter(x => ['done', 'wip', 'todo'].includes(x.status));
       const done = st.filter(x => x.status === 'done').length;
       const loco = okId(p.loco) && LOCOS.find(l => l.id === p.loco);
-      return `<article class="wb bp">
-        <header class="wb-head">
-          <span class="plate">${esc(p.name)}</span>
-          ${loco ? `<span class="cap-sub">${esc(loco.wheels)} · ${esc(tr(loco.railway))}</span>` : ''}
-          <span class="wb-sum">${UI.stagesDone(done, st.length)}</span>
-        </header>
-        <ol class="stages">${st.map(x => `<li class="stage ${x.status}"><span class="stage-name">${esc(tr(x.name))}</span><span class="pill ${x.status === 'done' ? 'ok' : x.status === 'wip' ? 'wip' : ''}"><i></i>${UI[x.status]}</span></li>`).join('')}</ol>
-        <footer class="wb-foot">${p.note ? `<span class="foot">${esc(tr(p.note))}</span>` : '<span></span>'}${loco ? `<a class="more" href="${locoHref(loco)}">${UI.viewLoco}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>` : ''}</footer>
+      const pic = loco && safeImg((loco.images || [])[0]);
+      return `<article class="wb">
+        ${pic ? `<div class="wb-pic"><img src="${esc(pic)}" alt="${esc(p.name)}" loading="lazy"></div>` : ''}
+        <div class="wb-in">
+          <h3>${esc(p.name)}</h3>
+          ${loco ? `<p class="meta">${wheels(loco)}<span>${esc(loco.wheels)}</span><span>${esc(tr(loco.railway))}</span></p>` : ''}
+          <ol class="stages">${st.map(x => `<li class="stage ${x.status}"><i class="dot"></i><span>${esc(tr(x.name))}</span><span>${UI[x.status]}</span></li>`).join('')}</ol>
+          <p class="wb-foot"><span>${p.note ? esc(tr(p.note)) : UI.stagesDone(done, st.length)}</span>${loco ? `<a href="${locoHref(loco)}">${UI.viewLoco}</a>` : ''}</p>
+        </div>
       </article>`;
     }).join('');
   }
@@ -160,27 +159,12 @@
     window.scrollTo(0, 0);
     if (deep) setTimeout(() => {
       const d = deep.querySelector('details'); if (d) d.open = true;
-      const r = deep.closest('.reveal'); if (r) { r.style.transition = 'none'; r.classList.add('in'); }
-      const bar = document.querySelector('.navbar'), off = (bar && bar.offsetHeight) || 0;
+      const bar = document.querySelector('.navbar'), off = (bar && bar.offsetHeight) || 0; /* 0 on desktop */
       window.scrollTo(0, deep.getBoundingClientRect().top + window.scrollY - off - 56);
     }, 60);
     const sec = document.getElementById('p-' + page);
     sec.classList.remove('page-in'); void sec.offsetWidth; sec.classList.add('page-in');
   }
-
-  /* Hero intro plays once per visit */
-  const hero = document.querySelector('.hero');
-  if (hero) { hero.classList.add('intro'); setTimeout(() => hero.classList.remove('intro'), 1800); }
-
-  /* Sections fade in once, the first time they come into view */
-  const targets = document.querySelectorAll('#p-home .group, #p-depot .cards, #p-depot .faq, #p-depot .notice, #p-contact .contact-top, .legal-all');
-  targets.forEach(el => el.classList.add('reveal'));
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(entries => {
-      entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
-    }, {rootMargin: '0px 0px -8% 0px'});
-    targets.forEach(el => io.observe(el));
-  } else targets.forEach(el => el.classList.add('in'));
 
   if (OWN) {
     const l = LOCOS.find(x => x.id === OWN);
@@ -198,7 +182,7 @@
     const c = e.target.closest('[data-copy]');
     if (c) {
       const label = c.dataset.label || UI.copy, doneLabel = c.dataset.done || UI.copied;
-      try { await navigator.clipboard.writeText(c.dataset.copy); c.textContent = doneLabel; c.classList.remove('copied'); void c.offsetWidth; c.classList.add('copied'); setTimeout(() => { c.textContent = label; }, 1800); }
+      try { await navigator.clipboard.writeText(c.dataset.copy); c.textContent = doneLabel; setTimeout(() => { c.textContent = label; }, 1800); }
       catch { c.textContent = c.dataset.copy; }
       return;
     }
