@@ -10,7 +10,7 @@ Live site: https://fradeke2.github.io/the-people-workshop/ (English only; the ol
 | `index.html` | English page (home, depot, locomotive pages, contact and legal) |
 | `fr/index.html` | Redirect from the old French address to the English site |
 | `assets/data.js` | All content: locomotives, news, workbench, community links |
-| `assets/app.js` | Page logic (rendering, navigation, contact form) |
+| `assets/app.js` | Page logic (navigation, counters, news) |
 | `assets/styles.css` | All styles |
 | `locos/<id>/index.html` | One page per locomotive, **generated** by `tools/build.mjs`: do not edit by hand |
 | `assets/render.js` | How a locomotive's card and page are drawn (used by the site and by the generator) |
@@ -54,7 +54,6 @@ Keep CSS and JavaScript in their files: the security policy of the pages blocks 
 - `status`: `available` or `preparing`.
 - `images`: only files under `assets/`; other addresses are ignored for security.
 - `link` and dependency `url`: only `https://` links are shown.
-- Delete the entry that has `"template": true` once a real locomotive is added.
 
 5. **Add a news item** to `news` (`date`, `title`, `text`, each text with `en` and `fr`).
 6. Run `python3 tools/og.py ID` (preview image), then `node tools/build.mjs` (its page, `feed.xml`, `sitemap.xml`), then commit and push. Without this step the locomotive has no page.
@@ -90,7 +89,7 @@ Set `CONTACT_EMAIL` at the top of `assets/app.js`.
 
 ## Copyright
 
-© FradeKe2. All rights reserved. The 3D models and this site are made with the help of AI tools, see “Use of AI tools” on the Contact & Legal page. See the licence on the site's Contact & Legal page. The code of this site is not licensed for reuse either.
+© FradeKe2. All rights reserved, including the code of this site. The 3D models and the site are made with the help of AI tools. The licence and the details are on the site's Contact & Legal page.
 
 ## Visit counter
 

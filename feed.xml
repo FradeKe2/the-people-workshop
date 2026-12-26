@@ -3,7 +3,7 @@
   <channel>
     <title>The People Workshop</title>
     <link>https://fradeke2.github.io/the-people-workshop/</link>
-    <description>High-quality steam locomotives for Trainz, free of charge whenever possible.</description>
+    <description>Free steam locomotives for the Trainz railway simulator.</description>
     <language>en</language>
     <lastBuildDate>Thu, 24 Dec 2026 12:00:00 +0000</lastBuildDate>
     <item>
@@ -11,49 +11,49 @@
       <link>https://fradeke2.github.io/the-people-workshop/</link>
       <guid isPermaLink="false">2026-12-24-On the workbench: Southern Pacific GS-1</guid>
       <pubDate>Thu, 24 Dec 2026 12:00:00 +0000</pubDate>
-      <description>Next out of the Workshop: the Southern Pacific GS-1, the railroad&#39;s first 4-8-4. Work has started.</description>
+      <description>The next locomotive is the Southern Pacific GS-1, the railroad&#39;s first 4-8-4. The 3D model is under way.</description>
     </item>
     <item>
       <title>Four locomotives leave the Workshop</title>
       <link>https://fradeke2.github.io/the-people-workshop/</link>
       <guid isPermaLink="false">2026-12-24-Four locomotives leave the Workshop</guid>
       <pubDate>Thu, 24 Dec 2026 12:00:00 +0000</pubDate>
-      <description>P38-0001, Northern Pacific Z-6 and Z-8, and the PRR Q1 Duplex are now free to download in the Depot.</description>
+      <description>You can now download the P38-0001, the Northern Pacific Z-6 and Z-8, and the PRR Q1 Duplex for free from the Depot.</description>
     </item>
     <item>
       <title>The Workshop opens</title>
       <link>https://fradeke2.github.io/the-people-workshop/</link>
       <guid isPermaLink="false">2026-12-12-The Workshop opens</guid>
       <pubDate>Sat, 12 Dec 2026 12:00:00 +0000</pubDate>
-      <description>The People Workshop is online. The first locomotives will arrive in the Depot soon.</description>
+      <description>The site is online. The first locomotives will arrive in the Depot soon.</description>
     </item>
     <item>
       <title>New locomotive: P38-0001</title>
       <link>https://fradeke2.github.io/the-people-workshop/locos/p38-0001/</link>
       <guid isPermaLink="false">loco-p38-0001-1.0</guid>
       <pubDate>Thu, 24 Dec 2026 12:00:00 +0000</pubDate>
-      <description>The first of the Soviet П38 class: an articulated 2-8-8-4 freight locomotive built at Kolomna in 1954 (works number 10202) and first sent to the Krasnoyarsk Railway.</description>
+      <description>Kolomna built this 2-8-8-4 in 1954 (works number 10202). It was the first П38, an articulated Soviet freight class, and went to the Krasnoyarsk Railway first.</description>
     </item>
     <item>
       <title>New locomotive: Northern Pacific Z-6</title>
       <link>https://fradeke2.github.io/the-people-workshop/locos/np-z-6/</link>
       <guid isPermaLink="false">loco-np-z-6-1.0</guid>
       <pubDate>Thu, 24 Dec 2026 12:00:00 +0000</pubDate>
-      <description>One of the very first Challenger classes: 21 articulated 4-6-6-4s built by ALCO in 1936 and 1937, numbered 5100 to 5120.</description>
+      <description>The Z-6 was one of the very first Challenger classes. ALCO built 21 of these articulated 4-6-6-4s in 1936 and 1937, numbered 5100 to 5120.</description>
     </item>
     <item>
       <title>New locomotive: Northern Pacific Z-8</title>
       <link>https://fradeke2.github.io/the-people-workshop/locos/np-z-8/</link>
       <guid isPermaLink="false">loco-np-z-8-1.0</guid>
       <pubDate>Thu, 24 Dec 2026 12:00:00 +0000</pubDate>
-      <description>The last steam locomotives bought by the Northern Pacific: 20 Challengers built by ALCO in 1943 and 1944, numbered 5130 to 5149, and the most powerful 4-6-6-4s ever built.</description>
+      <description>The Z-8s were the last steam locomotives the Northern Pacific bought, and the most powerful 4-6-6-4s ever built. ALCO delivered 20 of these Challengers in 1943 and 1944, numbered 5130 to 5149.</description>
     </item>
     <item>
       <title>New locomotive: PRR Q1 Duplex</title>
       <link>https://fradeke2.github.io/the-people-workshop/locos/prr-q1/</link>
       <guid isPermaLink="false">loco-prr-q1-1.0</guid>
       <pubDate>Thu, 24 Dec 2026 12:00:00 +0000</pubDate>
-      <description>A one-off experimental duplex, No. 6130, built at Altoona in 1942. Its rear driving set faces backwards, with the cylinders beside the firebox. It paved the way for the Q2.</description>
+      <description>Only one Q1 was ever built: No. 6130, an experimental duplex made at Altoona in 1942. Its rear driving set faces backwards, with the cylinders beside the firebox. The Q2 followed from it.</description>
     </item>
   </channel>
 </rss>

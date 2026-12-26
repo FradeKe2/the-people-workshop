@@ -10,7 +10,7 @@ window.WORKSHOP_DATA = {
         "fr": "Chemins de fer soviétiques"
       },
       "desc": {
-        "en": "The first of the Soviet П38 class: an articulated 2-8-8-4 freight locomotive built at Kolomna in 1954 (works number 10202) and first sent to the Krasnoyarsk Railway.",
+        "en": "Kolomna built this 2-8-8-4 in 1954 (works number 10202). It was the first П38, an articulated Soviet freight class, and went to the Krasnoyarsk Railway first.",
         "fr": "La première de la série soviétique П38 : une locomotive de fret articulée 2-8-8-4, construite à Kolomna en 1954 (numéro d'usine 10202) et affectée d'abord au chemin de fer de Krasnoïarsk."
       },
       "status": "available",
@@ -26,7 +26,7 @@ window.WORKSHOP_DATA = {
         "Build 3.0+"
       ],
       "features": {
-        "en": "In the package: four simple cylinders, its own engine spec, a five-tone whistle, engine sound and steam effects, and the 8-axle type 38 tender, to couple behind the engine.",
+        "en": "It has four simple cylinders and its own engine spec, a five-tone whistle, engine sound and steam effects. The 8-axle type 38 tender is in the package: couple it behind the engine.",
         "fr": "Dans le paquet : quatre cylindres simples, son propre enginespec, un sifflet à cinq tons, le son moteur et les effets de vapeur, et le tender type 38 à 8 essieux, à atteler derrière la locomotive."
       },
       "version": "1.0",
@@ -54,7 +54,7 @@ window.WORKSHOP_DATA = {
       "wheels": "4-6-6-4",
       "railway": "Northern Pacific Railway",
       "desc": {
-        "en": "One of the very first Challenger classes: 21 articulated 4-6-6-4s built by ALCO in 1936 and 1937, numbered 5100 to 5120.",
+        "en": "The Z-6 was one of the very first Challenger classes. ALCO built 21 of these articulated 4-6-6-4s in 1936 and 1937, numbered 5100 to 5120.",
         "fr": "L'une des toutes premières séries Challenger : 21 locomotives articulées 4-6-6-4 construites par ALCO en 1936 et 1937, numérotées 5100 à 5120."
       },
       "status": "available",
@@ -70,7 +70,7 @@ window.WORKSHOP_DATA = {
         "Build 3.0+"
       ],
       "features": {
-        "en": "In the package: its own engine spec, a Hancock three-chime whistle, engine sound and steam effects, a swinging bell, and the 22,000-gallon tender, to couple behind the engine.",
+        "en": "It has its own engine spec, a Hancock three-chime whistle, engine sound, steam effects and a swinging bell. The 22,000-gallon tender is in the package: couple it behind the engine.",
         "fr": "Dans le paquet : son propre enginespec, un sifflet Hancock trois tons, le son moteur et les effets de vapeur, une cloche animée, et le tender de 83 m³, à atteler derrière la locomotive."
       },
       "version": "1.0",
@@ -98,7 +98,7 @@ window.WORKSHOP_DATA = {
       "wheels": "4-6-6-4",
       "railway": "Northern Pacific Railway",
       "desc": {
-        "en": "The last steam locomotives bought by the Northern Pacific: 20 Challengers built by ALCO in 1943 and 1944, numbered 5130 to 5149, and the most powerful 4-6-6-4s ever built.",
+        "en": "The Z-8s were the last steam locomotives the Northern Pacific bought, and the most powerful 4-6-6-4s ever built. ALCO delivered 20 of these Challengers in 1943 and 1944, numbered 5130 to 5149.",
         "fr": "Les dernières locomotives à vapeur achetées par le Northern Pacific : 20 Challenger construites par ALCO en 1943 et 1944, numérotées 5130 à 5149, et les 4-6-6-4 les plus puissantes jamais construites."
       },
       "status": "available",
@@ -114,7 +114,7 @@ window.WORKSHOP_DATA = {
         "Build 4.6+"
       ],
       "features": {
-        "en": "In the package: its own engine spec, a Hancock three-chime whistle, engine sound and steam effects, a swinging bell, and the 14-wheel Centipede tender, to couple behind the engine.",
+        "en": "It has its own engine spec, a Hancock three-chime whistle, engine sound, steam effects and a swinging bell. The 14-wheel Centipede tender is in the package: couple it behind the engine.",
         "fr": "Dans le paquet : son propre enginespec, un sifflet Hancock trois tons, le son moteur et les effets de vapeur, une cloche animée, et le tender Centipede à 14 roues, à atteler derrière la locomotive."
       },
       "version": "1.0",
@@ -142,7 +142,7 @@ window.WORKSHOP_DATA = {
       "wheels": "4-6-4-4",
       "railway": "Pennsylvania Railroad",
       "desc": {
-        "en": "A one-off experimental duplex, No. 6130, built at Altoona in 1942. Its rear driving set faces backwards, with the cylinders beside the firebox. It paved the way for the Q2.",
+        "en": "Only one Q1 was ever built: No. 6130, an experimental duplex made at Altoona in 1942. Its rear driving set faces backwards, with the cylinders beside the firebox. The Q2 followed from it.",
         "fr": "Une duplex expérimentale unique, la n° 6130, construite à Altoona en 1942. Son groupe moteur arrière est inversé, avec les cylindres à côté du foyer. Elle a ouvert la voie à la Q2."
       },
       "status": "available",
@@ -175,7 +175,7 @@ window.WORKSHOP_DATA = {
         }
       ],
       "features": {
-        "en": "Built 1:1 from diagram MP-229. In the package: two sets of rods and valve gear, steam effects on both stacks, safety valves, whistle and bell, the eight cylinder cocks, and the 180F75 tender, to couple behind the engine.",
+        "en": "Built 1:1 from diagram MP-229, with both sets of rods and valve gear, steam effects on both stacks, safety valves, a whistle, a bell and the eight cylinder cocks. The 180F75 tender is in the package: couple it behind the engine.",
         "fr": "Construite à l'échelle 1:1 d'après le plan MP-229. Dans le paquet : deux ensembles de bielles et de distribution, les effets de vapeur sur les deux cheminées, les soupapes, le sifflet et la cloche, les huit purgeurs de cylindres, et le tender 180F75, à atteler derrière la locomotive."
       },
       "released": "2026-12-24"
@@ -186,7 +186,7 @@ window.WORKSHOP_DATA = {
       "wheels": "4-8-4",
       "railway": "Southern Pacific",
       "desc": {
-        "en": "The Southern Pacific's first 4-8-4s: 14 Northerns built by Baldwin in 1930, ten for the SP, numbered 4400 to 4409, and four for its Texas subsidiary, the Texas and New Orleans. Unlike the later GS classes, they were never streamlined.",
+        "en": "These were the Southern Pacific's first 4-8-4s. Baldwin built 14 of them in 1930: ten for the SP, numbered 4400 to 4409, and four for its Texas subsidiary, the Texas and New Orleans. Unlike the later GS classes, they were never streamlined.",
         "fr": "Les premières 4-8-4 du Southern Pacific : 14 Northern construites par Baldwin en 1930, dix pour le SP, numérotées 4400 à 4409, et quatre pour sa filiale texane, le Texas and New Orleans. Contrairement aux classes GS suivantes, elles n'ont jamais été carénées."
       },
       "status": "preparing",
@@ -206,7 +206,7 @@ window.WORKSHOP_DATA = {
         "fr": "À l'atelier : Southern Pacific GS-1"
       },
       "text": {
-        "en": "Next out of the Workshop: the Southern Pacific GS-1, the railroad's first 4-8-4. Work has started.",
+        "en": "The next locomotive is the Southern Pacific GS-1, the railroad's first 4-8-4. The 3D model is under way.",
         "fr": "La prochaine à sortir de l'atelier : la Southern Pacific GS-1, la première 4-8-4 du réseau. Le travail a commencé."
       }
     },
@@ -217,7 +217,7 @@ window.WORKSHOP_DATA = {
         "fr": "Quatre locomotives quittent l'atelier"
       },
       "text": {
-        "en": "P38-0001, Northern Pacific Z-6 and Z-8, and the PRR Q1 Duplex are now free to download in the Depot.",
+        "en": "You can now download the P38-0001, the Northern Pacific Z-6 and Z-8, and the PRR Q1 Duplex for free from the Depot.",
         "fr": "La P38-0001, les Northern Pacific Z-6 et Z-8 et la PRR Q1 Duplex sont à télécharger gratuitement au dépôt."
       }
     },
@@ -228,7 +228,7 @@ window.WORKSHOP_DATA = {
         "fr": "L'atelier ouvre ses portes"
       },
       "text": {
-        "en": "The People Workshop is online. The first locomotives will arrive in the Depot soon.",
+        "en": "The site is online. The first locomotives will arrive in the Depot soon.",
         "fr": "The People Workshop est en ligne. Les premières locomotives arriveront bientôt au dépôt."
       }
     }

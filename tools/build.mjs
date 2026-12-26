@@ -109,7 +109,7 @@ write('feed.xml', `<?xml version="1.0" encoding="UTF-8"?>
   <channel>
     <title>The People Workshop</title>
     <link>${SITE}</link>
-    <description>High-quality steam locomotives for Trainz, free of charge whenever possible.</description>
+    <description>Free steam locomotives for the Trainz railway simulator.</description>
     <language>en</language>
     <lastBuildDate>${rfc822(last)}</lastBuildDate>
 ${items.join('\n')}

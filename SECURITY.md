@@ -1,6 +1,6 @@
 # Security
 
-The People Workshop is a static site: no accounts, no cookies, no server code, no database.
+The People Workshop is a static site without accounts or cookies. A small separate server (`counter-server/`) keeps one visit total per page and per day, and nothing about visitors.
 
 ## Reporting a vulnerability
 
@@ -8,7 +8,7 @@ Email **fradekeii@gmail.com** with the subject “Security issue”. Please do n
 
 ## What protects the site
 
-- A strict Content Security Policy: scripts, styles and images load only from this site; no inline scripts, no third-party resources, no frames, no form submissions.
-- No referrer is sent to other websites, and external links open without access to this page.
-- Download links are only rendered when they use HTTPS.
-- Every download can carry a SHA-256 checksum on its card so users can check their file.
+- A Content Security Policy limits scripts, styles and images to this site and blocks inline scripts, frames and form submissions. Pages can only contact the visit counter and GitHub's public API.
+- Other websites receive no referrer, and external links open without access to the page.
+- Only HTTPS download links are shown.
+- A locomotive's page can show the SHA-256 checksum of its file, so users can check their download.
