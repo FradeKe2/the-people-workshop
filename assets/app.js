@@ -42,19 +42,11 @@
 
   /* ---------- Visit counter: the Workshop's own server adds 1 to a page's daily total. Nothing about the visitor is sent. ---------- */
   const COUNTER = (() => { try { const u = new URL(DATA.counterApi || ''); return u.protocol === 'https:' ? u.origin : ''; } catch { return ''; } })();
-  const counted = new Set(), VIEWS = {};
-  function fillViews(root){
-    root.querySelectorAll('[data-views]').forEach(b => {
-      const n = VIEWS[b.dataset.views]; if (typeof n !== 'number') return;
-      b.textContent = n.toLocaleString('en-GB'); const row = b.closest('[data-views-row]'); if (row) row.hidden = false;
-    });
-  }
+  const counted = new Set();
   function countView(key){
-    if (!COUNTER || !window.fetch || counted.has(key)) { fillViews(document); return; }
+    if (!COUNTER || !window.fetch || counted.has(key)) return;
     counted.add(key);
     fetch(COUNTER + '/api/views', {method: 'POST', mode: 'cors', credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({page: key})})
-      .then(r => r.ok ? r.json() : {})
-      .then(d => { if (key.startsWith('loco-') && Number.isInteger(d.views)) { VIEWS[key.slice(5)] = d.views; fillViews(document); } })
       .catch(() => {});
   }
 

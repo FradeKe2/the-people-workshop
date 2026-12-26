@@ -47,8 +47,7 @@ async function countView(request, env) {
   const ok = PAGES.includes(page) || (page.startsWith('loco-') && list(env.LOCOS || DEFAULT_LOCOS).includes(page.slice(5)));
   if (!ok) return json({ error: 'page' }, 404);
   await env.DB.prepare('INSERT INTO views (page, day, n) VALUES (?, ?, 1) ON CONFLICT (page, day) DO UPDATE SET n = n + 1').bind(page, day(Date.now())).run();
-  const row = await env.DB.prepare('SELECT SUM(n) AS total FROM views WHERE page = ?').bind(page).first();
-  return json({ ok: true, views: row.total || 0 });
+  return json({ ok: true });   // totals are private: only /admin shows them
 }
 
 /* ───────── Admin ───────── */

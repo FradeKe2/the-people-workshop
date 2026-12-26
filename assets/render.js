@@ -9,7 +9,7 @@
     count: n => n + (n > 1 ? ' locomotives' : ' locomotive'),
     none: 'No locomotives published yet. The card below is a template.',
     wheels: 'Wheel arrangement', railway: 'Railway', kuid: 'KUID', trainz: 'Compatibility',
-    version: 'Version', released: 'Released', size: 'File size', download: 'Download', downloads: 'Downloads', install: 'How to install it', copyLink: 'Copy link', linkCopied: 'Link copied', more: 'More from the Depot', views: 'Views',
+    version: 'Version', released: 'Released', size: 'File size', download: 'Download', downloads: 'Downloads', install: 'How to install it', copyLink: 'Copy link', linkCopied: 'Link copied', more: 'More from the Depot',
     verify: 'Verify your download (SHA-256)', deps: 'Dependencies', depsNone: 'No dependencies',
     depsHint: 'Search these KUIDs in Content Manager or on the Download Station.',
     changelog: 'Version history', credits: 'Credits', back: 'Depot', copy: 'Copy', copied: 'Copied',
@@ -112,8 +112,7 @@
     const hash = /^[a-f0-9]{64}$/i.test(l.sha256 || '') ? l.sha256.toLowerCase() : '';
     const rows = [[UI.wheels, l.wheels], [UI.railway, tr(l.railway)], [UI.trainz, compat(l)], [UI.kuid, l.kuid], [UI.version, l.version], [UI.released, l.released && fmtDate(l.released)]]
       .filter(r => r[1]).map(r => `<li class="row">${r[0]}<span class="val">${r[0] === UI.released ? r[1] : esc(r[1])}</span></li>`).join('')
-      + (link ? `<li class="row" data-dl-row hidden>${UI.downloads}<span class="val" data-dl="${esc(l.id)}"></span></li>` : '')
-      + `<li class="row" data-views-row hidden>${UI.views}<span class="val" data-views="${esc(l.id)}"></span></li>`;
+      + (link ? `<li class="row" data-dl-row hidden>${UI.downloads}<span class="val" data-dl="${esc(l.id)}"></span></li>` : '');
     const deps = !Array.isArray(l.deps) ? '' : l.deps.length ? `<ul class="list">${l.deps.map(d => `<li class="row"><div class="dep"><b>${esc(d.name)}</b><code>${esc(d.kuid)}</code></div>${safeUrl(d.url) ? `<a href="${esc(safeUrl(d.url))}" rel="noopener noreferrer">↗</a>` : ''}<button class="btn tinted mini" type="button" data-copy="${esc(d.kuid)}">${UI.copy}</button></li>`).join('')}</ul><p class="foot">${UI.depsHint}</p>` : `<p class="foot">${UI.depsNone}</p>`;
     const log = (l.changelog || []).length ? `<ul class="list">${l.changelog.map(c => `<li class="row"><div><b>${esc(c.version)}</b><span class="sub">${esc(tr(c.notes))}</span></div><span class="val">${fmtDate(c.date)}</span></li>`).join('')}</ul>` : '';
     return `
