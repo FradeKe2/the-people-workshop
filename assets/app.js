@@ -1,6 +1,5 @@
 {
   /* ---------- Settings ---------- */
-  const CONTACT_EMAIL = 'fradekeii@gmail.com';
   const DATA = window.WORKSHOP_DATA || {locos: [], news: [], workbench: null, community: []};
   const locoEl = document.getElementById('p-loco');
   /* Pages in locos/ are already written by tools/build.mjs: data-loco says which locomotive they show */
@@ -124,11 +123,6 @@
   });
 
   /* ---------- Contact ---------- */
-  const mailText = document.getElementById('mail-text'), mailLink = document.getElementById('mail-link');
-  if (CONTACT_EMAIL) {
-    if (mailText) mailText.textContent = CONTACT_EMAIL;
-    if (mailLink) mailLink.href = `mailto:${encodeURIComponent(CONTACT_EMAIL).replace('%40', '@')}?subject=${encodeURIComponent('[The People Workshop] ')}`;
-  }
 
   document.querySelectorAll('.yr').forEach(n => { n.textContent = new Date().getFullYear(); });
 }

@@ -207,8 +207,19 @@ code{font:400 0.8125rem/1.25rem var(--mono)}
 @media (min-width:900px){#p-contact>.large-title{padding-top:48px}}
 .two{display:grid;gap:40px;margin-top:32px;align-items:start}
 @media (min-width:1000px){.two{grid-template-columns:1fr 1fr;gap:64px}}
-.mail{font-size:1.375rem;line-height:1.75rem;overflow-wrap:anywhere}
-.contact-card .actions{margin:20px 0 16px}
+.contact-form{display:flex;flex-direction:column}
+.contact-form .title-2{margin-bottom:8px}
+.contact-form label{margin:20px 0 8px;font-weight:500}
+.contact-form label .sub{font-weight:400}
+.contact-form input,.contact-form select,.contact-form textarea{width:100%;min-height:44px;padding:9px 12px;border:1px solid rgba(236,235,233,.3);border-radius:10px;background:var(--card);color:var(--text);font:400 1rem/1.5rem var(--sans)}
+.contact-form textarea{min-height:152px;resize:vertical}
+.contact-form :is(input,select,textarea):focus-visible{outline:2px solid var(--text);outline-offset:1px;border-radius:10px}
+.contact-form [aria-invalid]{border-color:#ff8a8a}
+.contact-form .btn{align-self:flex-start;min-width:120px;margin-top:20px}
+.contact-form .btn[disabled]{opacity:.7;cursor:default}
+.contact-form .foot{margin-top:8px}
+.form-status{min-height:1.5rem;margin-top:12px}.form-status.good{color:var(--done)}.form-status.bad{color:#ff8a8a}
+.trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .short li{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
 .short li:last-child{border-bottom:1px solid var(--line)}
 .mark{flex:none;display:grid;place-items:center;height:24px;color:var(--text-3)}

@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The People Workshop</title>
 <meta name="description" content="Free steam locomotives for the Trainz railway simulator. No payware, no paywall.">
-<meta name="claude:search" content="Website of an independent creator who gives away steam locomotives, built with the help of AI tools, for the Trainz railway simulator, with a night-time look: near-black neutral surfaces, large in-game pictures. Home page with a full-width locomotive scene, a workbench with project stages and news; a depot whose cards open locomotive pages with gallery, KUID, dependencies and download; and a contact page with a copyable email, a short licence summary and full legal terms.">
+<meta name="claude:search" content="Website of an independent creator who gives away steam locomotives, built with the help of AI tools, for the Trainz railway simulator, with a night-time look: near-black neutral surfaces, large in-game pictures. Home page with a full-width locomotive scene, a workbench with project stages and news; a depot whose cards open locomotive pages with gallery, KUID, dependencies and download; and a contact page with a message form, a short licence summary and full legal terms.">
 <meta name="google-site-verification" content="ez1JnwRtBoG9SKxsNRRklvXPdMAq-IBCYw8iD58H4qI">
 <link rel="canonical" href="https://fradeke2.github.io/the-people-workshop/">
 <link rel="alternate" type="application/rss+xml" title="The People Workshop" href="feed.xml">
@@ -26,7 +26,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/plex-sans-500.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/styles.css?v=de551db5">
+<link rel="stylesheet" href="assets/styles.css?v=3ebd2986">
 </head>
 <body>
 
@@ -156,15 +156,31 @@
 <h1 class="large-title">Contact and legal</h1>
 
 <div class="two contact-top">
-  <div class="contact-card">
-    <h2 class="hdr">Email the Workshop</h2>
-    <p class="mail" id="mail-text">fradekeii@gmail.com</p>
-    <div class="actions">
-      <button class="btn tinted" type="button" data-copy="fradekeii@gmail.com" data-label="Copy address" data-done="Address copied">Copy address</button>
-      <a class="btn prominent" id="mail-link" href="mailto:fradekeii@gmail.com?subject=%5BThe%20People%20Workshop%5D%20">Write an email</a>
-    </div>
-    <p class="foot">Write to me about a question, a bug, a permission or a takedown. I reply within 7 days and handle takedown requests first.</p>
-  </div>
+  <form class="contact-form" id="contact-form" novalidate autocomplete="on">
+    <h2 class="title-2">Send a message</h2>
+    <p class="sub">Tell me about a problem with a locomotive, a missing dependency or a request. I reply within 7 days and handle takedown requests first.</p>
+    <label for="f-topic">Topic</label>
+    <select id="f-topic" name="topic">
+      <option value="question">Question</option>
+      <option value="bug">Problem with a locomotive</option>
+      <option value="permission">Permission</option>
+      <option value="takedown">Copyright or takedown</option>
+      <option value="privacy">Privacy</option>
+      <option value="security">Security</option>
+    </select>
+    <label for="f-name">Name <span class="sub">(optional)</span></label>
+    <input id="f-name" name="name" type="text" maxlength="80" autocomplete="name">
+    <label for="f-email">Email</label>
+    <input id="f-email" name="email" type="email" maxlength="254" autocomplete="email" required aria-describedby="f-email-note">
+    <p class="foot" id="f-email-note">Only used to reply to you</p>
+    <label for="f-message">Message</label>
+    <textarea id="f-message" name="message" rows="6" maxlength="4000" required></textarea>
+    <div class="trap" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+    <button class="btn prominent" type="submit">Send</button>
+    <p class="form-status" id="form-status" role="status"></p>
+    <p class="foot">Your message goes to the Workshop's own server and only I can read it. <a href="#privacy-messages">How your message is handled</a></p>
+    <noscript><p class="foot">This form needs JavaScript. Without it, you can report a problem to the host, GitHub.</p></noscript>
+  </form>
   <div>
     <h2 class="hdr">The short version</h2>
     <ul class="short">
@@ -174,7 +190,7 @@
       <li><span class="mark" role="img" aria-label="Not allowed"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span>Don't sell them or put them behind a paywall or in a paid pack</li>
       <li><span class="mark" role="img" aria-label="Not allowed"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span>Don't claim them as yours</li>
     </ul>
-    <p class="foot">If you think something here is yours, email me. I'll take it down while I check.</p>
+    <p class="foot">If you think something here is yours, send me a message. I'll take it down while I check.</p>
   </div>
 </div>
 
@@ -187,7 +203,7 @@
     <li class="row" id="notice"><details><summary>Publisher and host</summary><div class="body">
       <p><strong>Publisher:</strong> The People Workshop is a free, non-commercial personal website run by a private individual under the name <strong>FradeKe2</strong>. As French law allows for non-professional publishers, the host has the publisher's identity and it is not shown here.</p>
       <p><strong>Publication director:</strong> FradeKe2.</p>
-      <p><strong>Contact:</strong> see “Email the Workshop” above.</p>
+      <p><strong>Contact:</strong> use the <a href="#contact-form">contact form</a>.</p>
       <p><strong>Host:</strong> GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States, <a href="https://github.com" rel="noopener noreferrer">github.com</a>.</p>
     </div></details></li>
   </ul>
@@ -214,14 +230,14 @@
         <li>remove credits or present an Asset, in whole or in part, as your own work;</li>
         <li>extract parts of an Asset for use in other content, other simulators or games.</li>
       </ul>
-      <p>To ask for permission, email the Workshop. The licence ends automatically if you break its terms.</p>
+      <p>To ask for permission, use the <a href="#contact-form">contact form</a>. The licence ends automatically if you break its terms.</p>
     </div></details></li>
     <li class="row" id="trademarks"><details><summary>Trademarks and affiliation</summary><div class="body">
       <p>Trainz is a trademark of N3V Games Pty Ltd. This site is independent. It is not affiliated with N3V Games, which does not endorse or sponsor it.</p>
       <p>Railway company names, logos and liveries belong to their respective owners. They appear here only to identify the real locomotive an Asset is based on, and do not imply any affiliation or endorsement.</p>
     </div></details></li>
     <li class="row" id="takedown"><details><summary>Copyright complaints and takedown</summary><div class="body">
-      <p>If you believe that something on this site infringes your copyright, trademark or any other right, email the Workshop with the subject “Copyright or takedown request”. That is the fastest way to have it removed.</p>
+      <p>If you believe that something on this site infringes your copyright, trademark or any other right, use the <a href="#contact-form">contact form</a> and choose “Copyright or takedown”. That is the fastest way to have it removed.</p>
       <p>Please include:</p>
       <ul>
         <li>your name and contact details, and the organisation you represent, if any;</li>
@@ -244,26 +260,26 @@
   <h3 class="hdr">Privacy policy</h3>
   <ul class="list">
     <li class="row" id="privacy"><details><summary>What this site collects</summary><div class="body">
-      <p>This site has no accounts, cookies, advertising or tracking, and it loads no fonts, images or scripts from other websites. The Workshop keeps only the emails you send it and anonymous visit totals.</p>
+      <p>This site has no accounts, cookies, advertising or tracking, and it loads no fonts, images or scripts from other websites. The Workshop keeps only the messages you send it and anonymous visit totals.</p>
       <p><strong>Visit totals:</strong> when you open a page, the Workshop's server adds 1 to that page's count for the day. It records the page and the day, but no IP address, cookie or identifier, so it cannot tell visitors apart. These totals are not personal data.</p>
-      <p>Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, United States, hosts this counter for the Workshop. Cloudflare has to receive your IP address to deliver the request, and processes it under its own <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener noreferrer">privacy policy</a>. The Workshop does not receive it. Cloudflare's data processing terms cover transfers to the United States and rely on the EU-US Data Privacy Framework and the European Commission's standard contractual clauses.</p>
+      <p>Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, United States, hosts this counter and the contact form for the Workshop. Cloudflare has to receive your IP address to deliver the request, and processes it under its own <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener noreferrer">privacy policy</a>. The Workshop does not receive it. Cloudflare's data processing terms cover transfers to the United States and rely on the EU-US Data Privacy Framework and the European Commission's standard contractual clauses.</p>
     </div></details></li>
     <li class="row"><details><summary>Data controller</summary><div class="body">
-      <p>FradeKe2, the publisher, is the controller of the personal data described here and can be reached at the Workshop's email address. This policy follows the EU General Data Protection Regulation (GDPR) and the French Data Protection Act.</p>
+      <p>FradeKe2, the publisher, is the controller of the personal data described here and can be reached through the <a href="#contact-form">contact form</a>. This policy follows the EU General Data Protection Regulation (GDPR) and the French Data Protection Act.</p>
     </div></details></li>
     <li class="row"><details><summary>Hosting and downloads</summary><div class="body">
       <p>GitHub, Inc. hosts this site and its download files. When you visit the site or download a file, GitHub may record technical information such as your IP address to keep its service secure. It does so under its own <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener noreferrer">privacy statement</a>. GitHub is based in the United States, so this information may be processed outside the European Union.</p>
       <p>To show how many times a locomotive has been downloaded, the pages ask GitHub's public API. The request uses no cookie or account but, like any connection to GitHub, it shows GitHub your IP address. GitHub counts downloads, not people, and the Workshop does not know who downloads what.</p>
     </div></details></li>
-    <li class="row"><details><summary>When you email the Workshop</summary><div class="body">
-      <p><strong>Data:</strong> your email address, your name or username, and the content of your message and any attachments.</p>
-      <p><strong>Purpose:</strong> to answer you, and to handle permission, privacy and takedown requests.</p>
-      <p><strong>Legal basis:</strong> the publisher's legitimate interest in answering the messages it receives (Article 6(1)(f) GDPR).</p>
-      <p><strong>Recipients:</strong> only the publisher and the email provider that stores the messages. Your data is never sold, shared or used to send you anything else.</p>
-      <p><strong>Retention:</strong> your messages are kept as long as needed to handle your request, and deleted no later than 12 months after the last exchange. Takedown requests may be kept longer if they are needed to establish or defend legal claims.</p>
-    </div></details></li>
+    <li class="row" id="privacy-messages"><details><summary>When you send a message</summary><div class="body">
+      <p><strong>Data:</strong> the topic, your name if you give one, your email address, your message and the date. Your IP address is not stored with it. To stop floods of messages, the server keeps a scrambled version of the address in memory for 10 minutes, then forgets it.</p>
+      <p><strong>Purpose:</strong> to answer you, handle takedown requests and keep proof of them. An automatic filter folds messages that contain insults; it does not delete them, and the publisher can still read them.</p>
+      <p><strong>Legal basis:</strong> the publisher's legitimate interest in answering messages, and legal obligations for takedown requests (Article 6(1)(f) and (c) GDPR).</p>
+      <p><strong>Recipients:</strong> only the publisher. Cloudflare, Inc., described above, stores the messages for the Workshop. If the publisher replies by email, the email provider also handles the exchange. Your data is never sold, shared or used to send you anything else.</p>
+      <p><strong>Retention:</strong> messages are deleted from the server automatically after 12 months, and an email exchange no later than 12 months after the last message. Takedown requests may be kept longer if they are needed to establish or defend legal claims.</p>
+      </div></details></li>
     <li class="row"><details><summary>Your rights</summary><div class="body">
-      <p>You have the right to access, correct and erase your data, to restrict or object to its use, and to receive it in a portable format. You may also give instructions about what happens to your data after your death. To exercise these rights, email the Workshop with the subject “Privacy request”.</p>
+      <p>You have the right to access, correct and erase your data, to restrict or object to its use, and to receive it in a portable format. You may also give instructions about what happens to your data after your death. To exercise these rights, use the <a href="#contact-form">contact form</a> and choose “Privacy”.</p>
       <p>If you are not happy with the answer, you can lodge a complaint with the French data protection authority, the CNIL (<a href="https://www.cnil.fr" rel="noopener noreferrer">cnil.fr</a>), or with the authority of your country.</p>
     </div></details></li>
   </ul>
@@ -273,14 +289,14 @@
   <h3 class="hdr">General</h3>
   <ul class="list">
     <li class="row" id="security"><details><summary>Security</summary><div class="body">
-      <p>With no accounts, cookies or sessions, this site has no password or login to steal. Its security policy stops your browser from loading anything from elsewhere. Pages can contact only two outside addresses: the Workshop's visit counter, and GitHub's public API for the download counts.</p>
+      <p>With no accounts, cookies or sessions, this site has no password or login to steal. Its security policy stops your browser from loading anything from elsewhere. Pages can contact only two outside addresses: the Workshop's own server (visit counter and contact form), and GitHub's public API for the download counts.</p>
       <p>Only download locomotives with the Download buttons on this site. If a locomotive's page shows a SHA-256 checksum, compare it with your file to make sure nobody has altered it.</p>
-      <p>To report a security issue, email the Workshop with the subject “Security issue”.</p>
+      <p>To report a security issue, use the <a href="#contact-form">contact form</a> and choose “Security”.</p>
     </div></details></li>
     <li class="row" id="ai"><details><summary>Use of AI tools</summary><div class="body">
       <p>The 3D models are built with the help of large language models (LLMs). FradeKe2 looks up the dimensions and reference images, sets up the scene and its proportions, writes the configuration, sound and engine files, and gets it all running in Trainz.</p>
       <p>LLMs were also used for the code and texts of this site.</p>
-      <p>FradeKe2 remains responsible for what is published here. If you spot a mistake, email the Workshop and it will be corrected.</p>
+      <p>FradeKe2 remains responsible for what is published here. If you spot a mistake, use the <a href="#contact-form">contact form</a> and it will be corrected.</p>
     </div></details></li>
     <li class="row"><details><summary>Applicable law and changes</summary><div class="body">
       <p>These terms are governed by French law. If you are a consumer, you keep the protection of the mandatory rules of the country where you live.</p>
@@ -304,6 +320,7 @@
 
 <script src="assets/data.js?v=e33d2794"></script>
 <script src="assets/render.js?v=0ad216e0"></script>
-<script src="assets/app.js?v=b6fe56e5"></script>
+<script src="assets/app.js?v=2bb28b0d"></script>
+<script src="assets/contact.js?v=d1afe0fd"></script>
 </body>
 </html>

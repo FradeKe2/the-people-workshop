@@ -1,10 +1,10 @@
 # Security
 
-The People Workshop is a static site without accounts or cookies. A small separate server (`counter-server/`) keeps one visit total per page and per day, and nothing about visitors.
+The People Workshop is a static site without accounts or cookies. A small separate server (`counter-server/`) keeps one visit total per page and per day, and the messages sent through the contact form.
 
 ## Reporting a vulnerability
 
-Email **fradekeii@gmail.com** with the subject “Security issue”. Please do not open a public issue for security problems.
+Use the [contact form](https://fradeke2.github.io/the-people-workshop/#contact-form) and choose “Security”. Please do not open a public issue for security problems.
 
 ## What protects the site
 

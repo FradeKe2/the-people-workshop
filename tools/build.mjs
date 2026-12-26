@@ -94,6 +94,7 @@ function page(l) {
   s = swap(s, /<meta property="og:image:alt" content="[^"]*">/, `<meta property="og:image:alt" content="${esc(`${l.name}, ${l.wheels}, ${railway}`)}">`, 'og:image:alt');
   s = swap(s, /<\/head>/, `<script type="application/ld+json">${ld}</script>\n</head>`, 'head');
   s = swap(s, /<span id="nav-title">[^<]*<\/span>/, `<span id="nav-title">${esc(l.name)}</span>`, 'nav-title');
+  s = s.replace(/<script src="assets\/contact\.js[^"]*"><\/script>\n?/, ''); // the form is on the main page
   // Same frame as the main page; links and files go two folders up
   s = s.replace(/href="#/g, 'href="../../#').replace(/(href|src)="(assets\/|feed\.xml)/g, '$1="../../$2')
        .replace(/(<a class="(?:side-item|tab)" href="\.\.\/\.\.\/#depot")/g, '$1 aria-current="page"');

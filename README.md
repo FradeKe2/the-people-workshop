@@ -87,15 +87,15 @@ Keep CSS and JavaScript in their files: the security policy of the pages blocks 
 
 ## Contact address
 
-Set `CONTACT_EMAIL` at the top of `assets/app.js`.
+The contact form (`assets/contact.js`) sends messages to the server below. They are read on its `/admin` page; no email address is published.
 
 ## Copyright
 
 © FradeKe2. All rights reserved, including the code of this site. The 3D models and the site are made with the help of AI tools. The licence and the details are on the site's Contact and legal page.
 
-## Visit counter
+## Server: contact form and visit counter
 
-`counter-server/worker.js` is a small Cloudflare Worker that keeps one total per page and per day, and nothing about
-visitors. Its address is `counterApi` in `assets/data.js` and must also be in `connect-src` in the security policy of
-`index.html`. To update it, paste the file into the Worker's code editor on Cloudflare and deploy. Totals: `/admin`.
+`counter-server/worker.js` is a small Cloudflare Worker. It keeps the messages from the contact form for 12 months, and one
+visit total per page and per day. Edit the files in `counter-server/src/`, then run `node counter-server/build.mjs`. Its address is `counterApi` in `assets/data.js` and must also be in `connect-src` in the security policy of
+`index.html`. To update it, paste the file into the Worker's code editor on Cloudflare and deploy. Messages and totals: `/admin`.
 A new locomotive's id must be added to `DEFAULT_LOCOS` in that file, or to the Worker's `LOCOS` variable.
